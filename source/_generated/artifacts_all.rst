@@ -1,7 +1,7 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: f83096f2a25c5ea29d3d12606c571002ec1aa3b1 (dev_v700_ji)
-.. マスタ取得日時（dump 実行）: 2026-09-14T02:30:46Z
-.. マスタ同期日時: 2026-09-13T21:30:52Z
+.. 生成元コミット: 9fecad1b473b6e34bf4c9dcbda4b1616157be2f9 (dev_v701_ji)
+.. マスタ取得日時（dump 実行）: 2026-10-06T04:46:53Z
+.. マスタ同期日時: 2026-10-02T09:25:04Z
 .. 再生成: make dump && make generate
 
 
@@ -410,6 +410,10 @@ Quloud-Mag
      - 内容
      - 形式
    * - 入力
+     - ``QuloudJob_JXC_XCPLTEN_Dij.dat``
+     - 親 JXC の DMI ベクトルの結合表（結合ごとの方式のみ）
+     - text
+   * - 入力
      - ``boundary.in``
      - 境界条件
      - text
@@ -420,6 +424,10 @@ Quloud-Mag
    * - 入力
      - ``heis.in``
      - Heisenbergモデル入力ファイル
+     - text
+   * - 入力
+     - ``heis_bonds.in``
+     - 結合ごとの交換（J\_iso・DMI）の表（結合ごとの方式のみ）
      - text
    * - 入力
      - ``omp.in``
@@ -781,6 +789,10 @@ Psi4
    * - 主な出力
      - ``psi4.out``
      - Psi4 計算ログ（最終エネルギー・最適化構造を含む）
+     - text
+   * - 構造
+     - ``rsdft.atom.out.xyz``
+     - Psi4 構造最適化後の最終構造（XYZ形式）
      - text
 
 ++++++++++++
@@ -1913,6 +1925,10 @@ SPRKKR
      - SPR-KKR SCF 入力ファイル
      - text
    * - 入力
+     - ``QuloudJob_lattice_orientation.json``
+     - .pot の格子を標準の向きへ揃えたときの判定結果（空間群・回転行列）
+     - json
+   * - 入力
      - ``occupation.dat``
      - サイト占有率（kkr\_occupancy 由来）
      - text
@@ -1961,13 +1977,25 @@ SPRKKR
      - ``QuloudJob_JXC.inp``
      - SPR-KKR JXC 入力ファイル
      - text
+   * - 入力
+     - ``QuloudJob_JXC_kmesh.json``
+     - 全サイト出力（NOSYM）での NKTAB の換算の記録
+     - json
    * - 主な出力
      - ``QuloudJob_JXC_J_ij.dat``
      - 交換結合パラメータ J\_ij データファイル
      - text
+   * - 主な出力
+     - ``QuloudJob_JXC_XCPLTEN_Jij.dat``
+     - 交換結合テンソル（J\_xx, J\_yy, J\_xy, J\_yx）の結合表（MODE FREL）
+     - text
    * - 補助出力
      - ``QuloudJob_JXC_Jij_*.agr``
      - J\_ij グラフファイル（元素名がファイル名に入る）
+     - text
+   * - 補助出力
+     - ``QuloudJob_JXC_XCPLTEN_Dij.dat``
+     - DMI ベクトル（D\_x, D\_y, D\_z）の結合表（MODE FREL）
      - text
    * - 構造
      - ``rsdft.atom``

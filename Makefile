@@ -57,10 +57,12 @@ test:
 	$(PYTHON) -m unittest discover -s tools/tests -t . -v
 
 # 判定済みの候補一覧（meta/changelog_candidates.csv, meta/changelog_manual_entries.csv）
-# から source/_generated/release_notes_v70.rst を生成する。
+# から source/_generated/release_notes_v70.rst（Ver.7.0）と release_notes_v701.rst（Ver.7.0.1）を
+# 生成する。どちらの版に載せるかは CSV の `版` 列（空欄は 7.0）。
 # generate とは入力が違う（master_dump.json ではなく triage の CSV）ので分けている。
 release-notes:
-	$(PYTHON) tools/gen_release_notes_v70.py
+	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0
+	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.1
 
 # 画面キャプチャ。撮影対象はローカル Docker の Nuxt（http://localhost:3000）で、
 # 保存先は source/images/v70/。撮影直前に meta/shots_redactions.json で識別情報を
@@ -110,7 +112,7 @@ help:
 	@echo "generate      : dump から source/_generated/**.rst を生成する"
 	@echo "checkgen      : source/_generated/ 配下の全ファイルが RST として読めるか検査する"
 	@echo "test          : tools/ のテストを走らせる"
-	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst を生成する"
+	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst / v701.rst を生成する"
 	@echo "shots         : 画面キャプチャを撮り直し、台帳を更新して検査する"
 	@echo "shots-ledger  : 撮影記録を meta/images_assets.csv に取り込む"
 	@echo "shots-check   : 画像と台帳の整合を検査する"

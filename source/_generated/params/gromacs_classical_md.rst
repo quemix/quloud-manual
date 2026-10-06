@@ -1,7 +1,7 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: f83096f2a25c5ea29d3d12606c571002ec1aa3b1 (dev_v700_ji)
-.. マスタ取得日時（dump 実行）: 2026-09-14T02:30:46Z
-.. マスタ同期日時: 2026-09-13T21:30:52Z
+.. 生成元コミット: 9fecad1b473b6e34bf4c9dcbda4b1616157be2f9 (dev_v701_ji)
+.. マスタ取得日時（dump 実行）: 2026-10-06T04:46:53Z
+.. マスタ同期日時: 2026-10-02T09:25:04Z
 .. 再生成: make dump && make generate
 
 ~~~~~~~~~~
@@ -27,6 +27,14 @@
      - ``xyz``
      - 必須
      - xyz（全方向周期）（``xyz``） / xy（z方向非周期）（``xy``） / no（非周期）（``False``）
+     - -
+   * - 水モデル
+     - ``water_model``
+     - 選択
+     - -
+     - ``tip3p``
+     - -
+     - TIP3P（``tip3p``） / SPC/E（``spce``） / SPC（``spc``） / TIP4P-Ew（``tip4pew``） / OPC（``opc``） / OPC3（``opc3``）
      - -
 
 ~~~~~~~~~~~~~~
@@ -108,7 +116,7 @@
      - -
      - ``V-rescale``
      - 必須
-     - V-rescale（推奨）（``V-rescale``） / Nosé-Hoover（``Nose-Hoover``） / Berendsen（``Berendsen``）
+     - V-rescale（推奨）（``V-rescale``） / Nosé-Hoover（``Nose-Hoover``）
      - -
    * - 温度緩和時間
      - ``gromacs_tau_t``

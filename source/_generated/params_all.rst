@@ -1,7 +1,7 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: f83096f2a25c5ea29d3d12606c571002ec1aa3b1 (dev_v700_ji)
-.. マスタ取得日時（dump 実行）: 2026-09-14T02:30:46Z
-.. マスタ同期日時: 2026-09-13T21:30:52Z
+.. 生成元コミット: 9fecad1b473b6e34bf4c9dcbda4b1616157be2f9 (dev_v701_ji)
+.. マスタ取得日時（dump 実行）: 2026-10-06T04:46:53Z
+.. マスタ同期日時: 2026-10-02T09:25:04Z
 .. 再生成: make dump && make generate
 
 
@@ -745,6 +745,14 @@ GROMACS
      - 必須
      - xyz（全方向周期）（``xyz``） / xy（z方向非周期）（``xy``） / no（非周期）（``False``）
      - -
+   * - 水モデル
+     - ``water_model``
+     - 選択
+     - -
+     - ``tip3p``
+     - -
+     - TIP3P（``tip3p``） / SPC/E（``spce``） / SPC（``spc``） / TIP4P-Ew（``tip4pew``） / OPC（``opc``） / OPC3（``opc3``）
+     - -
 
 ~~~~~~~~~~~~~~
 実験パラメータ
@@ -841,6 +849,14 @@ GROMACS
      - 必須
      - xyz（全方向周期）（``xyz``） / xy（z方向非周期）（``xy``） / no（非周期）（``False``）
      - -
+   * - 水モデル
+     - ``water_model``
+     - 選択
+     - -
+     - ``tip3p``
+     - -
+     - TIP3P（``tip3p``） / SPC/E（``spce``） / SPC（``spc``） / TIP4P-Ew（``tip4pew``） / OPC（``opc``） / OPC3（``opc3``）
+     - -
 
 ~~~~~~~~~~~~~~
 実験パラメータ
@@ -921,7 +937,7 @@ GROMACS
      - -
      - ``V-rescale``
      - 必須
-     - V-rescale（推奨）（``V-rescale``） / Nosé-Hoover（``Nose-Hoover``） / Berendsen（``Berendsen``）
+     - V-rescale（推奨）（``V-rescale``） / Nosé-Hoover（``Nose-Hoover``）
      - -
    * - 温度緩和時間
      - ``gromacs_tau_t``
@@ -4806,7 +4822,7 @@ Psi4
      - 無効
      - -
      - -
-     - -
+     - ``!['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
    * - 分散補正種別
      - ``psi4_dispersion_type``
      - 選択
@@ -4814,7 +4830,7 @@ Psi4
      - ``d3bj``
      - -
      - D3(BJ)（推奨）（``d3bj``） / D3(zero)（``d3zero``） / D2（``d2``） / NL（非局所）（``nl``）
-     - 「ファンデルワールス補正」が「有効」のとき
+     - ``params.vdw === true && !['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
 
 
 ++++++++++
@@ -4884,7 +4900,7 @@ Psi4
      - 無効
      - -
      - -
-     - -
+     - ``!['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
    * - 分散補正種別
      - ``psi4_dispersion_type``
      - 選択
@@ -4892,7 +4908,7 @@ Psi4
      - ``d3bj``
      - -
      - D3(BJ)（推奨）（``d3bj``） / D3(zero)（``d3zero``） / D2（``d2``） / NL（非局所）（``nl``）
-     - 「ファンデルワールス補正」が「有効」のとき
+     - ``params.vdw === true && !['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
 
 ~~~~~~~~~~~~~~
 実験パラメータ
@@ -5005,8 +5021,32 @@ Quantum ESPRESSO
      - -
      - ``GGA-PBE``
      - 必須
-     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``）
+     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``） / Hybrid (HSE06)（``HSE06``）
      - -
+   * - 厳密交換の q点メッシュ（a 軸）
+     - ``exx_nqx1``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（b 軸）
+     - ``exx_nqx2``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（c 軸）
+     - ``exx_nqx3``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
    * - k グリッド（a 軸）
      - ``kgrid_a``
      - 整数
@@ -5229,8 +5269,32 @@ Quantum ESPRESSO
      - -
      - ``GGA-PBE``
      - 必須
-     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``）
+     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``） / Hybrid (HSE06)（``HSE06``）
      - -
+   * - 厳密交換の q点メッシュ（a 軸）
+     - ``exx_nqx1``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（b 軸）
+     - ``exx_nqx2``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（c 軸）
+     - ``exx_nqx3``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
    * - k グリッド（a 軸）
      - ``kgrid_a``
      - 整数
@@ -5477,8 +5541,32 @@ Quantum ESPRESSO
      - -
      - ``GGA-PBE``
      - 必須
-     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``）
+     - LDA（``LDA``） / GGA-PBE（``GGA-PBE``） / GGA-PBEsol（``GGA-PBEsol``） / Hybrid (HSE06)（``HSE06``）
      - -
+   * - 厳密交換の q点メッシュ（a 軸）
+     - ``exx_nqx1``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（b 軸）
+     - ``exx_nqx2``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
+   * - 厳密交換の q点メッシュ（c 軸）
+     - ``exx_nqx3``
+     - 整数
+     - -
+     - ``1``
+     - 1 以上、必須
+     - -
+     - 「交換相関汎関数」が「Hybrid (HSE06)」のとき
    * - k グリッド（a 軸）
      - ``kgrid_a``
      - 整数
@@ -6453,7 +6541,7 @@ X線吸収スペクトル用 SCF
      - ``16``
      - 1 以上、必須
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
    * - NSCF k グリッド（b 軸）
      - ``qe_dos_kgrid_b``
      - 整数
@@ -6461,7 +6549,7 @@ X線吸収スペクトル用 SCF
      - ``16``
      - 1 以上、必須
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
    * - NSCF k グリッド（c 軸）
      - ``qe_dos_kgrid_c``
      - 整数
@@ -6469,7 +6557,7 @@ X線吸収スペクトル用 SCF
      - ``16``
      - 1 以上、必須
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
    * - NSCF k グリッドオフセット（a 軸）
      - ``qe_dos_kgrid_offset_a``
      - 有効・無効
@@ -6477,7 +6565,7 @@ X線吸収スペクトル用 SCF
      - 無効
      - -
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
    * - NSCF k グリッドオフセット（b 軸）
      - ``qe_dos_kgrid_offset_b``
      - 有効・無効
@@ -6485,7 +6573,7 @@ X線吸収スペクトル用 SCF
      - 無効
      - -
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
    * - NSCF k グリッドオフセット（c 軸）
      - ``qe_dos_kgrid_offset_c``
      - 有効・無効
@@ -6493,7 +6581,7 @@ X線吸収スペクトル用 SCF
      - 無効
      - -
      - -
-     - -
+     - 「exchange\_correlation」が「HSE06」以外のとき
 
 
 ++++++++++++++++++++++++++++++++++++++
@@ -6829,20 +6917,12 @@ QM構造最適化 / RESP電荷
      - 範囲・制約
      - 選択肢
      - 表示条件
-   * - 冷却開始温度
-     - ``radonpy_tg_temp_high``
-     - 数値
-     - K
-     - ``600.0``
-     - 100.0 以上、必須
-     - -
-     - -
    * - 温度ステップ
      - ``radonpy_tg_temp_step``
      - 数値
      - K
      - ``20.0``
-     - 1.0 以上、必須
+     - 1.0 以上 35.0 以下、必須
      - -
      - -
 
@@ -6879,7 +6959,7 @@ QM構造最適化 / RESP電荷
      - ``radonpy_tc_n_replicate``
      - 整数
      - -
-     - ``2``
+     - ``3``
      - 1 以上、必須
      - -
      - -
@@ -8671,5 +8751,13 @@ SPRKKR
      - 1 以上、必須
      - -
      - -
+   * - 全サイトの結合を出力する（結合ごとの Mag MC 用、FREL のみ）
+     - ``sprkkr_jxc_all_sites``
+     - 選択
+     - -
+     - ``0``
+     - -
+     - しない（``0``） / する（``1``）
+     - 「計算モード (MODE)」が「FREL (完全相対論的)」のとき
 
 

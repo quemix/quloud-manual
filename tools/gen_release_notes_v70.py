@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""判定済みの候補一覧から、変更履歴の Ver.7.0 の項を生成する。
+"""判定済みの候補一覧から、変更履歴の Ver.7.0 系の項を生成する。
 
 入力  : meta/changelog_candidates.csv と meta/changelog_manual_entries.csv
-出力  : source/_generated/release_notes_v70.rst
+出力  : source/_generated/release_notes_v70.rst（--version 7.0）
+        source/_generated/release_notes_v701.rst（--version 7.0.1）
+
+どの版の項に載せるかは CSV の `版` 列で決める。空欄は Ver.7.0 として扱う
+（`版` 列は Ver.7.0.1 のときに足したので、それ以前に判定した行は空欄のまま）。
 
 既存の source/release_notes.rst（Ver.6.1.2 以前）と同じ書式に揃える。
 見出し（画面・エンジン）ごとの箇条書きで、各見出しの後ろに行ブロック | を置く。
@@ -21,7 +25,11 @@ import rst  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CANDIDATES = REPO / "meta" / "changelog_candidates.csv"
 DEFAULT_MANUAL = REPO / "meta" / "changelog_manual_entries.csv"
-DEFAULT_OUTPUT = REPO / "source" / "_generated" / "release_notes_v70.rst"
+DEFAULT_VERSION = "7.0"
+
+
+def default_output(version: str) -> Path:
+    return REPO / "source" / "_generated" / f"release_notes_v{version.replace('.', '')}.rst"
 
 # 見出しの並び順。画面系を先に、計算エンジンを後に置く。
 # ここに無い見出しは、この一覧の後ろに並ぶ。
@@ -72,8 +80,12 @@ def _series_key(series: str) -> int:
         return len(SERIES_ORDER)
 
 
-def render(rows: list[dict]) -> str:
-    """判定済みの行から Ver.7.0 の項を組み立てる。
+def row_version(row: dict) -> str:
+    return row.get("版") or DEFAULT_VERSION
+
+
+def render(rows: list[dict], version: str = DEFAULT_VERSION) -> str:
+    """判定済みの行から指定した版（既定 Ver.7.0）の項を組み立てる。
 
     見出し・掲載文は判定済み行から読み取った利用者向けの生の文章であり、
     RST のインライン記法（* ` | _ \\）を含みうる。rst.escape() を必ず
@@ -86,12 +98,13 @@ def render(rows: list[dict]) -> str:
     if errors:
         raise ValueError("載せると判定した行に不足があります: " + "; ".join(errors))
 
-    marked = [r for r in rows if r.get("判定") == "載せる"]
+    marked = [r for r in rows
+              if r.get("判定") == "載せる" and row_version(r) == version]
     grouped: dict[str, list[dict]] = {}
     for row in marked:
         grouped.setdefault(row.get("見出し", ""), []).append(row)
 
-    lines = ["**Ver.7.0**", "", "|", ""]
+    lines = [f"**Ver.{version}**", "", "|", ""]
     for group in sorted(grouped, key=_group_key):
         lines.append(f"-   {rst.escape(group)}")
         lines.append("")
@@ -107,8 +120,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidates", type=Path, default=DEFAULT_CANDIDATES)
     parser.add_argument("--manual", type=Path, default=DEFAULT_MANUAL)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--version", default=DEFAULT_VERSION)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    output = args.output or default_output(args.version)
 
     rows = load_rows(args.candidates) + load_rows(args.manual)
     if not rows:
@@ -122,10 +137,11 @@ def main() -> int:
             print(f"  {e}", file=sys.stderr)
         return 1
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(render(rows), encoding="utf-8")
-    marked = sum(1 for r in rows if r.get("判定") == "載せる")
-    print(f"wrote {args.output}  掲載 {marked} 件 / 候補 {len(rows)} 件")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(render(rows, args.version), encoding="utf-8")
+    mine = [r for r in rows if row_version(r) == args.version]
+    marked = sum(1 for r in mine if r.get("判定") == "載せる")
+    print(f"wrote {output}  掲載 {marked} 件 / 候補 {len(mine)} 件")
     return 0
 
 

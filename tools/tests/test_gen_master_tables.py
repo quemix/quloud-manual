@@ -81,6 +81,36 @@ def _dump(**kw):
     return base
 
 
+class TestDropInactiveEngines(unittest.TestCase):
+    """本番で動かないエンジン（active=false）を表に出さない。"""
+
+    def _dump(self):
+        return {
+            "engines": [{"code": "qe", "active": True}, {"code": "dft12", "active": False}],
+            "engine_capabilities": [
+                {"engine": "qe", "capability": "scf"},
+                {"engine": "dft12", "capability": "dft12_upf"},
+            ],
+            "workflow_templates": [
+                {"key": "qe_scf", "steps": [{"engine": "qe"}]},
+                {"key": "dft12", "steps": [{"engine": "qe"}, {"engine": "dft12"}]},
+            ],
+        }
+
+    def test_inactive_capabilities_are_dropped(self):
+        out = g.drop_inactive_engines(self._dump())
+        self.assertEqual([ec["engine"] for ec in out["engine_capabilities"]], ["qe"])
+
+    def test_template_with_any_inactive_step_is_dropped(self):
+        out = g.drop_inactive_engines(self._dump())
+        self.assertEqual([t["key"] for t in out["workflow_templates"]], ["qe_scf"])
+
+    def test_input_is_not_mutated(self):
+        d = self._dump()
+        g.drop_inactive_engines(d)
+        self.assertEqual(len(d["engine_capabilities"]), 2)
+
+
 class TestFormatDefault(unittest.TestCase):
     def test_none(self):
         self.assertEqual(g.format_default(None), "-")

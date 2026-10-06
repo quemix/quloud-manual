@@ -77,6 +77,29 @@ class TestRender(unittest.TestCase):
         self.assertIn("**Ver.7.0**", out)
 
 
+class TestVersion(unittest.TestCase):
+    """`版` 列で Ver.7.0 と Ver.7.0.1 の項を振り分ける。"""
+
+    def test_blank_version_is_treated_as_70(self):
+        out = g.render([_row(text="旧判定")])
+        self.assertIn("旧判定", out)
+
+    def test_701_rows_are_excluded_from_70(self):
+        row = dict(_row(text="7.0.1の文"), 版="7.0.1")
+        self.assertNotIn("7.0.1の文", g.render([row]))
+
+    def test_701_render_contains_only_701_rows(self):
+        rows = [dict(_row(text="新"), 版="7.0.1"), _row(number="2", text="旧")]
+        out = g.render(rows, "7.0.1")
+        self.assertTrue(out.lstrip().startswith("**Ver.7.0.1**"))
+        self.assertIn("新", out)
+        self.assertNotIn("旧", out)
+
+    def test_default_output_name(self):
+        self.assertEqual(g.default_output("7.0.1").name, "release_notes_v701.rst")
+        self.assertEqual(g.default_output("7.0").name, "release_notes_v70.rst")
+
+
 class TestRenderEscaping(unittest.TestCase):
     """見出し・掲載文は判定者が手で書いた自由文なので、RST の記号を含みうる。
     rst.escape() を通しているかを確かめる。

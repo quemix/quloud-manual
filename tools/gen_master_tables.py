@@ -285,6 +285,18 @@ def render_params(ec: dict, dump: dict) -> str:
     return rst.header_comment(dump, SCRIPT) + _params_body(ec)
 
 
+# 入力項目の表の直前に添える注記（engine, capability）→ RST。
+# 生成物は手で編集しない（CLAUDE.md §3）ので、章から注意事項へ誘導したい
+# 場合はここに書く。以前 params_all.rst へ直接書き足された注記があり、
+# 再生成で消えかけた。
+PARAMS_NOTES = {
+    ("qe", "xspectra"): (
+        "※ XSpectra につきましては、:doc:`specifications` の章の"
+        "「Quantum ESPRESSO に関する注意事項」もご覧ください。\n"
+    ),
+}
+
+
 def render_params_all(dump: dict) -> str:
     """全 engine x capability の入力項目を、見出し付きで 1 ファイルにまとめる。
 
@@ -311,6 +323,9 @@ def render_params_all(dump: dict) -> str:
             cap = ec["capability"]
             out.append(rst.section(rst.escape(cap_names.get(cap, cap)), "+"))
             out.append("\n")
+            if (engine_code, cap) in PARAMS_NOTES:
+                out.append(PARAMS_NOTES[(engine_code, cap)])
+                out.append("\n")
             out.append(_params_body(ec))
             out.append("\n")
     return "".join(out)
@@ -520,6 +535,27 @@ def render_artifacts_all(dump: dict) -> str:
 
 # --- 書き出し -------------------------------------------------------------
 
+def drop_inactive_engines(dump: dict) -> dict:
+    """active でない計算エンジンの機能とテンプレートを落とした dump を返す。
+
+    マスタには、本番では動かないエンジン（DFT-1/2、ローカル専用の
+    Quloud-Mag 高速化版 mag_fast など、simulation_engines.active=false）も
+    残っている。そのまま出すと利用者が選べない計算が表に載るので、
+    active なエンジンの engine_capability と、全ステップが active なエンジンで
+    構成されるテンプレートだけを残す。
+    """
+    active = {e["code"] for e in dump.get("engines", []) if e.get("active")}
+    out = dict(dump)
+    out["engine_capabilities"] = [
+        ec for ec in dump["engine_capabilities"] if ec["engine"] in active
+    ]
+    out["workflow_templates"] = [
+        t for t in dump.get("workflow_templates", [])
+        if all(s["engine"] in active for s in t.get("steps", []))
+    ]
+    return out
+
+
 def generate(dump: dict, out_dir: Path) -> list[Path]:
     """RST を書き出し、書いたファイルの一覧を返す。
 
@@ -561,7 +597,7 @@ def main() -> int:
         print(f"dump がありません: {args.dump}\n先に make dump を実行してください。", file=sys.stderr)
         return 1
 
-    dump = json.loads(args.dump.read_text(encoding="utf-8"))
+    dump = drop_inactive_engines(json.loads(args.dump.read_text(encoding="utf-8")))
     written = generate(dump, args.out)
     print(f"generated {len(written)} files under {args.out}")
     print(f"  source_commit={dump.get('source_commit', '(不明)')[:8]} "
