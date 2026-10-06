@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-09-17T08:02:23+09:00" />
+    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>16. 変更履歴</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -96,13 +96,89 @@
 <h1><span class="section-number">16. </span>変更履歴<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0 を対象としています。
-Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から見える変化のみを記載しています。</p>
+<p>本章は Quloud Ver.7.0.1 を対象としています（確認日：2026 年 10 月 6 日）。
+Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と比べて、
+利用者から見える変化のみを記載しています。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
 </div>
+<p><strong>Ver.7.0.1</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>計算 Job の登録</p>
+<ul class="simple">
+<li><p>「ジョブ作成」フォームで、必須でない数値の入力欄に数値以外を入力しても「作成」ボタンが押せ、そのまま Job を作成・保存できてしまう問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>計算 Job の実行</p>
+<ul class="simple">
+<li><p>「Run Job」の詳細設定で、実行時間上限を簡易設定と同じく時間・分の単位で指定するよう変更（Job 詳細画面の実行時間制限も時間・分で表示）</p></li>
+<li><p>Job をキャンセルするときに確認のダイアログを表示するよう変更</p></li>
+<li><p>契約更新などで今後付与される予定のポイントがある場合に、現在のポイント残高を超える Job を実行でき、残高がマイナスになる場合がある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>ファイル</p>
+<ul class="simple">
+<li><p>Job のファイル一覧で、一部のログファイル（.log）に「ダウンロード」が表示されない問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>全般</p>
+<ul class="simple">
+<li><p>GROMACS・HybMD・RadonPy・Psi4 の Job で、ジョブ一覧のソフトウェア名が空欄になる問題、およびその状態でソフトウェアの列で並べ替えると一覧が表示できなくなる問題を解消</p></li>
+<li><p>表示言語を英語にしている場合でも、構造の情報カード、Job のステップのタブ、計算結果のラベルなど一部が日本語で表示される問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>フォノンバンド分散・フォノン状態密度の計算結果でステップ 4 の計算時間（matdyn 計算時間）が、状態密度計算（DOS）の計算結果で DOS 計算時間が表示されない問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>原子間ポテンシャルに SevenNet・FairChem UMA を指定した Job を CPU 区分・HPC 区分で実行すると、既定の設定のままでは必ずエラーになる問題を解消。これらのポテンシャルでは MPI プロセス数を 1 に固定し、vCPU をスレッド数として使うよう変更（HPC 区分は 1 ノードのみ選択可）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>構造最適化が最大ステップ数に達して収束しなかった場合に、計算結果の判定を警告（warning）とし、未収束であることをジョブ詳細画面に表示するよう変更（Status は Succeeded のまま）。あわせて、機械精度で収束した場合にエネルギー最小化結果の「収束」欄が空欄になる問題を解消</p></li>
+<li><p>古典分子動力学で、アンサンブルに「NPT（等温等圧）」を選んだ場合、または温度制御アルゴリズムに Berendsen を選んだ場合に、Job の実行が必ずエラーになる問題を解消（NPT の圧力制御を C-rescale に変更し、温度制御アルゴリズムの選択肢から Berendsen を削除）</p></li>
+<li><p>塩素・臭素など、元素記号が 2 文字の元素を含む分子で、Job の実行が必ずエラーになる問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>「ジョブを編集」で Reference・スピン多重度・荷電状態・計算手法・基底関数系を、計算を実行できない組み合わせに変更しても保存でき、実行すると Failed になる問題を解消（Job 作成時と同様に、保存時にエラーを表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
 <p><strong>Ver.7.0</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -131,9 +207,19 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>お知らせに未読件数のバッジ表示と、重要なお知らせの確認済みチェックボックスを追加（確認済みにするとダッシュボードの重要なお知らせから非表示になる）</p></li>
 <li><p>利用状況のポイント履歴で、特定の利用者に紐づかないポイント（補填分など）も閲覧できるよう変更</p></li>
 <li><p>注文履歴に、ディスク使用に伴う課金の明細を追加</p></li>
+<li><p>Project の編集・削除を、作成者に加えて管理ユーザー（Owner）も行えるよう変更（共有メンバーの変更は Owner のみ）</p></li>
 <li><p>計算 Job 実行時のポイント予約額が、確定課金額を下回る場合がある問題を解消</p></li>
 <li><p>Private な Project が、TOP 画面や Material 詳細画面で誤って Collabo と表示される場合がある問題を解消</p></li>
 <li><p>ポイント残高の表示が大幅に遅い場合がある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Material の登録</p>
+<ul class="simple">
+<li><p>プロジェクトを開いた直後に「新規マテリアル」から Material を作成すると、読み込み中の表示のまま作成されない場合がある問題を解消</p></li>
+<li><p>PubChem での分子検索で、一部の候補の 3D 構造の取得に失敗すると検索結果が 1 件も表示されない問題を解消し、検索に失敗した場合はエラーメッセージを表示するよう変更</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -152,6 +238,7 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <ul class="simple">
 <li><p>Add Molecule で分子を追加し「Set Position」で位置を確定した後も、再度その分子を並進・回転移動できるよう変更</p></li>
 <li><p>モデリング画面で、保存中にローディング表示を追加</p></li>
+<li><p>分子（Molecule）のモデリング画面では、界面モデルを作成する「結晶を追加」ボタンを表示しないよう変更</p></li>
 <li><p>スラブモデルを生成したあとに Undo すると、スーパーセルの倍率が元に戻らない場合がある問題を解消</p></li>
 <li><p>スラブモデルを生成したあとに Undo すると、エラーが発生する場合がある問題を解消</p></li>
 <li><p>モデリング結果を上書き保存すると、生成される「rsdft.atom」ファイルの内容が一部欠落し、ASE・FLARE の Job 実行でエラーになる場合がある問題を解消</p></li>
@@ -172,6 +259,7 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>原子を追加 / 削除してからスラブモデルを生成後、Undo ボタンで原子追加 / 削除前の状態に戻り、原子を追加 / 削除せずにスラブモデルを生成すると、以前追加 / 削除した原子が再度追加 / 削除されてしまう場合がある問題を解消</p></li>
 <li><p>原子を追加 / 削除してからスラブモデルを生成すると、原子の個数がおかしくなる場合がある問題を解消</p></li>
 <li><p>Supercell の値を増やしてから 1×1×1 に戻しても、モデルのサイズが元に戻らない場合がある問題を解消</p></li>
+<li><p>セルの隅にある原子を置換・移動・削除すると、半透明で表示される周期像の原子に変更が反映されず、Undo ボタンを押し続けても元の状態に戻らない問題を解消</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -192,11 +280,14 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>ジョブ実行時の計算リソース選択画面に、CPU・HPC・GPU の区分ごとに選びやすい簡易な選択 UI を追加</p></li>
 <li><p>契約していない計算エンジンを Create Job の一覧から非表示にし、既存 Job の Edit Job・Copy Job・Run Job ボタンも非活性にするよう変更</p></li>
 <li><p>Job の実行結果について、成功・失敗に加えてより詳細な状態を確認できるよう変更</p></li>
+<li><p>Job の消費ポイントを、選択した計算リソース（CPU・HPC・GPU の区分と構成）ごとの単価で計算するよう変更（実行時間が 60 秒に満たない場合は 60 秒として計算）</p></li>
+<li><p>計算リソースの GPU 区分は、GPU に対応したソフトウェアでのみ選べるよう変更し、選べる GPU 数もソフトウェアに応じて制限</p></li>
 <li><p>Ver.6.1.2 以前に作成した Job と Ver.7.0 で作成した Job とで、Job 詳細ページおよび Edit Job ダイアログでの入力内容の表示が異なるよう変更</p></li>
 <li><p>AWS ParallelCluster 環境で Job をキャンセルすると、内部処理のエラーによりステータスが更新されないまま残ってしまう場合がある問題を解消</p></li>
 <li><p>計算リソース（スレッド数・ノード数など）の設定で、上限や下限を超える値を入力しても警告なく丸められてしまう問題を解消</p></li>
 <li><p>AWS 側のノード入れ替えや Spot インスタンス回収などにより Job が自動的に再実行された場合、必ず失敗してしまう問題を解消</p></li>
 <li><p>Job 詳細ページに、参加していない Project の情報が表示される場合がある問題を解消</p></li>
+<li><p>ポイント残高が不足している場合でも Job を実行できてしまう場合がある問題を解消</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -210,8 +301,17 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <div class="line"><br /></div>
 </div>
 </li>
+<li><p>計算結果の可視化</p>
+<ul class="simple">
+<li><p>計算は正常に終了したものの一部の出力ファイルが作成されなかった Job で、計算結果や Property を表示しようとするとエラーになる場合がある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
 <li><p>ファイル</p>
 <ul class="simple">
+<li><p>Material 詳細画面の「ファイル」で、Job の有無にかかわらず Material 自身のファイルは閲覧のみとし、編集できないよう変更</p></li>
 <li><p>「rsdft.atom」ファイルを直接編集して保存すると、「sysinfo.json」ファイルが更新されないまま残り、その後の Job 作成でエラーになる場合がある問題を解消</p></li>
 </ul>
 <div class="line-block">
@@ -221,7 +321,6 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>ヘッダーメニュー</p>
 <ul class="simple">
 <li><p>ヘッダーメニューのお知らせアイコンに、未読件数のバッジを表示するよう追加</p></li>
-<li><p>ヘッダーメニューに移動用のメニューを追加し、Material 詳細画面から Dashboard の各一覧へ直接遷移できるよう変更</p></li>
 <li><p>ヘッダーメニューに重複していた「マニュアル」のリンクを整理し、ヘルプアイコンにまとめるよう変更</p></li>
 <li><p>Users 画面で、他ユーザーの権限変更や削除が失敗した場合に、強制ログアウトせずエラーメッセージを表示するよう変更</p></li>
 <li><p>Tenant 内で唯一の Owner 権限ユーザーが自身の Role を変更すると、Tenant 内に Owner 権限ユーザーが一人もいなくなってしまう問題を解消</p></li>
@@ -232,6 +331,7 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 </li>
 <li><p>全般</p>
 <ul class="simple">
+<li><p>画面の英語表示に対応し、プロフィールの「表示言語（Language）」で日本語と英語を切り替えられる機能を追加</p></li>
 <li><p>サイト全体で文字サイズの統一を行うよう変更</p></li>
 <li><p>一部のファイル取得処理で、想定と異なるパスのファイルが読み取られる可能性があった問題を解消</p></li>
 <li><p>プロジェクトにメンバーを追加する際、別グループのユーザーを誤って追加できてしまう場合がある問題を解消</p></li>
@@ -253,6 +353,8 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>Quantum ESPRESSO</p>
 <ul class="simple">
 <li><p>投影状態密度（PDOS）の計算を追加</p></li>
+<li><p>計算が収束しないまま終了した Job の Status が Succeeded になる場合があった問題を解消し、Failed になるよう変更。電子バンド構造・状態密度計算（DOS）などの複数ステップの計算では、SCF 計算が収束しなかった時点で以降のステップを実行せずに終了するよう変更</p></li>
+<li><p>X線吸収スペクトル（XSpectra）では、「スピン」でノンコリニア磁性を選べないよう変更し、その理由を画面に表示（XSpectra がノンコリニア磁性の計算に対応しておらず、SCF のみ成功して次のステップが必ず失敗するため）</p></li>
 <li><p>NEB の Job 作成で、始点と終点の構造で原子数・元素種が一致しない組み合わせを選んでも、確認や警告なく作成できてしまう問題を解消</p></li>
 <li><p>ecutrho（密度カットオフ）が ecutwfc（波動関数カットオフ）を下回る組み合わせを指定しても、警告なく Job が作成できてしまう問題を解消</p></li>
 <li><p>Electron Band Structure で、固有値の値によっては計算結果が正しく表示されない場合がある問題を解消</p></li>
@@ -260,6 +362,10 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>X-Spectra で、Core.wfc ファイルが読み込まれない場合がある問題を解消</p></li>
 <li><p>Energy Barrier (NEB) の Site property settings で拘束条件を設定しても、入力ファイル「neb.in」には反映されない問題を解消</p></li>
 <li><p>Electron Band Structure・Electron DOS の Job で、MPI process 数を増やすと実行に失敗する場合がある問題を解消</p></li>
+<li><p>電子バンド構造・状態密度計算（DOS）で、SCF 計算の計算時間しか表示されなかった問題を解消し、ステップごとの計算時間（SCF計算時間・NSCF計算時間・Bands計算時間・DOS計算時間）を表示するよう変更</p></li>
+<li><p>NEB（Nudged Elastic Band）で、構造最適化後の構造を初期構造・終期構造に指定しても、入力ファイルには最適化前の構造が設定される場合がある問題を解消（構造最適化後の構造は、計算結果の「Materialとして保存」で新しい Material として保存してから指定します）</p></li>
+<li><p>入力ファイルを直接アップロードして Job を作成する際に、Quloud が用意していない擬ポテンシャルファイルを一緒にアップロードしても、計算で読み込まれない問題を解消</p></li>
+<li><p>X線吸収スペクトル（XSpectra）で、計算タイプを「XANES 四重極」とし X 線 k ベクトルの成分をすべて 0 にしても Job が作成でき、実行すると計算が失敗する問題を解消（作成時にエラーを表示するよう変更）</p></li>
 <li><p>金属的な物質のバンド構造計算では、価電子帯上端・伝導帯下端・バンドギャップの表示が実態に即さない場合があることを明記</p></li>
 </ul>
 <div class="line-block">
@@ -277,6 +383,7 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 <li><p>LAMMPS</p>
 <ul class="simple">
 <li><p>LAMMPS の計算結果に Enthalpy を追加</p></li>
+<li><p>古典分子動力学のアンサンブルが NVT・NPT のとき、温度・圧力の設定を、温度・（NPT では圧力）・ステップ数の組を複数の区間として並べる「温度スケジュール」に変更（最後の区間で計測を含む本番の MD を実行し、それより前の区間は平衡化のための遷移区間として使用）</p></li>
 <li><p>LAMMPS の構造最適化の計算結果で、セルが傾斜している場合でも最終構造のモデル図が直方体として表示されてしまう問題を解消</p></li>
 <li><p>LAMMPS の MD でタイムステップに 0 を入力できてしまい、ジョブ作成後の実行が必ず失敗する問題を解消</p></li>
 <li><p>アップロードした原子間ポテンシャルファイルの元素定義が構造の元素と一致しない場合でも、警告なく計算が実行されていた問題を解消</p></li>
@@ -1016,7 +1123,7 @@ Ver.7.0 の項には、本番稼働中の Ver.6.1.2 と比べて利用者から�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 9月 17, 2026
+      <span class="lastupdated">最終更新: 10月 06, 2026
       </span></p>
   </div>
 

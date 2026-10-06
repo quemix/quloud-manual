@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-09-17T08:02:23+09:00" />
+    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>13. 入出力ファイルとログ</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -4812,18 +4812,28 @@ TYPE               4
 </thead>
 <tbody>
 <tr class="row-even"><td><p>入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_JXC_XCPLTEN_Dij.dat</span></code></p></td>
+<td><p>親 JXC の DMI ベクトルの結合表（結合ごとの方式のみ）</p></td>
+<td><p>text</p></td>
+</tr>
+<tr class="row-odd"><td><p>入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">boundary.in</span></code></p></td>
 <td><p>境界条件</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-odd"><td><p>入力</p></td>
+<tr class="row-even"><td><p>入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">control.in</span></code></p></td>
 <td><p>制御パラメータ</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>入力</p></td>
+<tr class="row-odd"><td><p>入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">heis.in</span></code></p></td>
 <td><p>Heisenbergモデル入力ファイル</p></td>
+<td><p>text</p></td>
+</tr>
+<tr class="row-even"><td><p>入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">heis_bonds.in</span></code></p></td>
+<td><p>結合ごとの交換（J_iso・DMI）の表（結合ごとの方式のみ）</p></td>
 <td><p>text</p></td>
 </tr>
 <tr class="row-odd"><td><p>入力</p></td>
@@ -5310,6 +5320,11 @@ TYPE               4
 <tr class="row-odd"><td><p>主な出力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">psi4.out</span></code></p></td>
 <td><p>Psi4 計算ログ（最終エネルギー・最適化構造を含む）</p></td>
+<td><p>text</p></td>
+</tr>
+<tr class="row-even"><td><p>構造</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft.atom.out.xyz</span></code></p></td>
+<td><p>Psi4 構造最適化後の最終構造（XYZ形式）</p></td>
 <td><p>text</p></td>
 </tr>
 </tbody>
@@ -7002,36 +7017,41 @@ TYPE               4
 <td><p>text</p></td>
 </tr>
 <tr class="row-even"><td><p>入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_lattice_orientation.json</span></code></p></td>
+<td><p>.pot の格子を標準の向きへ揃えたときの判定結果（空間群・回転行列）</p></td>
+<td><p>json</p></td>
+</tr>
+<tr class="row-odd"><td><p>入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">occupation.dat</span></code></p></td>
 <td><p>サイト占有率（kkr_occupancy 由来）</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-odd"><td><p>主な出力</p></td>
+<tr class="row-even"><td><p>主な出力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_SCF.log</span></code></p></td>
 <td><p>SCF 反復表（kkrscfMPI 自身が書く。結果抽出の一次ソース）</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>補助出力</p></td>
+<tr class="row-odd"><td><p>補助出力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.pot_new</span></code></p></td>
 <td><p>収束後ポテンシャル（交換結合パラメータ計算の入力になる）</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-odd"><td><p>補助出力</p></td>
+<tr class="row-even"><td><p>補助出力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_SCF*.dos</span></code></p></td>
 <td><p>SCF 開始時の状態密度</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>構造</p></td>
+<tr class="row-odd"><td><p>構造</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code></p></td>
 <td><p>原子構造ファイル</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-odd"><td><p>ログ</p></td>
+<tr class="row-even"><td><p>ログ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">buildbot.log</span></code></p></td>
 <td><p>ビルドボットログ</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>ログ</p></td>
+<tr class="row-odd"><td><p>ログ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_scf.exec.log</span></code></p></td>
 <td><p>kkrscfMPI の標準出力</p></td>
 <td><p>text</p></td>
@@ -7066,9 +7086,19 @@ TYPE               4
 <td><p>SPR-KKR JXC 入力ファイル</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>主な出力</p></td>
+<tr class="row-even"><td><p>入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_JXC_kmesh.json</span></code></p></td>
+<td><p>全サイト出力（NOSYM）での NKTAB の換算の記録</p></td>
+<td><p>json</p></td>
+</tr>
+<tr class="row-odd"><td><p>主な出力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_JXC_J_ij.dat</span></code></p></td>
 <td><p>交換結合パラメータ J_ij データファイル</p></td>
+<td><p>text</p></td>
+</tr>
+<tr class="row-even"><td><p>主な出力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_JXC_XCPLTEN_Jij.dat</span></code></p></td>
+<td><p>交換結合テンソル（J_xx, J_yy, J_xy, J_yx）の結合表（MODE FREL）</p></td>
 <td><p>text</p></td>
 </tr>
 <tr class="row-odd"><td><p>補助出力</p></td>
@@ -7076,17 +7106,22 @@ TYPE               4
 <td><p>J_ij グラフファイル（元素名がファイル名に入る）</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>構造</p></td>
+<tr class="row-even"><td><p>補助出力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob_JXC_XCPLTEN_Dij.dat</span></code></p></td>
+<td><p>DMI ベクトル（D_x, D_y, D_z）の結合表（MODE FREL）</p></td>
+<td><p>text</p></td>
+</tr>
+<tr class="row-odd"><td><p>構造</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code></p></td>
 <td><p>原子構造ファイル</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-odd"><td><p>ログ</p></td>
+<tr class="row-even"><td><p>ログ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">buildbot.log</span></code></p></td>
 <td><p>ビルドボットログ</p></td>
 <td><p>text</p></td>
 </tr>
-<tr class="row-even"><td><p>ログ</p></td>
+<tr class="row-odd"><td><p>ログ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_jxc.exec.log</span></code></p></td>
 <td><p>kkrgenMPI の標準出力（キュリー温度の抽出元）</p></td>
 <td><p>text</p></td>
@@ -7110,7 +7145,7 @@ TYPE               4
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 9月 17, 2026
+      <span class="lastupdated">最終更新: 10月 06, 2026
       </span></p>
   </div>
 

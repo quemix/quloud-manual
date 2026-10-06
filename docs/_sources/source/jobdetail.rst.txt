@@ -6,7 +6,7 @@ Material 詳細画面
 
 .. note::
 
-   本章は Quloud Ver.7.0 を対象としています。記載内容の確認日は 2026 年 9 月 8 日です。
+   本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。
 
 |
 |
@@ -141,7 +141,7 @@ Enter で確定、Esc で取り消しです。
    * - 実行
      - Status が「Registered」の Job にだけ出ます（:doc:`runjob` の章）。
    * - キャンセル
-     - Status が「Submitted」「Prepared」「Running」の Job にだけ出ます。
+     - Status が「Submitted」「Prepared」「Running」の Job にだけ出ます。確認のダイアログが開きます（:doc:`runjob` の章）。
    * - 説明
      - Job の説明を編集します。
    * - 編集

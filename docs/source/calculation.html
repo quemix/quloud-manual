@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-09-18T10:39:11+09:00" />
+    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>9. 計算 Job の登録</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -203,7 +203,7 @@
 <span id="job-section"></span><h1><span class="section-number">9. </span>計算 Job の登録<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0 を対象としています。記載内容の確認日は 2026 年 9 月 14 日です。</p>
+<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -319,6 +319,9 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 <li><p><strong>交換結合パラメータ（SPRKKR）</strong> — 「SCF結果選択」</p></li>
 <li><p><strong>モンテカルロ磁性計算（Quloud-Mag）</strong> — 「JXC結果選択」</p></li>
 </ul>
+<p>NEB で構造最適化後の構造を初期構造・終期構造に使う場合は、先に計算結果の最終構造の
+カードで「Materialとして保存」を行い、保存した Material を指定してください
+（<a class="reference internal" href="visualization.html"><span class="doc">計算結果の可視化</span></a> の章）。</p>
 <p>各項目の意味・既定値・範囲は、この章の「入力項目」節をご参照ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -471,7 +474,10 @@ Job を登録する前にご確認ください。</p></li>
 元素や構造から組み立てられるためです。</p>
 <ul class="simple">
 <li><p><strong>擬ポテンシャル</strong> — 「擬ポテンシャルセット」と、元素ごとの擬ポテンシャルファイル</p></li>
-<li><p><strong>原子ごとの拘束条件・初期スピン</strong> — Material の原子サイトごとに指定します</p></li>
+<li><p><strong>原子ごとの拘束条件・初期スピン</strong> — Material の原子サイトごとに指定します。
+ただし Quantum ESPRESSO の初期スピンは原子ごとではなく、「スピン」でコリニア磁性
+またはノンコリニア磁性を選んだときに「擬ポテンシャル」の節に表示される、元素ごとの
+「初期スピン（starting_magnetization）」欄で指定します</p></li>
 <li><p><strong>HybMD の擬ポテンシャル</strong></p></li>
 <li><p><strong>X線吸収スペクトル用SCF の原子対応表</strong> — 「擬ポテンシャル」の節に、構造の
 原子の並び順と元素を対応付けた表が参考として表示されます。「吸収原子
@@ -1827,6 +1833,24 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>水モデル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">water_model</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tip3p</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>TIP3P（<code class="docutils literal notranslate"><span class="pre">tip3p</span></code>） / SPC/E（<code class="docutils literal notranslate"><span class="pre">spce</span></code>） / SPC（<code class="docutils literal notranslate"><span class="pre">spc</span></code>） / TIP4P-Ew（<code class="docutils literal notranslate"><span class="pre">tip4pew</span></code>） / OPC（<code class="docutils literal notranslate"><span class="pre">opc</span></code>） / OPC3（<code class="docutils literal notranslate"><span class="pre">opc3</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1992,6 +2016,24 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>水モデル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">water_model</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tip3p</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>TIP3P（<code class="docutils literal notranslate"><span class="pre">tip3p</span></code>） / SPC/E（<code class="docutils literal notranslate"><span class="pre">spce</span></code>） / SPC（<code class="docutils literal notranslate"><span class="pre">spc</span></code>） / TIP4P-Ew（<code class="docutils literal notranslate"><span class="pre">tip4pew</span></code>） / OPC（<code class="docutils literal notranslate"><span class="pre">opc</span></code>） / OPC3（<code class="docutils literal notranslate"><span class="pre">opc3</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -2135,7 +2177,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">V-rescale</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>V-rescale（推奨）（<code class="docutils literal notranslate"><span class="pre">V-rescale</span></code>） / Nosé-Hoover（<code class="docutils literal notranslate"><span class="pre">Nose-Hoover</span></code>） / Berendsen（<code class="docutils literal notranslate"><span class="pre">Berendsen</span></code>）</p></td>
+<td><p>V-rescale（推奨）（<code class="docutils literal notranslate"><span class="pre">V-rescale</span></code>） / Nosé-Hoover（<code class="docutils literal notranslate"><span class="pre">Nose-Hoover</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -9818,10 +9860,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>分散補正種別</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">psi4_dispersion_type</span></code></p></td>
@@ -9836,7 +9875,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p>D3(BJ)（推奨）（<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>） / D3(zero)（<code class="docutils literal notranslate"><span class="pre">d3zero</span></code>） / D2（<code class="docutils literal notranslate"><span class="pre">d2</span></code>） / NL（非局所）（<code class="docutils literal notranslate"><span class="pre">nl</span></code>）</p></td>
-<td><p>「ファンデルワールス補正」が「有効」のとき</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">params.vdw</span> <span class="pre">===</span> <span class="pre">true</span> <span class="pre">&amp;&amp;</span> <span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -9963,10 +10002,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>分散補正種別</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">psi4_dispersion_type</span></code></p></td>
@@ -9981,7 +10017,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p>D3(BJ)（推奨）（<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>） / D3(zero)（<code class="docutils literal notranslate"><span class="pre">d3zero</span></code>） / D2（<code class="docutils literal notranslate"><span class="pre">d2</span></code>） / NL（非局所）（<code class="docutils literal notranslate"><span class="pre">nl</span></code>）</p></td>
-<td><p>「ファンデルワールス補正」が「有効」のとき</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">params.vdw</span> <span class="pre">===</span> <span class="pre">true</span> <span class="pre">&amp;&amp;</span> <span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -10163,13 +10199,58 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>）</p></td>
+<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>） / Hybrid (HSE06)（<code class="docutils literal notranslate"><span class="pre">HSE06</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（a 軸）</p></td>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（a 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx1</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>厳密交換の q点メッシュ（b 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx2</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（c 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx3</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>k グリッド（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_a</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10187,7 +10268,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（a 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_a</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10208,7 +10289,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（b 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_b</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10226,7 +10307,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（b 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_b</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10247,7 +10328,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（c 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_c</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10265,7 +10346,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（c 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_c</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10286,7 +10367,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>荷電状態</p></td>
+<tr class="row-odd"><td><p>荷電状態</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
 <td><p>整数</p></td>
 <td><p>e</p></td>
@@ -10304,7 +10385,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>対称性利用</p></td>
+<tr class="row-even"><td><p>対称性利用</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">symmetry_use</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10325,7 +10406,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ファンデルワールス補正</p></td>
+<tr class="row-odd"><td><p>ファンデルワールス補正</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10346,7 +10427,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>電子占有数スメアリング</p></td>
+<tr class="row-even"><td><p>電子占有数スメアリング</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_method</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -10364,7 +10445,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>スメアリング幅</p></td>
+<tr class="row-odd"><td><p>スメアリング幅</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_width</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10379,7 +10460,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>平面波カットオフエネルギー</p></td>
+<tr class="row-even"><td><p>平面波カットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_wfc</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10394,7 +10475,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
+<tr class="row-odd"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_rho</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10409,7 +10490,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>有効遮蔽媒質</p></td>
+<tr class="row-even"><td><p>有効遮蔽媒質</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10430,7 +10511,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ESM境界条件</p></td>
+<tr class="row-odd"><td><p>ESM境界条件</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_bc</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -10445,7 +10526,7 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>bc1 (vac-slab-vac)（<code class="docutils literal notranslate"><span class="pre">bc1</span></code>） / bc2 (metal-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc2</span></code>） / bc3 (vac-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc3</span></code>）</p></td>
 <td><p>「有効遮蔽媒質」が「有効」のとき</p></td>
 </tr>
-<tr class="row-odd"><td><p>ESM電場</p></td>
+<tr class="row-even"><td><p>ESM電場</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_efield</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry/a.u.</p></td>
@@ -10616,13 +10697,58 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>）</p></td>
+<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>） / Hybrid (HSE06)（<code class="docutils literal notranslate"><span class="pre">HSE06</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（a 軸）</p></td>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（a 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx1</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>厳密交換の q点メッシュ（b 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx2</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（c 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx3</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>k グリッド（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_a</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10640,7 +10766,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（a 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_a</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10661,7 +10787,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（b 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_b</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10679,7 +10805,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（b 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_b</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10700,7 +10826,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（c 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_c</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -10718,7 +10844,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（c 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_c</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10739,7 +10865,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>荷電状態</p></td>
+<tr class="row-odd"><td><p>荷電状態</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
 <td><p>整数</p></td>
 <td><p>e</p></td>
@@ -10757,7 +10883,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>対称性利用</p></td>
+<tr class="row-even"><td><p>対称性利用</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">symmetry_use</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10778,7 +10904,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ファンデルワールス補正</p></td>
+<tr class="row-odd"><td><p>ファンデルワールス補正</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10799,7 +10925,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>電子占有数スメアリング</p></td>
+<tr class="row-even"><td><p>電子占有数スメアリング</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_method</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -10817,7 +10943,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>スメアリング幅</p></td>
+<tr class="row-odd"><td><p>スメアリング幅</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_width</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10832,7 +10958,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>平面波カットオフエネルギー</p></td>
+<tr class="row-even"><td><p>平面波カットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_wfc</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10847,7 +10973,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
+<tr class="row-odd"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_rho</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -10862,7 +10988,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>有効遮蔽媒質</p></td>
+<tr class="row-even"><td><p>有効遮蔽媒質</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -10883,7 +11009,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ESM境界条件</p></td>
+<tr class="row-odd"><td><p>ESM境界条件</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_bc</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -10898,7 +11024,7 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>bc1 (vac-slab-vac)（<code class="docutils literal notranslate"><span class="pre">bc1</span></code>） / bc2 (metal-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc2</span></code>） / bc3 (vac-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc3</span></code>）</p></td>
 <td><p>「有効遮蔽媒質」が「有効」のとき</p></td>
 </tr>
-<tr class="row-odd"><td><p>ESM電場</p></td>
+<tr class="row-even"><td><p>ESM電場</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_efield</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry/a.u.</p></td>
@@ -11117,13 +11243,58 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>）</p></td>
+<td><p>LDA（<code class="docutils literal notranslate"><span class="pre">LDA</span></code>） / GGA-PBE（<code class="docutils literal notranslate"><span class="pre">GGA-PBE</span></code>） / GGA-PBEsol（<code class="docutils literal notranslate"><span class="pre">GGA-PBEsol</span></code>） / Hybrid (HSE06)（<code class="docutils literal notranslate"><span class="pre">HSE06</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（a 軸）</p></td>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（a 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx1</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>厳密交換の q点メッシュ（b 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx2</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-even"><td><p>厳密交換の q点メッシュ（c 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exx_nqx3</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「交換相関汎関数」が「Hybrid (HSE06)」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>k グリッド（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_a</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -11141,7 +11312,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（a 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_a</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11162,7 +11333,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（b 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_b</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -11180,7 +11351,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（b 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_b</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11201,7 +11372,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>k グリッド（c 軸）</p></td>
+<tr class="row-odd"><td><p>k グリッド（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_c</span></code></p></td>
 <td><p>整数</p></td>
 <td><ul class="simple">
@@ -11219,7 +11390,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>k グリッドオフセット（c 軸）</p></td>
+<tr class="row-even"><td><p>k グリッドオフセット（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">kgrid_offset_c</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11240,7 +11411,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>荷電状態</p></td>
+<tr class="row-odd"><td><p>荷電状態</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
 <td><p>整数</p></td>
 <td><p>e</p></td>
@@ -11258,7 +11429,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>対称性利用</p></td>
+<tr class="row-even"><td><p>対称性利用</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">symmetry_use</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11279,7 +11450,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ファンデルワールス補正</p></td>
+<tr class="row-odd"><td><p>ファンデルワールス補正</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11300,7 +11471,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>電子占有数スメアリング</p></td>
+<tr class="row-even"><td><p>電子占有数スメアリング</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_method</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -11318,7 +11489,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>スメアリング幅</p></td>
+<tr class="row-odd"><td><p>スメアリング幅</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">smearing_width</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -11333,7 +11504,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>平面波カットオフエネルギー</p></td>
+<tr class="row-even"><td><p>平面波カットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_wfc</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -11348,7 +11519,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
+<tr class="row-odd"><td><p>密度・ポテンシャルカットオフエネルギー</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ecut_rho</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry</p></td>
@@ -11363,7 +11534,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>有効遮蔽媒質</p></td>
+<tr class="row-even"><td><p>有効遮蔽媒質</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm</span></code></p></td>
 <td><p>有効・無効</p></td>
 <td><ul class="simple">
@@ -11384,7 +11555,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ESM境界条件</p></td>
+<tr class="row-odd"><td><p>ESM境界条件</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_bc</span></code></p></td>
 <td><p>選択</p></td>
 <td><ul class="simple">
@@ -11399,7 +11570,7 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>bc1 (vac-slab-vac)（<code class="docutils literal notranslate"><span class="pre">bc1</span></code>） / bc2 (metal-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc2</span></code>） / bc3 (vac-slab-metal)（<code class="docutils literal notranslate"><span class="pre">bc3</span></code>）</p></td>
 <td><p>「有効遮蔽媒質」が「有効」のとき</p></td>
 </tr>
-<tr class="row-odd"><td><p>ESM電場</p></td>
+<tr class="row-even"><td><p>ESM電場</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">esm_efield</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>Ry/a.u.</p></td>
@@ -13076,10 +13247,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NSCF k グリッド（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qe_dos_kgrid_b</span></code></p></td>
@@ -13094,10 +13262,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NSCF k グリッド（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qe_dos_kgrid_c</span></code></p></td>
@@ -13112,10 +13277,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NSCF k グリッドオフセット（a 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qe_dos_kgrid_offset_a</span></code></p></td>
@@ -13133,10 +13295,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NSCF k グリッドオフセット（b 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qe_dos_kgrid_offset_b</span></code></p></td>
@@ -13154,10 +13313,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NSCF k グリッドオフセット（c 軸）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">qe_dos_kgrid_offset_c</span></code></p></td>
@@ -13175,10 +13331,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>「exchange_correlation」が「HSE06」以外のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -13754,27 +13907,12 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>冷却開始温度</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">radonpy_tg_temp_high</span></code></p></td>
-<td><p>数値</p></td>
-<td><p>K</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">600.0</span></code></p></td>
-<td><p>100.0 以上、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>温度ステップ</p></td>
+<tr class="row-even"><td><p>温度ステップ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">radonpy_tg_temp_step</span></code></p></td>
 <td><p>数値</p></td>
 <td><p>K</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">20.0</span></code></p></td>
-<td><p>1.0 以上、必須</p></td>
+<td><p>1.0 以上 35.0 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -13840,7 +13978,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
 <td><p>1 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
@@ -17355,6 +17493,21 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>全サイトの結合を出力する（結合ごとの Mag MC 用、FREL のみ）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_jxc_all_sites</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>しない（<code class="docutils literal notranslate"><span class="pre">0</span></code>） / する（<code class="docutils literal notranslate"><span class="pre">1</span></code>）</p></td>
+<td><p>「計算モード (MODE)」が「FREL (完全相対論的)」のとき</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -17375,7 +17528,7 @@ Job を登録する前にご確認ください。</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 9月 18, 2026
+      <span class="lastupdated">最終更新: 10月 06, 2026
       </span></p>
   </div>
 

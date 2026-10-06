@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-09-16T11:15:54+09:00" />
+    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10. 計算 Job の実行</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -123,7 +123,7 @@
 <span id="runjob-section"></span><h1><span class="section-number">10. </span>計算 Job の実行<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0 を対象としています。記載内容の確認日は 2026 年 9 月 14 日です。</p>
+<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -289,6 +289,10 @@
 <p>対応している場合も、選べる GPU 数はソフトウェアによって 1 基だけに絞られることが
 あります。選べない枚数の列は押せない状態になり、絞られている場合は表の下に選べる
 枚数が注記されます。</p>
+<p><strong>LAMMPS で原子間ポテンシャルに SevenNet または FairChem UMA を指定した Job は、
+1 プロセスで実行されます。</strong> CPU 区分・HPC 区分では MPI プロセス数が 1 に固定され、
+vCPU はスレッド数として使われます。HPC 区分では 1 ノードだけを選べます。この場合、
+CPU タブ・HPC タブの上部にその旨が表示されます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -310,13 +314,13 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>CPU</p></td>
-<td><p>72 時間</p></td>
+<td><p>71 時間（分ベースでは 4315 分）</p></td>
 </tr>
 <tr class="row-odd"><td><p>HPC</p></td>
-<td><p>48 時間</p></td>
+<td><p>47 時間（分ベースでは 2875 分）</p></td>
 </tr>
 <tr class="row-even"><td><p>GPU</p></td>
-<td><p>48 時間</p></td>
+<td><p>47 時間（分ベースでは 2875 分）</p></td>
 </tr>
 </tbody>
 </table>
@@ -341,7 +345,7 @@ Status が「Submitted」に変わります。</p>
 </section>
 <section id="id8">
 <h2><span class="section-number">10.4. </span>詳細設定<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
-<p>MPI プロセス数・スレッド数・メモリ・実行時間上限（秒）を直接指定する場合は、
+<p>MPI プロセス数・スレッド数・メモリを直接指定する場合は、
 ダイアログ右上の「詳細設定を開く」を押します。</p>
 <figure class="align-default" id="id20">
 <img alt="「計算リソース詳細設定」の画面。右上に「CPU区分」のバッジと「簡易設定に戻る」のリンクがある。「並列数（最大: MPIプロセス数 × スレッド数 = 64）」の下に、MPIプロセス数、スレッド数、ノード数、必要 vCPU 数、メモリ (GB)、実行時間上限 (秒) の入力欄が並ぶ。ノード数と必要 vCPU 数は入力できない状態になっている。" src="../_images/runjob_dialog_advanced.png" />
@@ -353,7 +357,10 @@ Status が「Submitted」に変わります。</p>
 <li><p>直前に選んでいた区分の値が初期値として入ります。区分は右上のバッジで確認できます</p></li>
 <li><p>「必要 vCPU 数」は MPI プロセス数・スレッド数・メモリから自動で決まります。
 直接は入力できません</p></li>
-<li><p>実行時間上限は秒で指定します。最大は 259200 秒（72 時間）です</p></li>
+<li><p>実行時間上限は、簡易設定と同じく時間または分で指定します。最大値も簡易設定と
+同じです（「3. 実行時間の上限を決める」の表）</p></li>
+<li><p>LAMMPS で原子間ポテンシャルに SevenNet・FairChem UMA を指定した Job では、
+MPI プロセス数は 1 に固定され、変更できません</p></li>
 <li><p>「簡易設定に戻る」を押すと、カードや表から選ぶ画面に戻ります</p></li>
 </ul>
 <div class="line-block">
@@ -440,9 +447,12 @@ Status・計算ログ・ファイル一覧のいずれも、画面を再読み�
 <section id="id10">
 <h2><span class="section-number">10.6. </span>Job のキャンセル<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <p>Status が「Submitted」「Prepared」「Running」の Job には、画面右上に
-「ジョブをキャンセル」が表示されます。押すと計算サーバ側で計算が打ち切られ、
-しばらくすると Status が「Cancelled」に変わります。確認のダイアログは出ません。</p>
-<p>ジョブ一覧の「⋮」から「キャンセル」を選んでも同じです。</p>
+「ジョブをキャンセル」が表示されます。押すと「ジョブをキャンセル」の確認ダイアログが
+開き、「「（Job 名）」の実行をキャンセルしますか？」と表示されます。
+「キャンセルする」を押すと計算サーバ側で計算が打ち切られ、「キャンセルを受け付けました。」と
+表示されたあと、しばらくすると Status が「Cancelled」に変わります。「戻る」を押すと
+キャンセルせずにダイアログを閉じます。</p>
+<p>ジョブ一覧の「⋮」から「キャンセル」を選んだ場合も、同じ確認ダイアログが開きます。</p>
 <p>キャンセルした Job も、実行していた時間の分だけポイントを消費します。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -547,7 +557,7 @@ Job にだけ表示されます。実行し直したい場合は「ジョブを�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 9月 16, 2026
+      <span class="lastupdated">最終更新: 10月 06, 2026
       </span></p>
   </div>
 
