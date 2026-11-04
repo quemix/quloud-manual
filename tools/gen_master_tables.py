@@ -40,6 +40,8 @@ INPUT_TYPE_JA = {
     "file": "ファイル",
     "string": "文字列",
     "text": "文字列",
+    # GROMACS の分子種ごとの正味電荷（Ver.7.0.2）。画面は「分子式」「正味電荷」の行を足していく表
+    "species_charges": "表（分子式・正味電荷）",
 }
 
 
@@ -48,6 +50,8 @@ INPUT_TYPE_JA = {
 
 def format_default(value) -> str:
     if value is None or value == "":
+        return "-"
+    if isinstance(value, (list, dict)) and not value:
         return "-"
     if isinstance(value, bool):
         return "有効" if value else "無効"
@@ -422,6 +426,9 @@ _NUM = re.compile(r"\[0-9\]\+")
 _CASE_CLASS = re.compile(r"\[([A-Za-z])([A-Za-z])\]")
 _BRACE_LIST = re.compile(r"^\*\.\{([A-Za-z0-9,]+)\}$")
 _ALT = re.compile(r"^\^\(([^()]+)\)\$$")
+# {A,B}：出力ファイルの照合は File.fnmatch?（FNM_EXTGLOB）なので、波括弧は「A または B」。
+# 入れ子は扱わない（_BRACE_ALTS に合わないので原文のまま出る）。
+_BRACE_ALTS = re.compile(r"^\{([^{}]+,[^{}]+)\}$")
 _NEGLOOKAHEAD = re.compile(r"^\^\(\?!\.\*\\?\.(.+?)\\?\.\)")
 
 
@@ -453,6 +460,12 @@ def format_filename_pattern(pattern) -> str:
     if m:
         exts = " / ".join(f"``.{e}``" for e in m.group(1).split(","))
         return f"拡張子が {exts} のいずれか"
+
+    m = _BRACE_ALTS.match(s)
+    if m:
+        # glob の [0-9] は数字 1 文字。正規表現の [0-9]+ と同じく <番号> にする
+        parts = [f"``{p.replace('[0-9]', '<番号>')}``" for p in m.group(1).split(",")]
+        return " または ".join(parts)
 
     if not re.search(r"[\^\$\(\)\[\]\|\?\+\\]", s):
         return f"``{s}``"

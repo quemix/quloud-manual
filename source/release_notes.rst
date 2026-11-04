@@ -4,13 +4,15 @@
 
 .. note::
 
-   本章は Quloud Ver.7.0.1 を対象としています（確認日：2026 年 10 月 6 日）。
-   Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と比べて、
-   利用者から見える変化のみを記載しています。
+   本章は Quloud Ver.7.0.2 を対象としています（確認日：2026 年 11 月 4 日）。
+   Ver.7.0.2 の項には Ver.7.0.1 と比べて、Ver.7.0.1 の項には Ver.7.0 と比べて、
+   Ver.7.0 の項には Ver.6.1.2 と比べて、利用者から見える変化のみを記載しています。
 
 
 |
 |
+
+.. include:: _generated/release_notes_v702.rst
 
 .. include:: _generated/release_notes_v701.rst
 

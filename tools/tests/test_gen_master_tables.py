@@ -131,6 +131,10 @@ class TestFormatDefault(unittest.TestCase):
     def test_empty_string_is_hyphen(self):
         self.assertEqual(g.format_default(""), "-")
 
+    def test_empty_list_is_hyphen(self):
+        # gromacs_species_charges の既定値 []（行が無い＝すべて中性）。``[]`` と出しても読者に意味が無い
+        self.assertEqual(g.format_default([]), "-")
+
 
 class TestFormatValidation(unittest.TestCase):
     def test_empty(self):
@@ -403,6 +407,19 @@ class TestFormatFilenamePattern(unittest.TestCase):
         out = g.format_filename_pattern(r"^(?!.*\.dft12\.).*\.[uU][pP][fF]$")
         self.assertEqual(out, "``<名前>.upf``（``.dft12.`` を含むものを除く）")
         self.assertNotIn("<名前><名前>", out)
+
+    def test_brace_alternatives_list_each_name(self):
+        # 出力ファイルの照合は File.fnmatch?（FNM_EXTGLOB）なので {A,B} は「A または B」
+        out = g.format_filename_pattern("{psi4.log,*_psi4*.log}")
+        self.assertEqual(out, "``psi4.log`` または ``*_psi4*.log``")
+
+    def test_brace_alternatives_digit_class_becomes_placeholder(self):
+        out = g.format_filename_pattern("{eq.xtc,eq[0-9].xtc}")
+        self.assertEqual(out, "``eq.xtc`` または ``eq<番号>.xtc``")
+
+    def test_nested_brace_is_emitted_verbatim(self):
+        weird = "{a,{b,c}}"
+        self.assertEqual(g.format_filename_pattern(weird), f"``{weird}``")
 
     def test_unparsable_is_emitted_verbatim(self):
         # 推測で書き換えると存在しないファイル名を載せることになる

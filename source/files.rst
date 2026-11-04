@@ -772,7 +772,7 @@ X線吸収計算を行う xspectra.x 用の入力
     xepsilon(1) = 0
     xepsilon(2) = 0
     xepsilon(3) = 1
-    xcoordcrys = .true.
+    xcoordcrys = .false.
     xonly_plot = .false.
     x_save_file = 'xanes.sav'
     xe0 = 10000

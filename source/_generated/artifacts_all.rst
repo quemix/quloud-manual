@@ -1,7 +1,7 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: 9fecad1b473b6e34bf4c9dcbda4b1616157be2f9 (dev_v701_ji)
-.. マスタ取得日時（dump 実行）: 2026-10-06T04:46:53Z
-.. マスタ同期日時: 2026-10-02T09:25:04Z
+.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
+.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
+.. マスタ同期日時: 2026-10-29T22:59:11Z
 .. 再生成: make dump && make generate
 
 
@@ -1422,7 +1422,7 @@ QM構造最適化 / RESP電荷
      - QM計算結果（HOMO/LUMO/双極子/偏極率等）
      - json
    * - ログ
-     - ``psi4.log``
+     - ``psi4.log`` または ``*_psi4*.log``
      - Psi4計算ログ
      - text
 
@@ -1447,15 +1447,15 @@ QM構造最適化 / RESP電荷
      - 平衡化MD結果（密度・エネルギー・Rg等）
      - json
    * - 補助出力
-     - ``polymer_cell.lammps``
+     - ``polymer_cell.lammps`` または ``eq<番号>_last.data``
      - LAMMPSデータファイル（高分子非晶セル）
      - text
    * - トラジェクトリ
-     - ``eq.xtc``
+     - ``eq.xtc`` または ``eq<番号>.xtc``
      - 平衡化MDトラジェクトリ（XTC形式）
      - binary
    * - ログ
-     - ``eq.log``
+     - ``eq.log`` または ``eq<番号>.log``
      - LAMMPS平衡化MDログ
      - text
 
@@ -1518,7 +1518,7 @@ QM構造最適化 / RESP電荷
      - 熱伝導率計算結果（κ/熱拡散率等）
      - json
    * - ログ
-     - ``tc.log``
+     - ``tc.log`` または ``nemd_TC-MP_*.log``
      - LAMMPS NEMD計算ログ
      - text
 
@@ -1539,7 +1539,7 @@ QM構造最適化 / RESP電荷
      - ヤング率・応力ひずみ計算結果
      - json
    * - ログ
-     - ``elong.log``
+     - ``elong.log`` または ``eq<番号>_deform_*.log``
      - LAMMPS変形MDログ
      - text
 
@@ -1560,7 +1560,7 @@ QM構造最適化 / RESP電荷
      - 複素誘電率計算結果（ε'/ε''/tan δ）
      - json
    * - ログ
-     - ``dielectric.log``
+     - ``dielectric.log`` または ``ef_*GHz_*EF_*.log``
      - LAMMPS電場印加MDログ
      - text
 
