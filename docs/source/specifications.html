@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>15. 仕様</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.1
+                ver.7.0.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -121,7 +121,7 @@
 <h1><span class="section-number">15. </span>仕様<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
+<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -355,36 +355,41 @@
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD</p></td>
 </tr>
 <tr class="row-even"><td><p>RadonPy</p></td>
+<td><p>溶解度パラメータ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_sp</span></code></p></td>
+<td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 溶解度パラメータ</p></td>
+</tr>
+<tr class="row-odd"><td><p>RadonPy</p></td>
 <td><p>ガラス転移温度</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_tg</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → ガラス転移温度</p></td>
 </tr>
-<tr class="row-odd"><td><p>RadonPy</p></td>
+<tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>熱伝導率</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_tc</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 熱伝導率</p></td>
 </tr>
-<tr class="row-even"><td><p>RadonPy</p></td>
+<tr class="row-odd"><td><p>RadonPy</p></td>
 <td><p>ヤング率（機械特性）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_elong</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → ヤング率（機械特性）</p></td>
 </tr>
-<tr class="row-odd"><td><p>RadonPy</p></td>
+<tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>複素誘電率</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_dielectric</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 複素誘電率</p></td>
 </tr>
-<tr class="row-even"><td><p>Psi4</p></td>
+<tr class="row-odd"><td><p>Psi4</p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-odd"><td><p>Psi4</p></td>
+<tr class="row-even"><td><p>Psi4</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-even"><td><p>Psi4</p></td>
+<tr class="row-odd"><td><p>Psi4</p></td>
 <td><p>分子振動解析</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code></p></td>
 <td><p>構造最適化 → 分子振動解析</p></td>
@@ -442,26 +447,18 @@
 <section id="quantum-espresso">
 <h4><span class="section-number">15.3.3.1. </span>Quantum ESPRESSO に関する注意事項<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h4>
 <p>すべての Job につきまして、Thread 数を増やすと計算時間が長くなる場合がございますのでご注意ください。</p>
-<p><strong>Ver.7.0.0 では、交換相関汎関数で HSE06 の指定ができなくなっています。</strong></p>
+<p><strong>交換相関汎関数の「Hybrid (HSE06)」は、Ver.7.0.1 から再び選べるようになりました。</strong> 自己無撞着電子状態計算（SCF）・構造最適化・格子定数最適化と、SCF から始まる固定ポテンシャル電子状態計算・電子バンド構造・状態密度計算（DOS）・投影状態密度（PDOS）で選べます。フォノン計算・NEB・X線吸収スペクトル（XSpectra）・FLARE では使えず、ノンコリニア磁性とも組み合わせられません。擬ポテンシャルはノルム保存型だけを使えます。電子バンド構造では、スピン偏極は使えず、「対称性利用」を有効にする必要があります。計算時間が大きく増えますのでご注意ください。</p>
+<p>Ver.7.0.1 より前に、交換相関汎関数を GGA-PBEsol として作成した Job は、入力ファイルに PBEsol の指定が無く、GGA-PBE で計算されます（実行済みの結果も GGA-PBE によるものです）。PBEsol で計算する場合は、Job を作成し直してください。</p>
 <p><strong>コリニア磁性 / ノンコリニア磁性計算での初期スピンは、Quantum ESPRESSO の場合、元素ごとにしか設定できません。</strong> 「スピン」でコリニア磁性またはノンコリニア磁性を選ぶと、「擬ポテンシャル」の節に元素ごとの「初期スピン（starting_magnetization）」欄が表示されますので、そこで指定してください。Ver.6.1.2 以前に作成した Job で、同じ元素の原子ごとに異なる値を設定していた場合には、その平均値が採用されますのでご注意ください。</p>
 <p>金属的な物質を計算した場合、価電子帯上端・伝導帯下端・バンドギャップの表示が適切でない場合があります。Quloud は対象の物質が金属的かどうかを判定していないため、半導体・絶縁体と同じ形式でこれらの値を表示します。価電子帯上端の値が伝導帯下端の値より大きく表示される等、不自然な表示になることがありますので、あわせてバンド構造の図もご確認ください。</p>
 <p>擬ポテンシャルファイルなど、ファイルをご自身でアップロードする際にファイル名として使用できるのは、英数字・日本語（漢字・かな等）・<code class="docutils literal notranslate"><span class="pre">.``（ピリオド）・</span></code>-<code class="docutils literal notranslate"><span class="pre">（ハイフン）・``+``（プラス）・``_``（アンダースコア）です。これら以外の記号（空白や括弧など）が含まれる場合は自動的に</span> <span class="pre">``_</span></code> に置き換えられますので、意図した名前になっているか、アップロード後にご確認ください。</p>
 <p>X線吸収スペクトル（XSpectra）では、下記の点にご注意ください。</p>
-<ul>
+<ul class="simple">
 <li><p>「スピン」ではノンコリニア磁性を選べません。X線吸収スペクトルの計算がノンコリニア磁性に対応していないためです。</p></li>
 <li><p><strong>Ver.6.1.1 以前の入力ファイルを読み込むと、吸収サイトの情報が正しく反映されませんので、計算を実行する場合には Ver.6.1.2 以降で新しく Job を作成してください。</strong></p></li>
-<li><p>格子ベクトル間角度が 90° ではないマテリアルでは、X-Spectra の四重極計算をデフォルト設定のまま実行すると、X 線 k ベクトルと X 線偏極ベクトルとの直交性が満たされず、異常終了してしまいます。</p>
-<p>X 線 k ベクトルと X 線偏極ベクトルの各成分は、Cartesian 座標基準ではなく、マテリアルの格子ベクトル (<strong>a</strong><sub>1</sub>, <strong>a</strong><sub>2</sub>, <strong>a</strong><sub>3</sub>) の係数 (<em>n</em><sub>1</sub>, <em>n</em><sub>2</sub>, <em>n</em><sub>3</sub>) として解釈されます。そのため、</p>
-<ul class="simple">
-<li><p>X 線 k ベクトル：(0 0 1)</p></li>
-<li><p>X 線偏極ベクトル：(1 0 0)</p></li>
-</ul>
-<p>というデフォルト設定では、この２ベクトルはそれぞれ <strong>a</strong><sub>3</sub>, <strong>a</strong><sub>1</sub>と同一になります。例えば Si (mp-149) の構造ですと、この２ベクトルのなす角が 60° なので、計算を実行すると</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ERROR</span><span class="p">:</span> <span class="n">xkvec</span> <span class="ow">and</span> <span class="n">xepsilon</span> <span class="n">are</span> <span class="ow">not</span> <span class="n">orthogonal</span>
-</pre></div>
-</div>
-<p>というエラーが出てしまいます。このようなケースでは、２ベクトルの直交性が満たされるよう、計算実行前にご自身で設定変更をお願いいたします。</p>
-</li>
+<li><p>「X 線 k ベクトル」と「X 線偏極ベクトル」の各成分は、直交座標（Cartesian）の成分として解釈されます。Ver.7.0.1 より前は格子ベクトルの係数として解釈していたため、同じ値でも向きが異なります。既定値の (0 0 1)・(1 0 0) は、どの格子でも直交します。直交座標の向きは Quantum ESPRESSO の標準の向きで、結晶系によってはモデル図に表示される構造の向きと一致しない場合があります。</p></li>
+<li><p>四重極の計算で 2 つのベクトルが直交しない場合は、Job の作成時（「ジョブを編集」では保存時）にエラーになります。</p></li>
+<li><p>吸収原子が Li・B・C・N・O・F の場合、「X 線吸収端」は K 端だけを選べます（L 端のコアホール擬ポテンシャルが無いため）。</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -500,15 +497,16 @@
 <li><p>'.flare'</p></li>
 </ul>
 <p>アップロードした原子間ポテンシャルファイルは、Job の作成後に Edit Job ダイアログで変更できません。別のファイルを使う場合は、新しく Job を作成してください。</p>
-<p>原子間ポテンシャルに SevenNet・FairChem UMA を指定した場合、CPU 区分・HPC 区分では 1 プロセス（MPI プロセス数 1、HPC 区分は 1 ノード）で実行され、vCPU はスレッド数として使われます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p>
-<p>モデルのサイズが大きい場合、CHGNet のポテンシャルを利用するとメモリ不足によりエラーが出てしまいますので、Thread 数を増やして計算を実行してください。ただし、Thread 数を増やすと計算時間が長くなる場合がございますのでご注意ください。</p>
+<p>原子間ポテンシャルに SevenNet・FairChem UMA・CHGNet を指定した場合、CPU 区分・HPC 区分では 1 プロセス（MPI プロセス数 1、HPC 区分は 1 ノード）で実行され、並列数はスレッド数で指定します（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p>
+<p>モデルのサイズが大きい場合、CHGNet のポテンシャルを利用するとメモリ不足によりエラーになることがあります。その場合は、Run Job の詳細設定でメモリを増やして実行してください。</p>
 <p>Molecular Dynamics では、下記の点にご注意ください。</p>
 <ul class="simple">
 <li><p>MD Steps を多くとり過ぎると、メモリ不足により Atomic Structure Trajectory のアニメーションが表示されなくなります。</p></li>
 <li><p>Ver.6.1 より、Mean-Squared Displacement (msd) のデータを出力するファイル名が変更となり、その影響で、Ver.6.0 以前での msd のデータがグラフ表示されなくなっております。</p></li>
 </ul>
 <p>Molecular Dynamics の温度・圧力の設定は「温度スケジュール」欄に一本化されています。</p>
-<p>機械学習ポテンシャルに FairChem UMA を指定し、アンサンブルを NVT にした場合、温度スケジュールに複数の区間を指定するとエラーになります。単一区間であれば実行できます。</p>
+<p>原子間ポテンシャルに FairChem UMA を指定した場合、温度スケジュールは 1 行（1 区間）だけで、「行を追加」は表示されません。アンサンブルは NVE・NVT だけを選べます（NPT は選べません）。すでに 2 行以上ある、またはアンサンブルが NPT の Job で FairChem UMA に切り替えた場合は理由が表示され、「作成」（「ジョブを編集」では「保存」）を押せません。</p>
+<p>構造最適化が収束しないまま終了した場合（最大反復回数に達した場合など）、Job の Status は Succeeded のままですが、ジョブ詳細画面の計算結果の判定が警告（warning）となり、収束しなかったことが表示されます。結果を利用する前にご確認ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -516,8 +514,10 @@
 </section>
 <section id="gromacs">
 <h4><span class="section-number">15.3.3.5. </span>GROMACS に関する注意事項<a class="headerlink" href="#gromacs" title="Link to this heading"></a></h4>
-<p>GROMACS には、トポロジーファイル（力場・原子間結合の定義）をアップロードする欄はありません。入力した結晶構造から、AmberTools（GAFF2 力場・AM1-BCC 電荷）を用いて自動的に生成され、力場や電荷計算手法をユーザーが選択・変更することはできません。</p>
-<p>対象は有機分子の単一物質・混合系です。水も GAFF2・AM1-BCC でパラメータ化されるため、TIP3P・SPC 等の標準的な水モデルとは結果が異なります。生体分子力場や、金属・周期的な共有結合ネットワークを持つ構造には対応していません。水素原子を含まない構造は入力できません。</p>
+<p>GROMACS には、トポロジーファイル（力場・原子間結合の定義）をアップロードする欄はありません。入力した構造から自動的に生成されます。有機分子は AmberTools（GAFF2 力場・AM1-BCC 電荷）でパラメータ化され、力場や電荷計算手法をユーザーが選択・変更することはできません。水には「水モデル」で選んだモデル（既定は TIP3P）が使われます。</p>
+<p>対象は有機分子の単一物質・混合系です。生体分子力場や、金属・周期的な共有結合ネットワークを持つ構造には対応していません。水素原子を含まない分子種は、水や Na⁺・Cl⁻ などの単原子イオンのように Quloud がモデルを持つものを除いて扱えません（NO₃⁻ などの水素原子を含まない多原子イオンも扱えません）。</p>
+<p><strong>電荷を持つ分子を含む系では、Job 作成画面の「正味電荷（分子種ごと）」で分子種ごとの電荷を指定してください。</strong> 行ごとに分子式（例：NH4、CH3COO。大文字と小文字は区別されます）と正味電荷（-4〜+4 の 0 以外の整数）を入力します。書かない分子種は中性として扱われます。水と単原子イオンはモデルで電荷が決まるので、入力は要りません。系全体の電荷は 0 にしてください（対イオンを入れてください）。指定した分子式が構造中のどの分子種にも当たらない場合や、系全体の電荷が 0 でない場合は、Job の実行時にエラーになります。</p>
+<p><strong>セルの最も短い辺が 11.2 Å に満たない構造では、Job を作成できません。</strong> 静電相互作用のカットオフ半径を取れないためです。モデラーの格子パラメータでセルを広げてください。また、分子数の少ない疎な系では、セルが小さいと静電エネルギーが収束しないことがあります。モデラーの「セルを追加」では、分子の広がりに加える余白（既定 35 Å）を指定できます。Ver.7.0.2 より前に「セルを追加」で作成した Material は余白が 10 Å のため、セルが小さい場合があります。</p>
 <p>対応していない元素を含む構造は、Job の作成時ではなく実行時にエラーとなります。</p>
 <p>トポロジーの自動生成には、分子種 1 つあたり最大で 10 分程度かかることがあります。その間は進捗が表示されませんが、そのままお待ちください。</p>
 <p>構造最適化が最大ステップ数までに収束しなかった場合、Job の Status は Succeeded のままですが、ジョブ詳細画面の計算結果の判定が警告（warning）となり、収束しなかったことが表示されます。結果を利用する前にご確認ください。</p>
@@ -530,7 +530,8 @@
 <section id="radonpy">
 <h4><span class="section-number">15.3.3.6. </span>RadonPy に関する注意事項<a class="headerlink" href="#radonpy" title="Link to this heading"></a></h4>
 <p>RadonPy の Job は、SMILES 情報を持つ Material でのみ作成できます。対象は、あらかじめ用意されたポリマープリセットから登録した Material だけで、それ以外の方法（PubChem 検索、結晶構造ファイルのアップロード等）で登録した Material では選択できません。</p>
-<p>スレッド数・MPI プロセス数・GPU 使用の有無を指定する項目はありません。これらはソフトウェア側の既定値で自動的に決まります。</p>
+<p>溶解度パラメータの計算では、高分子鎖数を 31 本以下にしてください。32 本以上を指定すると、Job 作成画面にエラーが表示され、作成できません。</p>
+<p>スレッド数・MPI プロセス数・GPU 使用の有無を指定する項目はありません。これらは「Run Job」で選んだ計算リソースから自動的に決まります。RadonPy は 1 ノードの中でしか計算しないため、HPC 区分で 2 ノード以上を選んでも、2 ノード目以降は使われません。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -559,6 +560,7 @@
 <p>MLIP 計算デバイスは CPU のみで、GPU は選択できません。</p>
 <p>Edit Job で継続計算用ファイル（トラジェクトリファイル・密度ファイル）の一方だけを差し替えた場合、もう一方の欄には既に何が添付されているかが画面に表示されません。ファイルを差し替える際はご注意ください。</p>
 <p>継続計算では、ファイルを直接アップロードする方法のほか、完了した Job を選んで続きを計算する「Continue Job」も利用できます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。「Continue Job」では、擬ポテンシャルファイルを含む元の Job の入力一式がそのまま引き継がれます。</p>
+<p>アップロードした擬ポテンシャルファイルは、ファイル中の元素を構造の元素と照合し、一致しない場合は Job の作成時、「ジョブを編集」での保存時、「Continue Job」での継続実行時にエラーになります。ただし、ファイルに元素の情報を持たない形式（BLPS・goLPS・DFT-MUEC の .recpot、OEPP の .cpi）は照合できませんので、元素とファイルの対応にご注意ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -569,6 +571,30 @@
 <p>Psi4 は結晶（Crystal）の Material では選択できません。分子系の Material のみが対象です。</p>
 <p>参照波動関数（Reference）に ROHF を選んだ場合、組み合わせられる計算手法は HF または MP2 だけです。DFT 系の交換相関汎関数とは組み合わせられません。画面の選択肢自体は絞り込まれないため、この組み合わせのまま「作成」（「ジョブを編集」では「保存」）を押すとエラーになり、Job は作成・保存されませんのでご注意ください。</p>
 <p>基底関数系によっては対応していない元素があり、その組み合わせで Job を作成・編集（保存）しようとするとエラーになります。</p>
+<p>計算手法に ωB97X-D3BJ（分散補正を含む汎関数）または MP2 を選んだ場合、「ファンデルワールス補正」と「分散補正種別」の欄は表示されません。「ファンデルワールス補正」をオンにした場合、計算手法ごとに使える分散補正種別は次のとおりです。これ以外の組み合わせで「作成」（「ジョブを編集」では「保存」）を押すとエラーになり、使える分散補正種別が表示されます。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>計算手法</p></th>
+<th class="head"><p>使える分散補正種別</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HF・CAM-B3LYP</p></td>
+<td><p>D3(BJ)・D3(zero)</p></td>
+</tr>
+<tr class="row-odd"><td><p>B3LYP・PBE</p></td>
+<td><p>D3(BJ)・D3(zero)・D2・NL</p></td>
+</tr>
+<tr class="row-even"><td><p>M06-2X</p></td>
+<td><p>D3(zero)</p></td>
+</tr>
+</tbody>
+</table>
+<p>構造最適化と分子振動解析では、NL は使えません（解析的な勾配が無いため）。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -609,7 +635,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 11月 04, 2026
       </span></p>
   </div>
 

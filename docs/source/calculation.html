@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>9. 計算 Job の登録</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.1
+                ver.7.0.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -203,7 +203,7 @@
 <span id="job-section"></span><h1><span class="section-number">9. </span>計算 Job の登録<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
+<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -251,19 +251,13 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 <h3><span class="section-number">9.3.1. </span>1. 計算ソフトと計算機能を選ぶ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p>Material 詳細画面の「Initial Structure」の右にある「ジョブ作成」を押すと、
 「計算ソフト／計算機能の選択」ダイアログが開きます。</p>
-<figure class="align-default" id="id156">
-<img alt="「計算ソフト／計算機能の選択」ダイアログ。左に「計算ソフト」の一覧（全13種）、右に「計算機能」の一覧（全26種）が区分ごとにまとめて並び、それぞれに検索欄がある。下部に「計算ソフトまたは計算機能を選択してください」と表示され、「開く」ボタンは押せない状態。" src="../_images/calculation_selection_initial.png" />
-<figcaption>
-<p><span class="caption-number">図 9.1 </span><span class="caption-text">「計算ソフト／計算機能の選択」ダイアログ</span><a class="headerlink" href="#id156" title="Link to this image"></a></p>
-</figcaption>
-</figure>
 <p>左が「計算ソフト」、右が「計算機能」です。どちらから選んでもかまいません。
 一覧は区分ごとにまとめられており、上部の検索欄で絞り込めます。</p>
 <p><strong>片方を選ぶと、もう片方はその組み合わせが存在するものだけに絞られます。</strong>各一覧の右上に、絞り込み後の件数が「〇件が対応」と表示されます。</p>
-<figure class="align-default" id="id157">
+<figure class="align-default" id="id156">
 <img alt="計算ソフトに Quantum ESPRESSO、計算機能に電子バンド構造を選んだ状態のダイアログ。計算ソフトの一覧は「3件が対応」に絞られて Quantum ESPRESSO・OpenMX・RSDFT の 3 件だけが残り、計算機能の一覧は「11件が対応」に絞られている。下部に「Quantum ESPRESSO → 電子バンド構造」と選択内容が表示され、「開く」ボタンが押せる状態になっている。" src="../_images/calculation_selection_chosen.png" />
 <figcaption>
-<p><span class="caption-number">図 9.2 </span><span class="caption-text">計算ソフトと計算機能を選んだ状態</span><a class="headerlink" href="#id157" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.1 </span><span class="caption-text">計算ソフトと計算機能を選んだ状態</span><a class="headerlink" href="#id156" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>下部に選んだ内容が表示されます。選び直す場合は「クリア」を押します。
@@ -272,7 +266,8 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p>選べない組み合わせは灰色で表示されます。<strong>Psi4 は分子専用</strong>のため、結晶の Material
-では選択できません。テナントに割り当てられていない計算ソフトも選択できません。</p>
+では選択できません。反対に <strong>Quantum ESPRESSO と OpenMX は結晶専用</strong>のため、分子の
+Material では選択できません。テナントに割り当てられていない計算ソフトも選択できません。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -282,28 +277,28 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 <h3><span class="section-number">9.3.2. </span>2. ジョブ名と入力項目を指定する<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p>「ジョブ作成」フォームが開きます。上部に、選んだ計算機能・計算ソフトと、実行される
 ステップが表示されます。</p>
-<figure class="align-default" id="id158">
+<figure class="align-default" id="id157">
 <img alt="「ジョブ作成」フォーム。上部に「計算機能: 電子バンド構造 / 計算ソフト: Quantum ESPRESSO (scf → bands → band_structure)」と表示され、その下にジョブ名の入力欄、ステップ 1 から 3 のタブが並ぶ。ステップ 1 のタブが選択されており、「物理モデル」の見出しの下にスピン、交換相関汎関数、k グリッド、荷電状態などの入力欄が 2 列に並んでいる。" src="../_images/calculation_form_step1.png" />
 <figcaption>
-<p><span class="caption-number">図 9.3 </span><span class="caption-text">「ジョブ作成」フォーム（ステップ 1）</span><a class="headerlink" href="#id158" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.2 </span><span class="caption-text">「ジョブ作成」フォーム（ステップ 1）</span><a class="headerlink" href="#id157" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>「ジョブ名」は必須です。</p>
 <p><strong>ステップが複数ある計算機能では、ステップごとにタブが分かれます。</strong> 例の
 「電子バンド構造」は 3 ステップからなり、それぞれのタブで入力項目を指定します。
 入力項目が無いステップもあります。</p>
-<figure class="align-default" id="id159">
+<figure class="align-default" id="id158">
 <img alt="「ジョブ作成」フォームのステップ 3（電子バンド構造）のタブ。入力項目が無いため、タブの下には何も表示されず、「キャンセル」「作成」ボタンだけが並んでいる。" src="../_images/calculation_form_step3.png" />
 <figcaption>
-<p><span class="caption-number">図 9.4 </span><span class="caption-text">入力項目が無いステップ（ステップ 3）</span><a class="headerlink" href="#id159" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.3 </span><span class="caption-text">入力項目が無いステップ（ステップ 3）</span><a class="headerlink" href="#id158" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>入力項目は、まとまりごとに見出しを付けて表示されます。ダイアログの中をスクロールすると
 続きが現れます。</p>
-<figure class="align-default" id="id160">
+<figure class="align-default" id="id159">
 <img alt="「ジョブ作成」フォームを下方向にスクロールした状態。「擬ポテンシャル」「実験パラメータ」「装置パラメータ」の見出しと、それぞれの入力欄が並んでいる。" src="../_images/calculation_form_groups.png" />
 <figcaption>
-<p><span class="caption-number">図 9.5 </span><span class="caption-text">まとまりごとの見出し（スクロール後）</span><a class="headerlink" href="#id160" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.4 </span><span class="caption-text">まとまりごとの見出し（スクロール後）</span><a class="headerlink" href="#id159" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <div class="admonition note">
@@ -342,7 +337,7 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 </thead>
 <tbody>
 <tr class="row-even"><td><p>GROMACS</p></td>
-<td><p>力場・電荷・トポロジーは入力構造から自動で作成されます。トポロジーファイルをアップロードする欄はありません。分子動力学では、周期境界条件、アンサンブル、温度、圧力（NPT のとき）、出力間隔を指定します。</p></td>
+<td><p>力場・電荷・トポロジーは入力構造から自動で作成されます。トポロジーファイルをアップロードする欄はありません。分子動力学では、周期境界条件、アンサンブル、温度、圧力（NPT のとき）、出力間隔を指定します。電荷を持つ分子を含む系では「正味電荷（分子種ごと）」で分子種ごとの電荷を指定します（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HybMD</p></td>
 <td><p>「擬ポテンシャル」には、Material に含まれる元素ごとのファイルと Core Width を指定する専用フォームが表示されます。通常の入力欄とは別に、このフォームの必須項目も指定してください。</p></td>
@@ -1927,6 +1922,30 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>正味電荷（分子種ごと）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_species_charges</span></code></p></td>
+<td><p>表（分子式・正味電荷）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -2139,6 +2158,30 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p>「アンサンブル」が「NPT（等温等圧）」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>正味電荷（分子種ごと）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_species_charges</span></code></p></td>
+<td><p>表（分子式・正味電荷）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>
@@ -3416,8 +3459,8 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1.0e-15</span></code></p></td>
-<td><p>1e-18 以上 1000.0 以下、必須</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>0 以上 1000.0 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17255,14 +17298,14 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>ETA</p></td>
+<tr class="row-even"><td><p>ETA（0 で自動）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_eta</span></code></p></td>
 <td><p>数値</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1.6</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td><p>0 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
@@ -17291,7 +17334,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>RMAX [a.u.]</p></td>
+<tr class="row-even"><td><p>RMAX [a.u.]（ETA&gt;0 のときだけ使う）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_rmax</span></code></p></td>
 <td><p>数値</p></td>
 <td><ul class="simple">
@@ -17309,7 +17352,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
-<tr class="row-odd"><td><p>GMAX [a.u.]</p></td>
+<tr class="row-odd"><td><p>GMAX [a.u.]（ETA&gt;0 のときだけ使う）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_gmax</span></code></p></td>
 <td><p>数値</p></td>
 <td><ul class="simple">
@@ -17508,6 +17551,21 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>しない（<code class="docutils literal notranslate"><span class="pre">0</span></code>） / する（<code class="docutils literal notranslate"><span class="pre">1</span></code>）</p></td>
 <td><p>「計算モード (MODE)」が「FREL (完全相対論的)」のとき</p></td>
 </tr>
+<tr class="row-even"><td><p>k 点の積分（FREL のみ）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_jxc_kmeshsym</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>既約領域の k 点（速い）（<code class="docutils literal notranslate"><span class="pre">2</span></code>） / 全 BZ の k 点（従来）（<code class="docutils literal notranslate"><span class="pre">0</span></code>）</p></td>
+<td><p>「計算モード (MODE)」が「FREL (完全相対論的)」のとき</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -17528,7 +17586,7 @@ Job を登録する前にご確認ください。</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 11月 04, 2026
       </span></p>
   </div>
 

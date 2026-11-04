@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-09-16T11:15:54+09:00" />
+    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. モデリング</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.1
+                ver.7.0.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -115,7 +115,7 @@
 <span id="id1"></span><h1><span class="section-number">8. </span>モデリング<a class="headerlink" href="#modeling-section" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0 を対象としています。記載内容の確認日は 2026 年 9 月 14 日です。</p>
+<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -209,7 +209,8 @@
 <td><p>Miller 指数とスラブ・真空のサイズを指定してスラブを切り出します。</p></td>
 </tr>
 <tr class="row-even"><td><p>分子を追加 / 界面 / セルを追加 / Packmol</p></td>
-<td><p>別の構造を組み合わせます。開いた構造や追加した内容によって現れます。</p></td>
+<td><p>別の構造を組み合わせます。開いた構造や追加した内容によって現れます。
+「セルを追加」では、セルの各辺を「分子の広がり＋余白」とし、余白（既定 35 Å）を指定します。</p></td>
 </tr>
 </tbody>
 </table>
@@ -308,7 +309,9 @@
 </tbody>
 </table>
 <p>「保存」を押すと確認のメッセージが出ます。「OK」で保存され、
-<strong>モデラーのタブは閉じ、元のタブが保存先の Material 詳細画面に切り替わります。</strong></p>
+<strong>モデラーのタブは閉じ、元のタブが保存先の Material 詳細画面に切り替わります。</strong>
+上書きで保存するときに構造ファイルへ変換できなかった場合は、エラーが表示されて
+モデラーに留まり、もとの Material は変更されません。</p>
 <p>新しい Material として保存した場合、その Material 詳細画面の「マテリアル」に
 もとの Material が「作成元マテリアル」として記録されます（<a class="reference internal" href="jobdetail.html"><span class="doc">Material 詳細画面</span></a> の章）。</p>
 <div class="line-block">
@@ -362,7 +365,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 9月 16, 2026
+      <span class="lastupdated">最終更新: 11月 04, 2026
       </span></p>
   </div>
 

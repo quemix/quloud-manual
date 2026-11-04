@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>13. 入出力ファイルとログ</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -41,7 +41,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.1
+                ver.7.0.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -1124,7 +1124,7 @@ K_POINTS {crystal_b}
 <span class="n">xepsilon</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">xepsilon</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">xepsilon</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">xcoordcrys</span> <span class="o">=</span> <span class="o">.</span><span class="n">true</span><span class="o">.</span>
+<span class="n">xcoordcrys</span> <span class="o">=</span> <span class="o">.</span><span class="n">false</span><span class="o">.</span>
 <span class="n">xonly_plot</span> <span class="o">=</span> <span class="o">.</span><span class="n">false</span><span class="o">.</span>
 <span class="n">x_save_file</span> <span class="o">=</span> <span class="s1">'xanes.sav'</span>
 <span class="n">xe0</span> <span class="o">=</span> <span class="mi">10000</span>
@@ -6346,7 +6346,7 @@ TYPE               4
 <td><p>json</p></td>
 </tr>
 <tr class="row-even"><td><p>ログ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">psi4.log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psi4.log</span></code> または <code class="docutils literal notranslate"><span class="pre">*_psi4*.log</span></code></p></td>
 <td><p>Psi4計算ログ</p></td>
 <td><p>text</p></td>
 </tr>
@@ -6381,17 +6381,17 @@ TYPE               4
 <td><p>json</p></td>
 </tr>
 <tr class="row-even"><td><p>補助出力</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">polymer_cell.lammps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_cell.lammps</span></code> または <code class="docutils literal notranslate"><span class="pre">eq&lt;番号&gt;_last.data</span></code></p></td>
 <td><p>LAMMPSデータファイル（高分子非晶セル）</p></td>
 <td><p>text</p></td>
 </tr>
 <tr class="row-odd"><td><p>トラジェクトリ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">eq.xtc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eq.xtc</span></code> または <code class="docutils literal notranslate"><span class="pre">eq&lt;番号&gt;.xtc</span></code></p></td>
 <td><p>平衡化MDトラジェクトリ（XTC形式）</p></td>
 <td><p>binary</p></td>
 </tr>
 <tr class="row-even"><td><p>ログ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">eq.log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eq.log</span></code> または <code class="docutils literal notranslate"><span class="pre">eq&lt;番号&gt;.log</span></code></p></td>
 <td><p>LAMMPS平衡化MDログ</p></td>
 <td><p>text</p></td>
 </tr>
@@ -6481,7 +6481,7 @@ TYPE               4
 <td><p>json</p></td>
 </tr>
 <tr class="row-odd"><td><p>ログ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">tc.log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tc.log</span></code> または <code class="docutils literal notranslate"><span class="pre">nemd_TC-MP_*.log</span></code></p></td>
 <td><p>LAMMPS NEMD計算ログ</p></td>
 <td><p>text</p></td>
 </tr>
@@ -6511,7 +6511,7 @@ TYPE               4
 <td><p>json</p></td>
 </tr>
 <tr class="row-odd"><td><p>ログ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">elong.log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">elong.log</span></code> または <code class="docutils literal notranslate"><span class="pre">eq&lt;番号&gt;_deform_*.log</span></code></p></td>
 <td><p>LAMMPS変形MDログ</p></td>
 <td><p>text</p></td>
 </tr>
@@ -6541,7 +6541,7 @@ TYPE               4
 <td><p>json</p></td>
 </tr>
 <tr class="row-odd"><td><p>ログ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dielectric.log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dielectric.log</span></code> または <code class="docutils literal notranslate"><span class="pre">ef_*GHz_*EF_*.log</span></code></p></td>
 <td><p>LAMMPS電場印加MDログ</p></td>
 <td><p>text</p></td>
 </tr>
@@ -7145,7 +7145,7 @@ TYPE               4
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 11月 04, 2026
       </span></p>
   </div>
 

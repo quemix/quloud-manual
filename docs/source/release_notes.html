@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>16. 変更履歴</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -39,7 +39,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.1
+                ver.7.0.2
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -96,19 +96,155 @@
 <h1><span class="section-number">16. </span>変更履歴<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.1 を対象としています（確認日：2026 年 10 月 6 日）。
-Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と比べて、
-利用者から見える変化のみを記載しています。</p>
+<p>本章は Quloud Ver.7.0.2 を対象としています（確認日：2026 年 11 月 4 日）。
+Ver.7.0.2 の項には Ver.7.0.1 と比べて、Ver.7.0.1 の項には Ver.7.0 と比べて、
+Ver.7.0 の項には Ver.6.1.2 と比べて、利用者から見える変化のみを記載しています。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
 </div>
+<p><strong>Ver.7.0.2</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>ダッシュボード</p>
+<ul class="simple">
+<li><p>Material の一覧で、編集ダイアログから名前・説明を保存しても一覧に反映されず、続けてもう一度保存するとエラーになる問題を解消</p></li>
+<li><p>Status が Submitted・Prepared の Job を含むプロジェクトを削除できてしまう問題を解消（Running の Job を含む場合と同様に削除できないよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Material の登録</p>
+<ul class="simple">
+<li><p>空または不正な構造ファイル（CIF・XYZ）で Material の登録に失敗した場合でも、成功のメッセージが表示される問題を解消（登録できなかった理由を表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>モデリング画面</p>
+<ul class="simple">
+<li><p>「セルを追加」で、分子の広がりに加える余白を指定できるよう変更（既定 35 Å。以前は 10 Å で固定）</p></li>
+<li><p>モデルの保存で「上書き」を選んだとき、構造ファイルへの変換に失敗しても保存に成功したように見え、名前と説明だけが書き換わる問題を解消（エラーを表示し、Material を変更しないよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>計算 Job の登録</p>
+<ul class="simple">
+<li><p>分子の Material では、Quantum ESPRESSO の計算機能を選べないよう変更（以前は「作成」を押した後にエラーになっていた）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>計算 Job の実行</p>
+<ul class="simple">
+<li><p>「ジョブをコピー」でコピー元に「出力ファイル」を選んだ Job は、入力ファイルのコピーが終わるまで実行できないよう変更（コピー中は Job 詳細画面にその旨を表示）</p></li>
+<li><p>複数の Job をほぼ同時に実行すると、ポイント残高を超えて実行できる問題、および同じ Job が二重に投入されることがある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>計算結果の可視化</p>
+<ul class="simple">
+<li><p>「ジョブをコピー」でコピー元に「出力ファイル」を選んで実行した Job で、最終構造のカードやビューワーにコピー元の Job の構造が表示されることがある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>ファイル</p>
+<ul class="simple">
+<li><p>ファイルの「表示」「ダウンロード」で、サイズの大きなファイルを取得できなかった場合に、内容が [object Object] と表示される問題を解消（取得できなかったことを表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>全般</p>
+<ul class="simple">
+<li><p>Ver.5 から移行した一部の Job で、Job 詳細画面を開くとエラーになる問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>電子バンド構造の計算で、「対称性利用」の設定をバンド計算（NSCF）のステップにも反映するよう変更（以前は設定にかかわらず対称性を使わずに計算していた）</p></li>
+<li><p>スピン偏極の計算で、SCF の計算結果の価電子帯上端・伝導帯下端・バンドギャップが正しく求められない場合がある問題を解消</p></li>
+<li><p>入力ファイルで tot_magnetization を指定した計算で、計算結果の電子数・フェルミエネルギーが表示されない問題を解消</p></li>
+<li><p>状態密度（DOS）のグラフで、横軸のラベルが実際の値と異なる「Energy - E_F (eV)」と表示される問題を解消（「Energy (eV)」に修正し、ツールチップにエネルギーと状態密度を単位付きで表示）</p></li>
+<li><p>複雑な構造で、電子バンド構造・状態密度・投影状態密度などの NSCF の計算が、バンドが収束しないエラーで失敗することがある問題を解消</p></li>
+<li><p>投影状態密度（PDOS）の計算で「対称性利用」を有効にすると、エラーで終了することがある問題を解消（PDOS の NSCF は対称性を使わずに計算するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>構造最適化の「エネルギー収束閾値 (etol)」の既定値を 0 に変更し、0 を入力できるよう変更（機械学習ポテンシャルで、力が残ったまま収束と判定されることがあったため）</p></li>
+<li><p>原子間ポテンシャルに SevenNet を指定した Job で、GPU 区分の GPU 数に 8 を選べるよう変更</p></li>
+<li><p>原子間ポテンシャルに CHGNet を指定した Job を CPU 区分・HPC 区分で実行すると、確保した vCPU 数にかかわらず 1 スレッドで計算される問題を解消。CHGNet も SevenNet・FairChem UMA と同様に 1 プロセスで実行し、並列数をスレッド数で指定するよう変更（HPC 区分は 1 ノードのみ選択可）</p></li>
+<li><p>分子動力学の「rdf を計算する元素ペア」「msd を計算する元素」に、構造に含まれない元素や誤った書式を入力すると、理由が表示されないまま Job の作成に失敗する問題を解消（指定できる元素ペア・元素を表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>構造最適化・古典分子動力学に、分子種ごとの正味電荷を指定する「正味電荷（分子種ごと）」欄を追加（アンモニウムイオン・酢酸イオンなど、電荷を持つ分子を含む系に対応）</p></li>
+<li><p>セルの最も短い辺が 11.2 Å に満たない構造では、Job の作成時にエラーを表示するよう変更（以前は実行時にエラーになっていた）</p></li>
+<li><p>古典分子動力学の計算結果で、結合を持つ分子を含む系では、全エネルギー・ポテンシャルエネルギー・運動エネルギー・温度に別の物理量の値が表示される問題、および最後のステップの値が欠ける問題を解消</p></li>
+<li><p>GPU 区分で構造最適化を実行すると、必ずエラーになる問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>RadonPy</p>
+<ul class="simple">
+<li><p>計算機能「溶解度パラメータ」を選べるよう変更（高分子鎖数は 31 本以下）</p></li>
+<li><p>高分子平衡化 MD の結果カードに密度以外の値が表示されない、または値が 1 つも表示されないことがある問題を解消</p></li>
+<li><p>CPU 区分で、目標原子数・高分子鎖数の大きい Job の物性計算（ステップ 3）が、開始直後にエラーになる問題を解消</p></li>
+<li><p>ガラス転移温度の計算で、冷却した温度範囲の外の値をガラス転移温度として返す問題（範囲外の場合は求まらなかったものとして扱うよう変更）、および計算の完了後の解析でエラーになることがある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>構造最適化・振動数解析で、塩素（Cl）を含む分子の最終構造から塩素原子が欠落することがある問題を解消</p></li>
+<li><p>実行時間の上限で終了した複数ステップの Job を、「ジョブをコピー」でコピー元に「出力ファイル」を選んで実行し直すと、再計算したステップの結果が表示されず、次のステップに進まないことがある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
 <p><strong>Ver.7.0.1</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
 <ul>
+<li><p>モデリング画面</p>
+<ul class="simple">
+<li><p>設定メニューで「軸を表示」のチェックを外すと、モデル図が消えてしまう問題を解消。あわせて、スーパーセルを適用したあとにセル変換（プリミティブ・慣用）を行い「元に戻す」を押すと、変換前と異なる構造に戻る場合がある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
 <li><p>計算 Job の登録</p>
 <ul class="simple">
 <li><p>「ジョブ作成」フォームで、必須でない数値の入力欄に数値以外を入力しても「作成」ボタンが押せ、そのまま Job を作成・保存できてしまう問題を解消</p></li>
@@ -121,7 +257,16 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 <ul class="simple">
 <li><p>「Run Job」の詳細設定で、実行時間上限を簡易設定と同じく時間・分の単位で指定するよう変更（Job 詳細画面の実行時間制限も時間・分で表示）</p></li>
 <li><p>Job をキャンセルするときに確認のダイアログを表示するよう変更</p></li>
+<li><p>実行時間上限に達した Job は、計算を停止したあと、それまでの出力ファイルを移送してから終了するよう変更（移送の時間、最大 5 分も実行時間に含まれるため、消費ポイントが目安を上回る場合がある）。あわせて、ダイアログの「上限消費ポイント目安（指定時間で強制終了）」の表記を「消費ポイント目安（指定時間で計算を停止）」に変更</p></li>
 <li><p>契約更新などで今後付与される予定のポイントがある場合に、現在のポイント残高を超える Job を実行でき、残高がマイナスになる場合がある問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Property</p>
+<ul class="simple">
+<li><p>Material 詳細画面の「プロパティ」で、計算結果から登録した Property の一部が正しく表示されない問題を解消（「化学構造」の組成が [object Object] と表示される、金属的な物質のバンドギャップが負の値で表示される、状態密度・フォノン・X線吸収スペクトル・MD の時間発展などのグラフが正しく表示されない、など）</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -146,7 +291,12 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 </li>
 <li><p>Quantum ESPRESSO</p>
 <ul class="simple">
+<li><p>X線吸収スペクトル（XSpectra）で、「X 線 k ベクトル」「X 線偏極ベクトル」の各成分を、格子ベクトルの係数ではなく直交座標（Cartesian）の成分として扱うよう変更。格子ベクトル間の角度が 90° でない Material で、四重極の計算を既定値のまま実行すると異常終了する問題を解消（以前と同じ値を入力しても、向きが異なる場合がある）</p></li>
+<li><p>交換相関汎関数で「Hybrid (HSE06)」を選べるよう変更（Ver.7.0.0 では選べなかった。使える計算機能と条件は「仕様」の章を参照）。あわせて、交換相関汎関数に GGA-PBEsol を選んでも GGA-PBE で計算されていた問題を解消</p></li>
+<li><p>NEB（Nudged Elastic Band）、フォノンバンド分散・フォノン状態密度のフォノン計算、X線吸収スペクトル（XSpectra）の計算が収束しないまま終了した場合に、ジョブ詳細画面の計算結果のコードとメッセージで未収束であることが分かるよう変更（以前は理由の分からない異常終了の表示だった。Status は Failed のまま）</p></li>
 <li><p>フォノンバンド分散・フォノン状態密度の計算結果でステップ 4 の計算時間（matdyn 計算時間）が、状態密度計算（DOS）の計算結果で DOS 計算時間が表示されない問題を解消</p></li>
+<li><p>NEB（Nudged Elastic Band）で、終期構造に初期構造と原子位置が同じ別の Material を選んでも Job が作成でき、実行すると Failed になる問題を解消（Job の作成時・「ジョブを編集」での保存時にエラーを表示するよう変更）</p></li>
+<li><p>分子系の Material など、構造ファイルを結晶構造として読めない Material で Quantum ESPRESSO の Job を作成しようとすると、理由が表示されないまま作成に失敗する問題を解消（理由を表示するよう変更）</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -154,7 +304,10 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 </li>
 <li><p>LAMMPS</p>
 <ul class="simple">
+<li><p>原子間ポテンシャルに FairChem UMA を指定した古典分子動力学では、温度スケジュールの「行を追加」とアンサンブルの NPT を表示しないよう変更（FairChem UMA はこれらに対応しておらず、以前は Job の作成時にエラーになっていた）</p></li>
+<li><p>構造最適化が収束しないまま終了した場合（最大反復回数に達した場合など）に、計算結果の判定を警告（warning）とし、未収束であることをジョブ詳細画面に表示するよう変更（Status は Succeeded のまま）</p></li>
 <li><p>原子間ポテンシャルに SevenNet・FairChem UMA を指定した Job を CPU 区分・HPC 区分で実行すると、既定の設定のままでは必ずエラーになる問題を解消。これらのポテンシャルでは MPI プロセス数を 1 に固定し、vCPU をスレッド数として使うよう変更（HPC 区分は 1 ノードのみ選択可）</p></li>
+<li><p>アップロードした原子間ポテンシャルファイルが構造に含まれる元素を定義していない場合に、Job の作成時に理由が表示されないままエラーになる問題を解消（不足している元素を表示するよう変更）</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -172,7 +325,18 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 </li>
 <li><p>Psi4</p>
 <ul class="simple">
+<li><p>計算手法に ωB97X-D3BJ または MP2 を選んだ場合は、「ファンデルワールス補正」と「分散補正種別」の欄を表示しないよう変更（ωB97X-D3BJ は分散補正を含む汎関数のため、これらの欄の設定は計算に反映されていなかった。MP2 では分散補正を指定すると計算が Failed になっていた）</p></li>
 <li><p>「ジョブを編集」で Reference・スピン多重度・荷電状態・計算手法・基底関数系を、計算を実行できない組み合わせに変更しても保存でき、実行すると Failed になる問題を解消（Job 作成時と同様に、保存時にエラーを表示するよう変更）</p></li>
+<li><p>「ファンデルワールス補正」をオンにしたとき、計算手法と分散補正種別の組み合わせが Psi4 で使えないもの（HF と D2、M06-2X と D3(BJ) など）でも Job を作成でき、実行すると Failed になる問題を解消（Job の作成時・「ジョブを編集」での保存時に、使える分散補正種別を示すエラーを表示するよう変更）</p></li>
+<li><p>基底関数系に cc-pVDZ または cc-pVTZ を選んだ場合に、カルシウム（Ca）を含む分子で、基底関数系が対応していない元素があるとして Job を作成・保存できない問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>hybmd</p>
+<ul class="simple">
+<li><p>アップロードした擬ポテンシャルファイルの元素が構造の元素と一致しなくても、Job を作成・実行できてしまう問題を解消（Job の作成時・「ジョブを編集」での保存時・「Continue Job」での継続実行時に照合し、エラーを表示するよう変更。元素の情報を持たない一部の形式は対象外）</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -220,6 +384,7 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 <ul class="simple">
 <li><p>プロジェクトを開いた直後に「新規マテリアル」から Material を作成すると、読み込み中の表示のまま作成されない場合がある問題を解消</p></li>
 <li><p>PubChem での分子検索で、一部の候補の 3D 構造の取得に失敗すると検索結果が 1 件も表示されない問題を解消し、検索に失敗した場合はエラーメッセージを表示するよう変更</p></li>
+<li><p>「Crystal DBで検索」（Materials Project の検索）で、「検索タイプ」に合わない語（「マテリアルID」で元素記号を入れた場合など）を入れて検索すると内部エラーになる問題を解消し、「無効な検索条件です。」と表示するよう変更</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -355,6 +520,7 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 <li><p>投影状態密度（PDOS）の計算を追加</p></li>
 <li><p>計算が収束しないまま終了した Job の Status が Succeeded になる場合があった問題を解消し、Failed になるよう変更。電子バンド構造・状態密度計算（DOS）などの複数ステップの計算では、SCF 計算が収束しなかった時点で以降のステップを実行せずに終了するよう変更</p></li>
 <li><p>X線吸収スペクトル（XSpectra）では、「スピン」でノンコリニア磁性を選べないよう変更し、その理由を画面に表示（XSpectra がノンコリニア磁性の計算に対応しておらず、SCF のみ成功して次のステップが必ず失敗するため）</p></li>
+<li><p>X線吸収スペクトル（XSpectra）で、吸収原子が L 端のコアホール擬ポテンシャルを持たない元素（Li・B・C・N・O・F）の場合は、「X 線吸収端」で K 端だけを選べるよう変更</p></li>
 <li><p>NEB の Job 作成で、始点と終点の構造で原子数・元素種が一致しない組み合わせを選んでも、確認や警告なく作成できてしまう問題を解消</p></li>
 <li><p>ecutrho（密度カットオフ）が ecutwfc（波動関数カットオフ）を下回る組み合わせを指定しても、警告なく Job が作成できてしまう問題を解消</p></li>
 <li><p>Electron Band Structure で、固有値の値によっては計算結果が正しく表示されない場合がある問題を解消</p></li>
@@ -1123,7 +1289,7 @@ Ver.7.0.1 の項には Ver.7.0 と比べて、Ver.7.0 の項には Ver.6.1.2 と
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 11月 04, 2026
       </span></p>
   </div>
 
