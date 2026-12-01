@@ -47,15 +47,18 @@ strict:
 dump:
 	tools/dump_master.sh
 
-# dump から source/_generated/**.rst を生成する
+# dump から source/_generated/**.rst（日本語版）と en/source/_generated/*.rst（英語版）を生成する。
+# 英語版は英語が欠けていると止まる（tools/table_texts.py の冒頭を参照）。
 generate:
 	$(PYTHON) tools/gen_master_tables.py
+	$(PYTHON) tools/gen_master_tables.py --lang en
 
 # source/_generated/ 配下の全ファイルが RST として読めるかを検査する。
 # conf.py が source/_generated を toctree から外しているため、章から
 # include されていないファイルは make strict では検査されない。
 checkgen:
-	tools/checkgen.sh
+	tools/checkgen.sh source ja
+	tools/checkgen.sh en/source en
 
 test:
 	$(PYTHON) -m unittest discover -s tools/tests -t . -v

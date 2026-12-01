@@ -14,7 +14,10 @@
 set -euo pipefail
 
 MANUAL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GENERATED_DIR="$MANUAL_DIR/source/_generated"
+# 引数：検査する原稿のディレクトリ（既定 source）と言語（既定 ja）。英語版は en/source en。
+SOURCE_DIR="$MANUAL_DIR/${1:-source}"
+LANGUAGE="${2:-ja}"
+GENERATED_DIR="$SOURCE_DIR/_generated"
 SPHINXBUILD="$MANUAL_DIR/.venv/bin/sphinx-build"
 
 test -d "$GENERATED_DIR" || { echo "エラー: $GENERATED_DIR が無い（先に make generate）" >&2; exit 1; }
@@ -24,10 +27,10 @@ SCRATCH="$(mktemp -d)"
 cleanup() { rm -rf "$SCRATCH"; }
 trap cleanup EXIT
 
-cat > "$SCRATCH/conf.py" <<'EOF'
+cat > "$SCRATCH/conf.py" <<EOF
 project = "checkgen"
 extensions = []
-language = "ja"
+language = "$LANGUAGE"
 exclude_patterns = ["_generated"]
 EOF
 
@@ -39,7 +42,6 @@ ln -s "$GENERATED_DIR" "$SCRATCH/_generated"
 # 検査するため、参照先の章がスクラッチ環境に無いと "unknown document" に
 # なってしまう。実際の本文は使わず、章タイトルだけの空文書を用意して
 # 参照が解決できるようにする。
-SOURCE_DIR="$MANUAL_DIR/source"
 CHAPTER_TOCTREE=""
 while IFS= read -r chapter; do
     name="$(basename "$chapter" .rst)"
@@ -77,4 +79,4 @@ COUNT=0
 COUNT="$(find "$GENERATED_DIR" -name '*.rst' | wc -l)"
 
 "$SPHINXBUILD" -b html -W -q "$SCRATCH" "$SCRATCH/_build"
-echo "checkgen: OK ($COUNT 個の生成ファイルをそれぞれ独立にパースできた)"
+echo "checkgen: OK ($COUNT 個の生成ファイル（${1:-source}）をそれぞれ独立にパースできた)"

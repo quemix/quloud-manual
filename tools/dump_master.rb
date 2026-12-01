@@ -64,6 +64,7 @@ data = {
       sort_order: ec.sort_order,
       ui_group_key: ec.ui_group_key,
       ui_group_label_ja: ec.ui_group_label_ja,
+      ui_group_label_en: ec.ui_group_label_en,
       legacy_rsdft_job_type: ec.legacy_rsdft_job_type,
       legacy_software_code: ec.legacy_software_code,
       parameters: ec.engine_capability_parameter_mappings
@@ -93,6 +94,7 @@ data = {
           'mapping_type' => p.mapping_type,
           'result_group_key' => p.resolved_result_group_key,
           'result_group_label_ja' => p.resolved_result_group_label_ja,
+          'result_group_label_en' => p.resolved_result_group_label_en,
           'result_group_sort_order' => p.resolved_result_group_sort_order
         )
       }
@@ -112,6 +114,14 @@ raise "プロパティが0件。property mapping の取得が壊れている可�
 # resolved を通していないと、ここで大量に欠ける。
 missing = data[:engine_capabilities].sum { |ec| ec[:property_mappings].count { |p| p['label_ja'].blank? } }
 raise "label_ja が空のプロパティが #{missing} 件。canonical フォールバックが効いていない" if missing.positive?
+
+# 英語版の表に要る英語の欠け。ここでは止めない（日本語版の作業を妨げない）。
+# 生成器（--lang en）が欠けを列挙して止める。resolved_*_en は英語が無いと日本語を返すので、
+# ここで数えるのは英語の欄そのものが空のものだけ。
+blank_en = data[:engine_capabilities].sum do |ec|
+  ec[:property_mappings].count { |p| p['label_en'].blank? } + (ec[:ui_group_label_en].blank? ? 1 : 0)
+end
+warn "英語が空の項目: #{blank_en} 件（生成器の --lang en で確かめる）" if blank_en.positive?
 
 File.write('/app/tmp_master_dump.json', JSON.pretty_generate(data))
 warn "wrote /app/tmp_master_dump.json  ec=#{data[:engine_capabilities].size}"
