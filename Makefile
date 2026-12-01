@@ -14,7 +14,7 @@ PUBLISHDIR  = docs
 EN_SOURCEDIR = en
 EN_BUILDDIR  = $(BUILDDIR)/en
 
-.PHONY: venv html strict dump generate checkgen test release-notes \
+.PHONY: venv html strict dump generate checkgen test release-notes release-notes-en \
         shots-install shots shots-ledger shots-check publish clean help claude-link
 
 .DEFAULT_GOAL := help
@@ -73,6 +73,13 @@ release-notes:
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.2
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.3
 
+# Ver.7.0 以降の英語版。載せる行の 掲載文_en が空なら生成を止める。
+release-notes-en:
+	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0
+	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.1
+	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.2
+	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.3
+
 # 画面キャプチャ。撮影対象はローカル Docker の Nuxt（http://localhost:3000）で、
 # 保存先は source/images/v70/。撮影直前に meta/shots_redactions.json で識別情報を
 # 置換し、置換漏れがあれば撮影を失敗させる（素の画面が公開物に混ざらないようにする）。
@@ -122,6 +129,7 @@ help:
 	@echo "checkgen      : source/_generated/ 配下の全ファイルが RST として読めるか検査する"
 	@echo "test          : tools/ のテストを走らせる"
 	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst / v701.rst を生成する"
+	@echo "release-notes-en : 判定済みの候補一覧から英語版の変更履歴を生成する"
 	@echo "shots         : 画面キャプチャを撮り直し、台帳を更新して検査する"
 	@echo "shots-ledger  : 撮影記録を meta/images_assets.csv に取り込む"
 	@echo "shots-check   : 画像と台帳の整合を検査する"

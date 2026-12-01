@@ -15,6 +15,48 @@ def _row(number="1", judge="載せる", series="不具合修正", group="招待�
             "見出し": group, "掲載文": text}
 
 
+def _row_en(number="1", group="招待画面", text="〜する問題を解消", text_en="Fixed an issue.",
+            version="7.0.3"):
+    row = _row(number=number, group=group, text=text)
+    row.update({"掲載文_en": text_en, "版": version})
+    return row
+
+
+class TestEnglish(unittest.TestCase):
+    def test_validate_requires_english_text(self):
+        errors = g.validate([_row_en(number="7", text_en="")], lang="en")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("7", errors[0])
+        self.assertIn("掲載文_en", errors[0])
+
+    def test_validate_requires_known_group(self):
+        errors = g.validate([_row_en(number="8", group="存在しない見出し")], lang="en")
+        self.assertTrue(any("GROUP_EN" in e for e in errors))
+
+    def test_japanese_validation_ignores_english_column(self):
+        self.assertEqual(g.validate([_row_en(text_en="")]), [])
+
+    def test_every_group_has_english(self):
+        self.assertEqual([x for x in g.GROUP_ORDER if x not in g.GROUP_EN], [])
+
+    def test_english_heading_spellings(self):
+        self.assertEqual(g.GROUP_EN["サインイン"], "Sign-in")
+        self.assertEqual(g.GROUP_EN["hybmd"], "HybMD")
+
+    def test_render_uses_english_group_and_text(self):
+        out = g.render([_row_en(text_en="Fixed an issue where *a* failed.")], "7.0.3", lang="en")
+        self.assertIn("**Ver.7.0.3**", out)
+        self.assertIn(f"-   {g.GROUP_EN['招待画面']}", out)
+        self.assertIn(r"Fixed an issue where \*a\* failed.", out)
+        self.assertNotIn("問題", out)
+
+    def test_english_output_path(self):
+        self.assertEqual(g.default_output("7.0.3", "en").relative_to(g.REPO).as_posix(),
+                         "en/source/_generated/release_notes_v703.rst")
+        self.assertEqual(g.default_output("7.0.3").relative_to(g.REPO).as_posix(),
+                         "source/_generated/release_notes_v703.rst")
+
+
 class TestValidate(unittest.TestCase):
     def test_ok_rows_have_no_errors(self):
         self.assertEqual(g.validate([_row()]), [])

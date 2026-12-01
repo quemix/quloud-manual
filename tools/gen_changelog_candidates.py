@@ -8,7 +8,7 @@
 存在したか」。issue は手動クローズされていて修正コミットを機械的に辿れないため、
 機械分類は「確実に載せない」「確実に新機能側」に絞り、残りは人が判定する。
 
-再実行しても 判定 / 系統 / 掲載文 / 備考 の4列は保持する。
+再実行時は MANUAL_COLUMNS に含まれる人手で編集した列を保持する。
 """
 from __future__ import annotations
 
@@ -24,10 +24,10 @@ DEFAULT_INPUT = REPO / "meta" / "v70_issues_closed.json"
 DEFAULT_OUTPUT = REPO / "meta" / "changelog_candidates.csv"
 
 COLUMNS = ["number", "title", "labels", "created_at", "closed_at", "url",
-           "auto_class", "判定", "系統", "見出し", "掲載文", "備考"]
+           "auto_class", "判定", "系統", "見出し", "掲載文", "掲載文_en", "備考", "版"]
 
 # 人が書き換える列。再実行で上書きしない。
-MANUAL_COLUMNS = ["判定", "系統", "見出し", "掲載文", "備考"]
+MANUAL_COLUMNS = ["判定", "系統", "見出し", "掲載文", "掲載文_en", "備考", "版"]
 
 # v7.0 で新規に入ったエンジン。これらの issue は個別の不具合修正ではなく
 # 「新機能」としてまとめて書くので、不具合修正の候補には入れない。

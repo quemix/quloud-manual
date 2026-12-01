@@ -94,6 +94,14 @@ class TestClassify(unittest.TestCase):
             "要判断(本番報告)")
 
 
+class TestColumnsArePreserved(unittest.TestCase):
+    def test_version_and_english_text_are_kept(self):
+        self.assertIn("版", g.COLUMNS)
+        self.assertIn("掲載文_en", g.COLUMNS)
+        self.assertIn("版", g.MANUAL_COLUMNS)
+        self.assertIn("掲載文_en", g.MANUAL_COLUMNS)
+
+
 class TestBuildRows(unittest.TestCase):
     def test_row_has_all_columns(self):
         rows = g.build_rows([_issue(number=42, labels=["bug"])], {})
