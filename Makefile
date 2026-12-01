@@ -14,7 +14,7 @@ PUBLISHDIR  = docs
 EN_SOURCEDIR = en
 EN_BUILDDIR  = $(BUILDDIR)/en
 
-.PHONY: venv html strict dump generate checkgen test release-notes release-notes-en \
+.PHONY: venv html strict dump generate checkgen check-en en-mark test release-notes release-notes-en \
         shots-install shots shots-ledger shots-check publish clean help claude-link
 
 .DEFAULT_GOAL := help
@@ -59,6 +59,19 @@ generate:
 checkgen:
 	tools/checkgen.sh source ja
 	tools/checkgen.sh en/source en
+
+# 英語版が日本語版と揃っているか（構造・反映漏れ）と、英語版の HTML に日本語が残っていないか。
+# html の検査はビルド後の _build/html/en を見るので、先に make strict を流す。
+# 日本語版だけを先に公開することがあるので、publish はこれで止めない（公開前の確認で流す）。
+check-en:
+	$(PYTHON) tools/check_en.py check
+	$(PYTHON) tools/check_en.py html
+
+# 英語版の章を訳した・直した後に、その時点の日本語版のハッシュを台帳に記録する。
+#   make en-mark CH="index calculation"
+en-mark:
+	@test -n "$(CH)" || { echo 'CH="<章> ..." を指定する'; exit 1; }
+	$(PYTHON) tools/check_en.py mark $(CH)
 
 test:
 	$(PYTHON) -m unittest discover -s tools/tests -t . -v
@@ -127,6 +140,8 @@ help:
 	@echo "dump          : ~/v6.0 のマスタデータを meta/master_dump.json に落とす"
 	@echo "generate      : dump から source/_generated/**.rst を生成する"
 	@echo "checkgen      : source/_generated/ 配下の全ファイルが RST として読めるか検査する"
+	@echo "check-en      : 日英の原稿の同期とビルド済みの英語版 HTML を検査する"
+	@echo 'en-mark       : CH="<章> ..." の翻訳時点の日本語版のハッシュを台帳に記録する'
 	@echo "test          : tools/ のテストを走らせる"
 	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst / v701.rst を生成する"
 	@echo "release-notes-en : 判定済みの候補一覧から英語版の変更履歴を生成する"
