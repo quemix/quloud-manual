@@ -98,17 +98,21 @@ export function defineShots(specs: ShotSpec[]): void {
 
       await redactPage(page, rules)
       await assertRedacted(page, rules)
-      const japaneseRemaining = await japaneseIn(page, spec.clip)
 
       const file = path.join(IMAGE_DIR, `${spec.name}.png`)
       fs.mkdirSync(IMAGE_DIR, { recursive: true })
       const options = { path: file, animations: 'disabled' as const, caret: 'hide' as const }
-      if (spec.clip) {
-        const target = page.locator(spec.clip)
+      const target = spec.clip ? page.locator(spec.clip) : null
+      if (target) {
         const count = await target.count()
         if (count !== 1) {
           throw new Error(`clip の要素が 1 つに定まらない（${count} 件）: ${spec.clip}`)
         }
+      }
+      // 撮影範囲に残った日本語を集める。clip の検査のあとに置く（要素が無いときに
+      // タイムアウトを待たず、上の明確なエラーで止めるため）。
+      const japaneseRemaining = await japaneseIn(page, spec.clip)
+      if (target) {
         await target.screenshot(options)
       } else {
         await page.screenshot({ ...options, fullPage: spec.fullPage ?? false })

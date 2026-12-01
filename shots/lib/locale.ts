@@ -40,8 +40,17 @@ export async function applyLocale(page: Page, baseURL: string): Promise<void> {
     if (route.request().method() !== 'GET') return route.continue()
     const response = await route.fetch()
     const body = await response.json()
-    if (body?.current_user) body.current_user.language_enum = 'en'
-    await route.fulfill({ response, json: body })
+    if (body?.current_user) {
+      body.current_user.language_enum = 'en'
+    } else {
+      console.warn('current_user の応答に current_user が無く、画面を英語に切り替えられなかった（日本語のまま撮れる）')
+    }
+    // 元の応答のヘッダをそのまま渡すと、書き換えた本文に古い content-length や
+    // content-encoding（gzip など）が付いてしまう。本文を作り直すので外す。
+    const headers = { ...response.headers() }
+    delete headers['content-length']
+    delete headers['content-encoding']
+    await route.fulfill({ status: response.status(), headers, body: JSON.stringify(body) })
   })
 }
 
