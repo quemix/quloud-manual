@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 
@@ -1431,7 +1430,7 @@ HybMD
      - -
    * - 擬ポテンシャルファイル（元素 = ファイル名）
      - ``hybmd_pp_files``
-     - textarea
+     - 文字列（複数行）
      - -
      - -
      - 必須
@@ -1439,7 +1438,7 @@ HybMD
      - -
    * - Core Width（元素 = 値）
      - ``hybmd_core_widths``
-     - textarea
+     - 文字列（複数行）
      - -
      - -
      - -
@@ -1478,7 +1477,7 @@ LAMMPS
      - -
      - ``chgnet``
      - 必須
-     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``）
+     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``） / FLARE（自作の機械学習ポテンシャル）（``flare``）
      - -
    * - SevenNetモデル名
      - ``lammps_sevennet_model``
@@ -1488,6 +1487,14 @@ LAMMPS
      - 必須
      - -
      - 「原子間ポテンシャル」が「SevenNet（機械学習ポテンシャル）」のとき
+   * - FLARE ジョブ（ポテンシャルの元）
+     - ``parent_flare_job_qid``
+     - ジョブ選択
+     - -
+     - -
+     - 必須
+     - -
+     - 「原子間ポテンシャル」が「FLARE（自作の機械学習ポテンシャル）」のとき
    * - 原子間ポテンシャルファイル
      - ``lammps_iap_file``
      - ファイル
@@ -1597,9 +1604,9 @@ LAMMPS
      - ``lammps_box_opt``
      - 有効・無効
      - -
-     - ``true``
+     - 有効
      - 必須
-     - 有効（``true``） / 無効（``false``）
+     - -
      - -
    * - 圧力異方性
      - ``lammps_aniso``
@@ -1661,7 +1668,7 @@ LAMMPS
      - -
      - ``chgnet``
      - 必須
-     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``）
+     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``） / FLARE（自作の機械学習ポテンシャル）（``flare``）
      - -
    * - SevenNetモデル名
      - ``lammps_sevennet_model``
@@ -1671,6 +1678,14 @@ LAMMPS
      - 必須
      - -
      - 「原子間ポテンシャル」が「SevenNet（機械学習ポテンシャル）」のとき
+   * - FLARE ジョブ（ポテンシャルの元）
+     - ``parent_flare_job_qid``
+     - ジョブ選択
+     - -
+     - -
+     - 必須
+     - -
+     - 「原子間ポテンシャル」が「FLARE（自作の機械学習ポテンシャル）」のとき
    * - 原子間ポテンシャルファイル
      - ``lammps_iap_file``
      - ファイル
@@ -1778,12 +1793,12 @@ LAMMPS
      - -
    * - 温度スケジュール
      - ``lammps_temperature_schedule``
-     - lammps\_temperature\_schedule
+     - 表（温度スケジュール）
      - -
      - ``[{"temp": 300.0, "pres": 0.0, "steps": 10000}]``
      - 必須
      - -
-     - ``params.lammps_ensemble === 'nvt' || params.lammps_ensemble === 'npt'``
+     - 「アンサンブル」が「NVT（カノニカル）」・「NPT（等温等圧）」のいずれかのとき
    * - 圧力異方性
      - ``lammps_aniso``
      - 選択
@@ -1891,6 +1906,22 @@ Quloud-Mag
      - -
      - Free（``0``） / Periodic（``1``）
      - -
+   * - 交換結合の割り当て
+     - ``mag_exchange_mode``
+     - 選択
+     - -
+     - ``shell``
+     - -
+     - 殻平均（従来）（``shell``） / 結合ごと（FREL の J と DMI。磁場・異方性の x, y, z は SCF の標準の向き）（``bond``）
+     - -
+   * - 計算セル
+     - ``mag_cell``
+     - 選択
+     - -
+     - ``jxc``
+     - -
+     - JXC と同じセル（``jxc``） / 慣用セル（スーパーセル n1〜n3 は慣用セルの倍数）（``conventional``）
+     - 「交換結合の割り当て」が「結合ごと（FREL の J と DMI。磁場・異方性の x, y, z は SCF の標準の向き）」のとき
    * - スーパーセル n1
      - ``mag_n1``
      - 整数
@@ -1936,7 +1967,7 @@ Quloud-Mag
      - 数値
      - -
      - ``100``
-     - 0 以上 10000 以下、必須
+     - 0.001 以上 10000 以下、必須
      - -
      - -
    * - モンテカルロステップ数 (平衡化)
@@ -1984,7 +2015,7 @@ Quloud-Mag
      - 数値
      - -
      - ``1``
-     - 0 以上 10000 以下、必須
+     - 0.001 以上 10000 以下、必須
      - -
      - -
    * - 磁場方向 x
@@ -2158,7 +2189,7 @@ LLG ダイナミクス
      - 数値
      - K
      - ``296``
-     - 0 以上、必須
+     - 0 以上 10000 以下、必須
      - -
      - -
    * - M0（飽和磁化）
@@ -3519,7 +3550,7 @@ OpenMX
      - 表示条件
    * - バンド計算経路
      - ``band_kpath``
-     - kpath
+     - 経路の指定
      - -
      - ``{"method": "k-auto", "points": [{"label": "Γ", "x": 0.0, "y": 0.0, "z": 0.0, "division": 20}, {"label": "Γ", "x": 1.0, "y": 0.0, "z": 0.0, "division": 20}]}``
      - -
@@ -3647,6 +3678,12 @@ OpenMX
      - Band（``band``） / Cluster（``cluster``）
      - -
 
+
+++++++++
+有効質量
+++++++++
+
+この計算には、「ジョブ作成」で入力する項目はありません。
 
 +++++++++++++++++++
 状態密度計算（DOS）
@@ -4838,7 +4875,7 @@ Psi4
      - 無効
      - -
      - -
-     - ``!['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
    * - 分散補正種別
      - ``psi4_dispersion_type``
      - 選択
@@ -4846,7 +4883,7 @@ Psi4
      - ``d3bj``
      - -
      - D3(BJ)（推奨）（``d3bj``） / D3(zero)（``d3zero``） / D2（``d2``） / NL（非局所）（``nl``）
-     - ``params.vdw === true && !['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「ファンデルワールス補正」が「有効」、かつ「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
 
 
 ++++++++++
@@ -4916,7 +4953,7 @@ Psi4
      - 無効
      - -
      - -
-     - ``!['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
    * - 分散補正種別
      - ``psi4_dispersion_type``
      - 選択
@@ -4924,7 +4961,7 @@ Psi4
      - ``d3bj``
      - -
      - D3(BJ)（推奨）（``d3bj``） / D3(zero)（``d3zero``） / D2（``d2``） / NL（非局所）（``nl``）
-     - ``params.vdw === true && !['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「ファンデルワールス補正」が「有効」、かつ「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
 
 ~~~~~~~~~~~~~~
 実験パラメータ
@@ -5817,6 +5854,18 @@ Quantum ESPRESSO
 
 この計算には、「ジョブ作成」で入力する項目はありません。
 
+++++++++
+有効質量
+++++++++
+
+この計算には、「ジョブ作成」で入力する項目はありません。
+
+++++++++++++++++
+静電ポテンシャル
+++++++++++++++++
+
+この計算には、「ジョブ作成」で入力する項目はありません。
+
 +++++++++++++++++++
 状態密度計算（DOS）
 +++++++++++++++++++
@@ -6622,7 +6671,7 @@ X線吸収スペクトル用 SCF
      - 表示条件
    * - バンド計算経路
      - ``band_kpath``
-     - kpath
+     - 経路の指定
      - -
      - ``{"method": "k-auto", "points": [{"label": "Γ", "x": 0.0, "y": 0.0, "z": 0.0, "division": 20}, {"label": "Γ", "x": 1.0, "y": 0.0, "z": 0.0, "division": 20}]}``
      - -
@@ -6682,7 +6731,7 @@ X線吸収スペクトル用 SCF
      - 表示条件
    * - フォノン分散経路
      - ``q_kpath``
-     - kpath
+     - 経路の指定
      - -
      - ``{"method": "k-auto", "points": [{"label": "Γ", "x": 0.0, "y": 0.0, "z": 0.0, "division": 20}, {"label": "Γ", "x": 1.0, "y": 0.0, "z": 0.0, "division": 20}]}``
      - -
@@ -7934,7 +7983,7 @@ RSDFT
      - 表示条件
    * - バンド計算経路
      - ``band_kpath``
-     - kpath
+     - 経路の指定
      - -
      - ``{"method": "k-auto", "points": [{"label": "Γ", "x": 0.0, "y": 0.0, "z": 0.0, "division": 20}, {"label": "Γ", "x": 1.0, "y": 0.0, "z": 0.0, "division": 20}]}``
      - -
@@ -8574,7 +8623,7 @@ SPRKKR
      - -
      - ``VWN``
      - 必須
-     - VWN (LDA)（``VWN``） / JWN（``JWN``） / VBH（``VBH``） / PBE (GGA)（``PBE``）
+     - VWN (LDA)（``VWN``） / MJW（``MJW``） / VBH（``VBH``） / PBE (GGA)（``PBE``）
      - -
 
 ~~~~~~~~~~~~~~
@@ -8595,7 +8644,7 @@ SPRKKR
      - 表示条件
    * - サイト占有率
      - ``sprkkr_site_occupancy``
-     - kkr\_occupancy
+     - 表（サイト占有率）
      - -
      - -
      - -
@@ -8614,7 +8663,7 @@ SPRKKR
      - 数値
      - -
      - ``1.0``
-     - 0 以上、必須
+     - 1e-05 以上、必須
      - -
      - -
    * - k 点数（NKTAB）
@@ -8740,7 +8789,7 @@ SPRKKR
      - 整数
      - -
      - ``300``
-     - -
+     - 1 以上、必須
      - -
      - -
    * - エネルギーメッシュ数 (NE)
@@ -8748,7 +8797,7 @@ SPRKKR
      - 整数
      - -
      - ``32``
-     - -
+     - 1 以上、必須
      - -
      - -
    * - エネルギー最小値 (EMIN)
@@ -8761,10 +8810,10 @@ SPRKKR
      - -
    * - クラスター半径 (CLURAD)
      - ``sprkkr_clurad``
-     - 整数
+     - 数値
      - -
      - ``2``
-     - 1 以上、必須
+     - 0.01 以上、必須
      - -
      - -
    * - 全サイトの結合を出力する（結合ごとの Mag MC 用、FREL のみ）
@@ -8782,6 +8831,6 @@ SPRKKR
      - ``2``
      - -
      - 既約領域の k 点（速い）（``2``） / 全 BZ の k 点（従来）（``0``）
-     - 「計算モード (MODE)」が「FREL (完全相対論的)」のとき
+     - 「計算モード (MODE)」が「FREL (完全相対論的)」、かつ「全サイトの結合を出力する（結合ごとの Mag MC 用、FREL のみ）」が「する」以外のとき
 
 

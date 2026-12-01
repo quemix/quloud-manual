@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 
@@ -132,7 +131,7 @@ FLARE
      - text
    * - 主な出力
      - ``myotf.out``
-     - OTF実行ログ（エネルギー・温度・不確実性の時系列。CreateJobMdServiceが mdeneflare / md\_flaretrj の両方のソースにする）
+     - OTF 実行ログ（エネルギー・温度・不確実性の時系列）
      - text
    * - 主な出力
      - ``myotf_flare.json``
@@ -140,7 +139,7 @@ FLARE
      - json
    * - 補助出力
      - ``QuloudJob.mdene``
-     - MDエネルギー系列（parse\_output\_flare.py が myotf.out から生成する派生ファイル）
+     - MD エネルギーの時系列（myotf.out から生成）
      - text
    * - 補助出力
      - ``espresso.pwi``
@@ -168,7 +167,7 @@ FLARE
      - binary
    * - トラジェクトリ
      - ``QuloudJob.md``
-     - トラジェクトリ（parse\_traj\_flare.py が myotf.out から生成する派生ファイル）
+     - トラジェクトリ（myotf.out から生成）
      - ext\_xyz
    * - トラジェクトリ
      - ``myotf.xyz``
@@ -524,6 +523,10 @@ OpenMX
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
      - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
+     - text
 
 ++++++++++
 構造最適化
@@ -548,6 +551,10 @@ OpenMX
    * - ログ
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
+     - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
      - text
 
 ++++++++++++++
@@ -574,6 +581,10 @@ OpenMX
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
      - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
+     - text
 
 ++++++++++++++
 電子バンド構造
@@ -599,6 +610,31 @@ OpenMX
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
      - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
+     - text
+
+++++++++
+有効質量
+++++++++
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 34 38 14
+
+   * - 役割
+     - ファイル
+     - 内容
+     - 形式
+   * - 主な出力
+     - ``effmass.json``
+     - 有効質量の計算結果（区間ごとの有効質量と、重ね描きに使うバンド図のデータ）
+     - json
+   * - 補助出力
+     - ``band.json``
+     - 親のバンド計算の出力から作ったバンド図のデータ
+     - json
 
 +++++++++++++++++++
 状態密度計算（DOS）
@@ -624,6 +660,10 @@ OpenMX
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
      - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
+     - text
 
 ++++++++++
 分子動力学
@@ -643,7 +683,7 @@ OpenMX
      - text
    * - 主な出力
      - ``QuloudJob.ene``
-     - MDステップごとのエネルギー・温度・セル情報の表（CreateJobMdService が mdeneomx のソースにする）
+     - MD ステップごとのエネルギー・温度・セル情報の表
      - text
    * - 主な出力
      - ``QuloudJob.out``
@@ -659,7 +699,7 @@ OpenMX
      - text
    * - トラジェクトリ
      - ``QuloudJob.md``
-     - MDトラジェクトリ（ステップごとに time= / Energy= / Cell\_Vectors= 付きのXYZフレーム。CreateJobMdService が md\_mdtrj のソースにする）
+     - MD トラジェクトリ（各ステップの時刻・エネルギー・セルベクトルを含む XYZ）
      - text
    * - 構造
      - ``QuloudJob.bulk.xyz``
@@ -676,6 +716,10 @@ OpenMX
    * - ログ
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
+     - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
      - text
 
 ++++++++++++++++++++++++++
@@ -708,7 +752,7 @@ NEB（Nudged Elastic Band）
      - text
    * - トラジェクトリ
      - ``QuloudJob.neb.md``
-     - 全イメージのアニメーション構造（Image index形式、CreateJobNebTrajectoryServiceが読む）
+     - 全イメージのアニメーション構造（Image index 形式）
      - text
    * - 構造
      - ``QuloudJob.neb.xyz``
@@ -717,6 +761,10 @@ NEB（Nudged Elastic Band）
    * - ログ
      - ``QuloudJob.err``
      - OpenMX標準エラー出力
+     - text
+   * - ログ
+     - ``openmx.exec.log``
+     - OpenMX の標準出力
      - text
 
 ++++++++++++++++++
@@ -743,6 +791,14 @@ NEB（Nudged Elastic Band）
      - ``QuloudJob.scfout``
      - OpenMX SCF波動関数・ハミルトニアン（jxの入力、バイナリ）
      - binary
+   * - ログ
+     - ``jx.exec.log``
+     - OpenMX jx（交換結合定数計算）の標準出力
+     - text
+   * - ログ
+     - ``openmx_scf.exec.log``
+     - OpenMX（交換結合定数計算の前の SCF）の標準出力
+     - text
 
 
 ####
@@ -997,6 +1053,84 @@ Quantum ESPRESSO
      - -
      - text
 
+++++++++
+有効質量
+++++++++
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 34 38 14
+
+   * - 役割
+     - ファイル
+     - 内容
+     - 形式
+   * - 主な出力
+     - ``effmass.json``
+     - 有効質量の計算結果（区間ごとの有効質量と、重ね描きに使うバンド図のデータ）
+     - json
+   * - 補助出力
+     - ``band.json``
+     - 親のバンド計算の出力から作ったバンド図のデータ
+     - json
+
+++++++++++++++++
+静電ポテンシャル
+++++++++++++++++
+
+.. list-table::
+   :header-rows: 1
+   :widths: 14 34 38 14
+
+   * - 役割
+     - ファイル
+     - 内容
+     - 形式
+   * - 入力
+     - ``QuloudJob.avg_a.in``
+     - average.x の入力（a 軸）
+     - text
+   * - 入力
+     - ``QuloudJob.avg_b.in``
+     - average.x の入力（b 軸）
+     - text
+   * - 入力
+     - ``QuloudJob.avg_c.in``
+     - average.x の入力（c 軸）
+     - text
+   * - 入力
+     - ``QuloudJob.pp.in``
+     - pp.x の入力（plot\_num 11）
+     - text
+   * - 主な出力
+     - ``QuloudJob.potential.cube``
+     - 静電ポテンシャル（V\_bare + V\_H、Ry）の Gaussian cube
+     - cube
+   * - 補助出力
+     - ``QuloudJob.avg_a.dat``
+     - a 軸の平面平均（bohr・Ry）
+     - text
+   * - 補助出力
+     - ``QuloudJob.avg_b.dat``
+     - b 軸の平面平均（bohr・Ry）
+     - text
+   * - 補助出力
+     - ``QuloudJob.avg_c.dat``
+     - c 軸の平面平均（bohr・Ry）
+     - text
+   * - 補助出力
+     - ``QuloudJob.potential.filplot``
+     - pp.x の中間ファイル（average.x が読む）
+     - text
+   * - 補助出力
+     - ``electrostatic_potential.json``
+     - 平面平均を Å・eV に換算したもの（「結果を解析」が作る）
+     - json
+   * - ログ
+     - ``QuloudJob.pp.out``
+     - pp.x の標準出力
+     - text
+
 +++++++++++++++++++
 状態密度計算（DOS）
 +++++++++++++++++++
@@ -1219,7 +1353,7 @@ X線吸収スペクトル（XSpectra）
      - text
    * - 補助出力
      - ``Core.wfc``
-     - コア波動関数（filecore。upf2plotcore.sh が生成する固定名。#1194）
+     - コア波動関数（filecore）
      - text
    * - 補助出力
      - ``xanes.sav``

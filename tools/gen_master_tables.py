@@ -24,11 +24,16 @@ REPO = Path(__file__).resolve().parent.parent
 DEFAULT_DUMP = REPO / "meta" / "master_dump.json"
 DEFAULT_OUT = REPO / "source" / "_generated"
 
-# params.<key> === '<value>' / === true / === false と、
-# その否定形 params.<key> !== ... だけを解釈する。
-# それ以外の式は日本語化せず原文のまま出す。
-_CLAUSE = re.compile(
-    r"^params\.([A-Za-z0-9_]+)\s*(===|!==)\s*(?:'([^']*)'|\"([^\"]*)\"|(true|false))$"
+# 比較、リテラルの配列への includes、同じ項目の選択肢を並べる OR に限る。
+_KEY = r"[A-Za-z0-9_]+"
+_STRING = r"""(?:'[^'\\]*'|"[^"\\]*")"""
+_VALUE = rf"(?:{_STRING}|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false)"
+_CLAUSE = re.compile(rf"params\.({_KEY})\s*(===|!==)\s*({_VALUE})")
+_INCLUDES = re.compile(
+    rf"(!?)\[\s*({_VALUE}(?:\s*,\s*{_VALUE})*)\s*\]\.includes\(\s*params\.({_KEY})\s*\)"
+)
+_SAME_KEY_OR = re.compile(
+    rf"params\.({_KEY})\s*===\s*{_VALUE}(?:\s*\|\|\s*params\.\1\s*===\s*{_VALUE})+"
 )
 
 INPUT_TYPE_JA = {
@@ -40,6 +45,11 @@ INPUT_TYPE_JA = {
     "file": "ファイル",
     "string": "文字列",
     "text": "文字列",
+    "textarea": "文字列（複数行）",
+    "flare_job": "ジョブ選択",
+    "kpath": "経路の指定",
+    "kkr_occupancy": "表（サイト占有率）",
+    "lammps_temperature_schedule": "表（温度スケジュール）",
     # GROMACS の分子種ごとの正味電荷（Ver.7.0.2）。画面は「分子式」「正味電荷」の行を足していく表
     "species_charges": "表（分子式・正味電荷）",
 }
@@ -90,40 +100,72 @@ def format_options(options) -> str:
     )
 
 
-def format_condition(condition, params_by_key: dict) -> str:
-    """表示条件の式を日本語にする。解釈できない式は原文のまま出す。
+def _condition_value(param: dict, token: str) -> str:
+    quoted = token.startswith(("'", '"'))
+    raw = token[1:-1] if quoted else token
+    value = raw if quoted else json.loads(raw)
+    options = param.get("options") or []
+    for option in options:
+        candidate = option.get("value")
+        if type(candidate) is type(value) and candidate == value:
+            return rst.escape(_option_label(option))
+    # 同じ選択肢が数値と文字列の両方で保存されることがある。
+    for option in options:
+        if str(option.get("value")) == raw:
+            return rst.escape(_option_label(option))
+    label = {"true": "有効", "false": "無効"}.get(raw, raw) if not quoted else raw
+    return rst.escape(label)
 
-    !== （否定）は、値が有効・無効（真偽値）に解決される場合はもう一方の
-    状態に読み替える（二重否定を避ける）。それ以外の値は「<値>以外」にする。
-    """
+
+def _choice_clause(key: str, tokens: list[str], params_by_key: dict, negated: bool) -> str:
+    param = params_by_key.get(key) or {}
+    key_label = rst.escape(param.get("label_ja") or key)
+    labels = dict.fromkeys(f"「{_condition_value(param, token)}」" for token in tokens)
+    if len(labels) == 1:
+        suffix = "以外" if negated else ""
+    else:
+        suffix = "のいずれでもない" if negated else "のいずれか"
+    return f"「{key_label}」が{'・'.join(labels)}{suffix}"
+
+
+def format_condition(condition, params_by_key: dict) -> str:
+    """表示条件を日本語にする。式全体を解釈できない場合は原文を返す。"""
     if not condition:
         return "-"
+    alternatives = _SAME_KEY_OR.fullmatch(condition.strip())
+    if alternatives:
+        tokens = [m.group(3) for m in _CLAUSE.finditer(alternatives.group())]
+        return _choice_clause(alternatives.group(1), tokens, params_by_key, False) + "のとき"
+
     rendered: list[str] = []
-    for clause in condition.split("&&"):
-        m = _CLAUSE.match(clause.strip())
-        if not m:
+    start = 0
+    for separator in re.finditer(rf"{_STRING}|&&|\Z", condition):
+        if separator.group() not in ("&&", ""):
+            continue  # 引用符の中の && は値の一部
+        clause = condition[start:separator.start()].strip()
+        start = separator.end()
+        includes = _INCLUDES.fullmatch(clause)
+        if includes:
+            negated, values, key = includes.groups()
+            rendered.append(_choice_clause(key, re.findall(_VALUE, values), params_by_key, bool(negated)))
+            continue
+        comparison = _CLAUSE.fullmatch(clause)
+        if not comparison:
             return f"``{condition}``"
-        key, op = m.group(1), m.group(2)
-        raw = next(v for v in (m.group(3), m.group(4), m.group(5)) if v is not None)
+        key, op, token = comparison.groups()
         param = params_by_key.get(key) or {}
-        key_label = param.get("label_ja") or key
-        value_label = None
-        for option in param.get("options") or []:
-            if str(option.get("value")) == raw:
-                value_label = _option_label(option)
-                break
-        if value_label is None:
-            value_label = {"true": "有効", "false": "無効"}.get(raw, raw)
-        key_label = rst.escape(key_label)
+        key_label = rst.escape(param.get("label_ja") or key)
+        value_label = _condition_value(param, token)
         if op == "===":
-            rendered.append(f"「{key_label}」が「{rst.escape(value_label)}」")
+            rendered.append(f"「{key_label}」が「{value_label}」")
         elif value_label == "有効":
             rendered.append(f"「{key_label}」が「無効」")
         elif value_label == "無効":
             rendered.append(f"「{key_label}」が「有効」")
         else:
-            rendered.append(f"「{key_label}」が「{rst.escape(value_label)}」以外")
-    return "、かつ".join(rendered) + "のとき"
+            rendered.append(f"「{key_label}」が「{value_label}」以外")
+    ending = "とき" if rendered[-1].endswith("のいずれでもない") else "のとき"
+    return "、かつ".join(rendered) + ending
 
 
 # --- 表の生成 -------------------------------------------------------------
@@ -421,6 +463,17 @@ ARTIFACT_ROLE_JA = {
 # ほぼこの区分で、落とすと残りの description 充足率は 72% になる。
 ARTIFACT_SYSTEM_ROLES = {"system_input", "system_output", "system_aux"}
 
+# マスタの説明に開発用の注記が含まれるファイルは、利用者が扱う内容だけを載せる。
+PUBLIC_ARTIFACT_DESCRIPTIONS = {
+    "core_wfc": "コア波動関数（filecore）",
+    "flare_mdene": "MD エネルギーの時系列（myotf.out から生成）",
+    "flare_otf_out": "OTF 実行ログ（エネルギー・温度・不確実性の時系列）",
+    "flare_traj_md": "トラジェクトリ（myotf.out から生成）",
+    "omx_md_ene": "MD ステップごとのエネルギー・温度・セル情報の表",
+    "omx_md_traj": "MD トラジェクトリ（各ステップの時刻・エネルギー・セルベクトルを含む XYZ）",
+    "omx_neb_md": "全イメージのアニメーション構造（Image index 形式）",
+}
+
 _ANY = re.compile(r"^\^?\.\*")
 _NUM = re.compile(r"\[0-9\]\+")
 _CASE_CLASS = re.compile(r"\[([A-Za-z])([A-Za-z])\]")
@@ -516,7 +569,7 @@ def _artifacts_body(ec: dict) -> str:
         rows.append([
             ARTIFACT_ROLE_JA.get(a.get("artifact_role"), rst.escape(a.get("artifact_role"))),
             format_filename_pattern(a.get("filename_pattern")),
-            rst.escape(a.get("description")),
+            rst.escape(PUBLIC_ARTIFACT_DESCRIPTIONS.get(a.get("artifact_key"), a.get("description"))),
             rst.escape(a.get("format")),
         ])
     return rst.list_table(["役割", "ファイル", "内容", "形式"], rows, widths=[14, 34, 38, 14])

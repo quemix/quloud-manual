@@ -10,6 +10,9 @@ import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
 const QID_SUCCEEDED = '7f6bdb5a-b051-4035-9fb2-547e23e60c42'
+/** Si2-bands-06（電子バンド構造。k 点の経路は「構造から高対称点経路を取得」・succeeded）。Ver.7.0.3 のローカル開発環境で 2026-12-01 に撮影用に実行した Job。
+ *  高対称点ラベルの修正後に解析したので、バンド図のラベルが正しく出る。 */
+const QID_BAND_V703 = 'cbec5262-cc8a-4f01-ac9a-c68e48578097'
 /** v7spec-qelat-normal-si2（格子定数最適化・succeeded / 表示名 Si2-latopt-01）。
  *  構造のカード（3D ビューア）と「Materialとして保存」を撮るために使う。 */
 const QID_LATTICE_OPT = '4365d281-7caf-4ca2-8f14-4782d158e96d'
@@ -25,6 +28,25 @@ const openResults = async (page: Page, qid: string = QID_SUCCEEDED) => {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 })
   })
   await settle(page, 900)
+}
+
+/** Si2-effmass-04（有効質量・succeeded）。親は Si2-bands-06。Ver.7.0.3 のローカル開発環境で 2026-12-01 に撮影用に実行した Job
+ *  （親が高対称点ラベルの修正後のバンド計算なので、重ね描きのラベルも正しく出る）。 */
+const QID_EFFMASS = '41104380-3ca1-4eff-a6d9-85f64a11f0ef'
+/** 「ハンズオンセミナー」の結晶 Si と、その静電ポテンシャルの Job（qepp-e2e-si-pp / 表示名 Si-potential-01）。 */
+const SI_SEMINAR = 'mt-eb863c9d-5e58-4178-bdb8-ac87f3edd2e0'
+const QID_POTENTIAL = '02856433-b47f-43f4-91d8-3014b4bbc234'
+
+const openResultsOf = async (page: Page, material: string, qid: string) => {
+  await page.goto(`/materials/${material}?m=job&qid=${qid}`)
+  await settle(page, 2000)
+  await page.locator('#section-results-summary').waitFor()
+  await page.evaluate(() => {
+    const el = document.getElementById('section-results-summary')
+    if (!el) return
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 })
+  })
+  await settle(page, 1500)
 }
 
 defineShots([
@@ -43,7 +65,7 @@ defineShots([
     state: 'ステップ 3（電子バンド構造）のバンド図',
     expectUrl: /\/materials\/.*m=job/,
     prepare: async (page) => {
-      await openResults(page)
+      await openResults(page, QID_BAND_V703)
       // 「入力」の節にも同じステップタブがあるので、Results の節に限定する。
       await page.locator('#section-results-summary')
         .getByRole('tab', { name: /ステップ 3/ }).click()
@@ -74,5 +96,29 @@ defineShots([
     state: '構造のカード（格子定数最適化）',
     expectUrl: /\/materials\/.*m=job/,
     prepare: (page) => openResults(page, QID_LATTICE_OPT),
+  },
+  {
+    name: 'visualization_results_effmass',
+    chapter: 'visualization',
+    feature: '計算結果（Results）',
+    state: '有効質量のカード（表とバンド図）',
+    expectUrl: /\/materials\/.*m=job/,
+    // カードだけを切り出す（ヘッダーの版数表示や左のナビの Job 名を写さない）。
+    clip: '.v-card--variant-outlined:has(> .text-subtitle-2:text-is("有効質量"))',
+    prepare: async (page) => {
+      await openResultsOf(page, SI2, QID_EFFMASS)
+      // カードが画面より縦に長いので、切り出すときに上部の固定のアプリバーが重なる。隠してから撮る。
+      await page.addStyleTag({ content: '.v-app-bar, header.v-toolbar { visibility: hidden !important; }' })
+      await settle(page, 300)
+    },
+  },
+  {
+    name: 'visualization_results_potential',
+    chapter: 'visualization',
+    feature: '計算結果（Results）',
+    state: '静電ポテンシャル（平面平均）のカード',
+    expectUrl: /\/materials\/.*m=job/,
+    clip: '.v-card--variant-outlined:has(> .text-subtitle-2:text-is("静電ポテンシャル（平面平均）"))',
+    prepare: (page) => openResultsOf(page, SI_SEMINAR, QID_POTENTIAL),
   },
 ])

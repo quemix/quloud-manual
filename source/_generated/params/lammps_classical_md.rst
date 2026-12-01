@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 ~~~~~~~~~~
@@ -26,7 +25,7 @@
      - -
      - ``chgnet``
      - 必須
-     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``）
+     - CHGNet（機械学習ポテンシャル）（``chgnet``） / SevenNet（機械学習ポテンシャル）（``sevennet``） / FairChem UMA（機械学習ポテンシャル）（``fairchem``） / ファイルアップロード（``file``） / FLARE（自作の機械学習ポテンシャル）（``flare``）
      - -
    * - SevenNetモデル名
      - ``lammps_sevennet_model``
@@ -36,6 +35,14 @@
      - 必須
      - -
      - 「原子間ポテンシャル」が「SevenNet（機械学習ポテンシャル）」のとき
+   * - FLARE ジョブ（ポテンシャルの元）
+     - ``parent_flare_job_qid``
+     - ジョブ選択
+     - -
+     - -
+     - 必須
+     - -
+     - 「原子間ポテンシャル」が「FLARE（自作の機械学習ポテンシャル）」のとき
    * - 原子間ポテンシャルファイル
      - ``lammps_iap_file``
      - ファイル
@@ -143,12 +150,12 @@
      - -
    * - 温度スケジュール
      - ``lammps_temperature_schedule``
-     - lammps\_temperature\_schedule
+     - 表（温度スケジュール）
      - -
      - ``[{"temp": 300.0, "pres": 0.0, "steps": 10000}]``
      - 必須
      - -
-     - ``params.lammps_ensemble === 'nvt' || params.lammps_ensemble === 'npt'``
+     - 「アンサンブル」が「NVT（カノニカル）」・「NPT（等温等圧）」のいずれかのとき
    * - 圧力異方性
      - ``lammps_aniso``
      - 選択

@@ -64,6 +64,7 @@ release-notes:
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.1
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.2
+	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.3
 
 # 画面キャプチャ。撮影対象はローカル Docker の Nuxt（http://localhost:3000）で、
 # 保存先は source/images/v70/。撮影直前に meta/shots_redactions.json で識別情報を

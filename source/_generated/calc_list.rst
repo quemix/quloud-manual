@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 .. list-table::
@@ -45,6 +44,14 @@
      - ``projected_dos``
      - 自己無撞着電子状態計算（SCF） → 固定ポテンシャル電子状態計算 → 投影状態密度（PDOS）
    * - Quantum ESPRESSO
+     - 有効質量
+     - ``effective_mass``
+     - 有効質量
+   * - Quantum ESPRESSO
+     - 静電ポテンシャル
+     - ``electrostatic_potential``
+     - 静電ポテンシャル
+   * - Quantum ESPRESSO
      - フォノンバンド分散（matdyn）
      - ``matdyn_disp``
      - 構造最適化 → フォノン計算 → 力定数計算（q2r） → フォノンバンド分散（matdyn）
@@ -76,6 +83,10 @@
      - 状態密度計算（DOS）
      - ``dos``
      - 状態密度計算（DOS）
+   * - OpenMX
+     - 有効質量
+     - ``effective_mass``
+     - 有効質量
    * - OpenMX
      - 第一原理分子動力学
      - ``fp_md``

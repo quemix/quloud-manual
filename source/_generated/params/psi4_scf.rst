@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 ~~~~~~~~~~
@@ -67,7 +66,7 @@
      - 無効
      - -
      - -
-     - ``!['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
    * - 分散補正種別
      - ``psi4_dispersion_type``
      - 選択
@@ -75,5 +74,5 @@
      - ``d3bj``
      - -
      - D3(BJ)（推奨）（``d3bj``） / D3(zero)（``d3zero``） / D2（``d2``） / NL（非局所）（``nl``）
-     - ``params.vdw === true && !['wb97x-d3bj', 'mp2'].includes(params.exchange_correlation)``
+     - 「ファンデルワールス補正」が「有効」、かつ「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき
 

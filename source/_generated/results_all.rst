@@ -1,7 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. 生成元コミット: a750e850e3e991a52bb7e761d56c048b9a826ec8 (dev_v702_ji)
-.. マスタ取得日時（dump 実行）: 2026-11-04T04:19:28Z
-.. マスタ同期日時: 2026-10-29T22:59:11Z
+.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
+.. マスタ同期日時: 2026-12-01T08:51:04Z
 .. 再生成: make dump && make generate
 
 
@@ -173,6 +172,10 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
@@ -244,6 +247,10 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
@@ -336,6 +343,10 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
@@ -428,11 +439,21 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
      - s
 
+
+++++++++
+有効質量
+++++++++
+
+この計算には、数値の一覧として表示される結果の登録はありません。
 
 +++++++++++++++++++
 状態密度計算（DOS）
@@ -462,6 +483,10 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
@@ -533,6 +558,10 @@ SCF
      - ``scf_num_iter``
      - 整数
      - -
+   * - スピン磁気モーメント
+     - ``openmx_total_spin_moment``
+     - 数値
+     - μB
    * - SCF計算時間
      - ``scf_elapsed_time``
      - 数値
@@ -1012,6 +1041,18 @@ Bands
      - 数値
      - s
 
+
+++++++++
+有効質量
+++++++++
+
+この計算には、数値の一覧として表示される結果の登録はありません。
+
+++++++++++++++++
+静電ポテンシャル
+++++++++++++++++
+
+この計算には、数値の一覧として表示される結果の登録はありません。
 
 +++++++++++++++++++
 状態密度計算（DOS）

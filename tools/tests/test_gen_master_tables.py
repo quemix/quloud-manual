@@ -35,7 +35,7 @@ def _prop(**kw):
 
 def _dump(**kw):
     base = {
-        "source_commit": "abc1234", "source_branch": "dev_v700_ji",
+        "source_commit": "private-revision", "source_branch": "private-branch",
         "generated_at": "2026-09-07T06:00:00Z",
         "engines": [
             {"code": "qe", "name": "Quantum ESPRESSO", "description": "", "active": True},
@@ -218,6 +218,38 @@ class TestFormatCondition(unittest.TestCase):
         out = g.format_condition("params.a > 3", self.params)
         self.assertEqual(out, "``params.a > 3``")
 
+    def test_includes_uses_option_labels(self):
+        out = g.format_condition("['NPT', 'NVT'].includes(params.ensemble)", self.params)
+        self.assertEqual(out, "「アンサンブル」が「NPT（定圧定温）」・「NVT（定積定温）」のいずれかのとき")
+
+    def test_equalities_joined_by_or_are_choices_of_the_same_field(self):
+        out = g.format_condition("params.ensemble === 'NVT' || params.ensemble === 'NPT'", self.params)
+        self.assertEqual(out, "「アンサンブル」が「NVT（定積定温）」・「NPT（定圧定温）」のいずれかのとき")
+
+    def test_other_disjunctions_are_emitted_verbatim(self):
+        for expression in ("params.a === true || params.b === false",
+                           "params.a === 'x' || params.a === 'y' && params.b === true"):
+            with self.subTest(expression=expression):
+                self.assertEqual(g.format_condition(expression, {}), f"``{expression}``")
+
+    def test_typed_option_labels_and_quoted_operators(self):
+        params = {"kind": {"options": [{"value": 1, "label_ja": "数値"}, {"value": "1", "label_ja": "文字列"}]}}
+        out = g.format_condition("[1, '1', 'a&&b'].includes(params.kind)", params)
+        self.assertEqual(out, "「kind」が「数値」・「文字列」・「a&&b」のいずれかのとき")
+
+    def test_negated_includes_combines_with_comparison_and_merges_duplicate_labels(self):
+        params = {**self.params, "sites": {"label_ja": "全サイト", "options": [{"value": 1, "label_ja": "する"}]}}
+        out = g.format_condition("params.henkelman === true && ![1, '1'].includes(params.sites)", params)
+        self.assertEqual(out, "「Henkelman 補正」が「有効」、かつ「全サイト」が「する」以外のとき")
+
+    def test_negated_includes_preserves_commas_in_values_and_escapes_labels(self):
+        out = g.format_condition("""!["a,b", '|c|'].includes(params.kind)""", {})
+        self.assertEqual(out, r"「kind」が「a,b」・「\|c\|」のいずれでもないとき")
+
+    def test_includes_with_nonliteral_preserves_whole_condition(self):
+        expression = "params.henkelman === true && [1, params.other].includes(params.sites)"
+        self.assertEqual(g.format_condition(expression, self.params), f"``{expression}``")
+
     def test_negated_boolean_inverts_to_the_other_state(self):
         out = g.format_condition("params.henkelman !== true", self.params)
         self.assertEqual(out, "「Henkelman 補正」が「無効」のとき")
@@ -349,6 +381,12 @@ class TestRenderParams(unittest.TestCase):
         self.assertNotIn(".. list-table::", out)
         self.assertIn("入力する項目はありません", out)
 
+    def test_flare_job_type_in_physical_model_table(self):
+        dump = _dump()
+        ec = dump["engine_capabilities"][0]
+        ec["physical_model_parameters"] = [_param(key="parent", input_type="flare_job")]
+        self.assertIn("ジョブ選択", g.render_params(ec, dump))
+
     def test_physical_model_parameters_get_their_own_table(self):
         d = _dump()
         d["engine_capabilities"][0]["physical_model_parameters"] = [
@@ -431,6 +469,15 @@ class TestFormatFilenamePattern(unittest.TestCase):
 
 
 class TestRenderArtifactsAll(unittest.TestCase):
+    def test_only_public_description_is_rendered_for_annotated_artifact(self):
+        d = _dump()
+        d["engine_capabilities"][0]["artifact_specs"] = [
+            _artifact(artifact_key="core_wfc", filename_pattern="Core.wfc", description="開発用の注記")
+        ]
+        out = g.render_artifacts_all(d)
+        self.assertIn("コア波動関数（filecore）", out)
+        self.assertNotIn("開発用の注記", out)
+
     def test_lists_files_with_role(self):
         d = _dump()
         d["engine_capabilities"][0]["artifact_specs"] = [_artifact()]
@@ -550,7 +597,9 @@ class TestGenerate(unittest.TestCase):
             for p in written:
                 text = p.read_text(encoding="utf-8")
                 self.assertTrue(text.startswith(".. これは"), f"生成ヘッダが無い: {p}")
-                self.assertIn("abc1234", text)
+                self.assertIn("2026-09-07T06:00:00Z", text)
+                self.assertNotIn("private-revision", text)
+                self.assertNotIn("private-branch", text)
 
     def test_removes_stale_generated_files(self):
         # マスタから消えた ec の RST が残ると、実在しない計算がマニュアルに載る

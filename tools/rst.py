@@ -67,13 +67,10 @@ def header_comment(dump: dict, script: str) -> str:
     最後に DB へ書き込まれた時刻）は別物で、master YAML を編集しただけで
     同期を回していない場合はズレる。両方を残す。
     """
-    commit = dump.get("source_commit") or "(不明)"
-    branch = dump.get("source_branch") or "(不明)"
     generated = dump.get("generated_at") or "(不明)"
     synced = dump.get("master_synced_at") or "(不明)"
     return "\n".join([
         f".. これは {script} が生成したファイルです。手で編集しないでください。",
-        f".. 生成元コミット: {commit} ({branch})",
         f".. マスタ取得日時（dump 実行）: {generated}",
         f".. マスタ同期日時: {synced}",
         ".. 再生成: make dump && make generate",

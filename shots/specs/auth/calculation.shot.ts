@@ -10,8 +10,11 @@ import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
 
-const openSelection = async (page: Page) => {
-  await page.goto(`/materials/${SI2}`)
+/** 「ハンズオンセミナー」の結晶 Si（静電ポテンシャルの候補になる QE の SCF・構造最適化の Job がある）。 */
+const SI_SEMINAR = 'mt-eb863c9d-5e58-4178-bdb8-ac87f3edd2e0'
+
+const openSelection = async (page: Page, material: string = SI2) => {
+  await page.goto(`/materials/${material}`)
   await settle(page, 1500)
   await page.getByRole('button', { name: 'ジョブ作成' }).first().click()
   await page.getByRole('dialog').waitFor()
@@ -85,6 +88,38 @@ defineShots([
       await openForm(page)
       await page.getByRole('tab', { name: /ステップ 3/ }).click()
       await settle(page, 800)
+    },
+  },
+  {
+    name: 'calculation_select_band_job',
+    chapter: 'calculation',
+    feature: 'ジョブ作成フォーム',
+    state: '有効質量の Step 1「バンド計算結果選択」',
+    expectUrl: /\/materials\//,
+    prepare: async (page) => {
+      await openSelection(page)
+      await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
+      await settle(page, 400)
+      await page.getByText('有効質量', { exact: true }).first().click()
+      await settle(page, 400)
+      await page.getByRole('button', { name: '開く' }).click()
+      await settle(page, 2000)
+    },
+  },
+  {
+    name: 'calculation_select_scf_job',
+    chapter: 'calculation',
+    feature: 'ジョブ作成フォーム',
+    state: '静電ポテンシャルの Step 1「SCF結果選択」',
+    expectUrl: /\/materials\//,
+    prepare: async (page) => {
+      await openSelection(page, SI_SEMINAR)
+      await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
+      await settle(page, 400)
+      await page.getByText('静電ポテンシャル', { exact: true }).first().click()
+      await settle(page, 400)
+      await page.getByRole('button', { name: '開く' }).click()
+      await settle(page, 2000)
     },
   },
 ])

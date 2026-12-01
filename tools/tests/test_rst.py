@@ -48,14 +48,14 @@ class TestListTable(unittest.TestCase):
 
 
 class TestHeaderComment(unittest.TestCase):
-    def test_contains_commit_and_timestamp(self):
-        dump = {"source_commit": "abc1234def", "source_branch": "dev_v700_ji",
+    def test_contains_timestamps_without_private_revision(self):
+        dump = {"source_commit": "private-revision", "source_branch": "private-branch",
                 "generated_at": "2026-09-07T06:00:00Z",
                 "master_synced_at": "2026-09-07T05:00:00Z"}
         out = rst.header_comment(dump, "tools/gen_master_tables.py")
         self.assertIn("手で編集しないでください", out)
-        self.assertIn("abc1234def", out)
-        self.assertIn("dev_v700_ji", out)
+        self.assertNotIn("private-revision", out)
+        self.assertNotIn("private-branch", out)
         self.assertIn("2026-09-07T06:00:00Z", out)
         self.assertIn("2026-09-07T05:00:00Z", out)
         # マスタ取得日時（dump 実行）とマスタ同期日時は読者が混同しうる別物なので、

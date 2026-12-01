@@ -18,6 +18,9 @@ const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
 const QID_REGISTERED = '1f6bedf5-cdec-4a9c-81ee-1c1eaf628dc0'
 /** v7spec-qebands-si2（Status: Succeeded）。実行後の画面用。 */
 const QID_SUCCEEDED = '7f6bdb5a-b051-4035-9fb2-547e23e60c42'
+/** Si2-effmass-04（有効質量・Registered）。計算ノードを使わない Job の「ジョブ投入」カード用。
+ *  Ver.7.0.3 のローカル開発環境で 2026-12-01 に撮影用に作成した Job（親は Si2-bands-06）。 */
+const QID_EFFMASS_REGISTERED = '41104380-3ca1-4eff-a6d9-85f64a11f0ef'
 
 const openJob = async (page: Page, qid: string) => {
   await page.goto(`/materials/${SI2}?m=job&qid=${qid}`)
@@ -113,6 +116,19 @@ defineShots([
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 })
       })
       await settle(page, 900)
+    },
+  },
+  {
+    name: 'runjob_dialog_inprocess',
+    chapter: 'runjob',
+    feature: 'ジョブ投入ダイアログ',
+    state: '計算ノードを使わない Job（有効質量）',
+    expectUrl: /\/materials\/.*m=job/,
+    prepare: async (page) => {
+      await openJob(page, QID_EFFMASS_REGISTERED)
+      await page.getByRole('button', { name: 'Run Job' }).first().click()
+      await page.getByRole('dialog').waitFor()
+      await settle(page, 800)
     },
   },
 ])
