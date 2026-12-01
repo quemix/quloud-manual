@@ -1,7 +1,7 @@
 /**
  * 撮影スペックを Playwright のテストに変換する。
  *
- * 1 スペック = 1 枚。保存先は source/images/v70/<name>.png で、名前は
+ * 1 スペック = 1 枚。保存先は source/images/v70/<name>.png（英語は en/source/images/v70/。lib/locale.ts）で、名前は
  * <章>_<機能>_<状態>（設計書 §6.2）。台帳（meta/images_assets.csv）は
  * ここでは書かない。worker 並列で CSV に追記すると壊れるので、1 枚ごとに
  * shots/.out/<name>.json を落として、撮影後に tools/shots_ledger.py が
@@ -14,11 +14,10 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { loadRules, redactPage, assertRedacted } from './redact'
+import { IMAGE_DIR, OUT_DIR, SHOT_LANG, applyLocale, japaneseIn } from './locale'
 import { SHOT_VIEWPORT } from './viewport'
 
 const REPO_DIR = path.resolve(__dirname, '..', '..')
-const IMAGE_DIR = path.join(REPO_DIR, 'source', 'images', 'v70')
-const OUT_DIR = path.join(REPO_DIR, 'shots', '.out')
 
 /**
  * 撮影時に動いていたアプリのコミット。
@@ -85,10 +84,11 @@ export function defineShots(specs: ShotSpec[]): void {
   const rules = loadRules()
 
   for (const spec of specs) {
-    test(spec.name, async ({ page }, testInfo) => {
+    test(spec.name, async ({ page, baseURL }, testInfo) => {
       const reason = spec.skipIf?.()
       if (reason) test.skip(true, reason)
 
+      await applyLocale(page, baseURL ?? 'http://localhost:3000')
       await spec.prepare(page)
       await expect(page).toHaveURL(spec.expectUrl)
 
@@ -98,6 +98,7 @@ export function defineShots(specs: ShotSpec[]): void {
 
       await redactPage(page, rules)
       await assertRedacted(page, rules)
+      const japaneseRemaining = await japaneseIn(page, spec.clip)
 
       const file = path.join(IMAGE_DIR, `${spec.name}.png`)
       fs.mkdirSync(IMAGE_DIR, { recursive: true })
@@ -141,6 +142,8 @@ export function defineShots(specs: ShotSpec[]): void {
           code_commit: CODE_COMMIT,
           viewport: viewport ? `${viewport.width}x${viewport.height}` : '',
           project: testInfo.project.name,
+          lang: SHOT_LANG,
+          japanese_remaining: japaneseRemaining,
         }, null, 2) + '\n',
         'utf-8'
       )

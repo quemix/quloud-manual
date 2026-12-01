@@ -6,6 +6,7 @@
 // **「作成」「選択」は押さない。** 押すと開発 DB に Material が残る。
 // 外部データベースの検索は読み取りだけなので実行してよい。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 /** psi4-verify（表示名「サンプルプロジェクト」）。 */
@@ -14,7 +15,7 @@ const PROJECT = 'pj-ae5d5154-8056-4120-ac83-6c7585845226'
 const openCreateDialog = async (page: Page) => {
   await page.goto(`/projects/${PROJECT}`)
   await settle(page, 2000)
-  await page.getByRole('button', { name: '新規マテリアル' }).click()
+  await page.getByRole('button', { name: L('material.create.trigger') }).click()
   await page.getByRole('dialog').waitFor()
   await settle(page, 800)
 }
@@ -28,7 +29,7 @@ defineShots([
     expectUrl: /\/projects\//,
     // マテリアルの列だけを撮る。同じ画面のジョブ一覧には内部のテスト名
     // （issue 番号を含むもの）がそのまま出ており、置換表では追い切れない。
-    clip: '.v-col:has(button:has-text("新規マテリアル"))',
+    clip: `.v-col:has(button:has-text("${L('material.create.trigger')}"))`,
     prepare: async (page) => {
       await page.goto(`/projects/${PROJECT}`)
       await settle(page, 2000)
@@ -58,7 +59,7 @@ defineShots([
     clip: '.v-overlay__content >> nth=-1',
     prepare: async (page) => {
       await openCreateDialog(page)
-      await page.getByRole('button', { name: 'Crystal DBで検索' }).click()
+      await page.getByRole('button', { name: L('material.crystalSearch.trigger') }).click()
       await settle(page, 900)
     },
   },
@@ -74,9 +75,9 @@ defineShots([
     clip: '.v-overlay__content >> nth=-1',
     prepare: async (page) => {
       await openCreateDialog(page)
-      await page.getByRole('button', { name: 'Molecule DBで検索' }).click()
+      await page.getByRole('button', { name: L('material.moleculeSearch.trigger') }).click()
       await settle(page, 500)
-      await page.getByRole('listitem').filter({ hasText: 'PubChemで検索' }).first().click()
+      await page.getByRole('listitem').filter({ hasText: L('material.moleculeSearch.menu.pubchem') }).first().click()
       await settle(page, 900)
     },
   },
@@ -92,9 +93,9 @@ defineShots([
     clip: '.v-overlay__content >> nth=-1',
     prepare: async (page) => {
       await openCreateDialog(page)
-      await page.getByRole('button', { name: 'Molecule DBで検索' }).click()
+      await page.getByRole('button', { name: L('material.moleculeSearch.trigger') }).click()
       await settle(page, 500)
-      await page.getByRole('listitem').filter({ hasText: 'ポリマープリセットから選択' }).first().click()
+      await page.getByRole('listitem').filter({ hasText: L('material.moleculeSearch.menu.polymerPreset') }).first().click()
       await settle(page, 1200)
     },
   },
@@ -110,7 +111,7 @@ defineShots([
     clip: '.v-overlay__content >> nth=-1',
     prepare: async (page) => {
       await openCreateDialog(page)
-      await page.getByRole('button', { name: 'ファイルアップロード' }).click()
+      await page.getByRole('button', { name: L('material.fileUpload.trigger') }).click()
       await settle(page, 900)
     },
   },

@@ -6,6 +6,7 @@
 // **「結果を解析」は押さない。** 押すと ParsedResult を作り直して開発 DB を
 // 書き換える。既にある解析済みの結果を撮る。
 import { defineShots, settle } from '../../lib/shot'
+import { L, stepTab } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
@@ -68,7 +69,7 @@ defineShots([
       await openResults(page, QID_BAND_V703)
       // 「入力」の節にも同じステップタブがあるので、Results の節に限定する。
       await page.locator('#section-results-summary')
-        .getByRole('tab', { name: /ステップ 3/ }).click()
+        .getByRole('tab', { name: stepTab(3) }).click()
       await settle(page, 2500)
       await page.locator('#section-results-summary').evaluate((el) => {
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 })
@@ -104,7 +105,7 @@ defineShots([
     state: '有効質量のカード（表とバンド図）',
     expectUrl: /\/materials\/.*m=job/,
     // カードだけを切り出す（ヘッダーの版数表示や左のナビの Job 名を写さない）。
-    clip: '.v-card--variant-outlined:has(> .text-subtitle-2:text-is("有効質量"))',
+    clip: `.v-card--variant-outlined:has(> .text-subtitle-2:text-is("${L('master.resultGroup.effective_mass')}"))`,
     prepare: async (page) => {
       await openResultsOf(page, SI2, QID_EFFMASS)
       // カードが画面より縦に長いので、切り出すときに上部の固定のアプリバーが重なる。隠してから撮る。
@@ -118,7 +119,7 @@ defineShots([
     feature: '計算結果（Results）',
     state: '静電ポテンシャル（平面平均）のカード',
     expectUrl: /\/materials\/.*m=job/,
-    clip: '.v-card--variant-outlined:has(> .text-subtitle-2:text-is("静電ポテンシャル（平面平均）"))',
+    clip: `.v-card--variant-outlined:has(> .text-subtitle-2:text-is("${L('master.resultGroup.electrostatic_potential')}"))`,
     prepare: (page) => openResultsOf(page, SI_SEMINAR, QID_POTENTIAL),
   },
 ])

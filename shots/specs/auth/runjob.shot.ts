@@ -11,6 +11,7 @@
 // onMounted が `check_query_params(route.query, ['m'])` で読み、job/item.vue の
 // onMounted が `qid` を読んで Job をロードする。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
@@ -62,7 +63,7 @@ defineShots([
       await page.getByRole('tablist').getByText('HPC', { exact: true }).click()
       await settle(page, 600)
       // 「配置（2 ノード以上）」は 2 ノード以上を選んだときだけ現れる。
-      await page.getByText('2 ノード', { exact: true }).click()
+      await page.getByText(L('job.run.hpcTab.twoNodes'), { exact: true }).click()
       await settle(page, 600)
     },
   },
@@ -86,7 +87,7 @@ defineShots([
     expectUrl: /\/materials\/.*m=job/,
     prepare: async (page) => {
       await openRunDialog(page)
-      await page.getByRole('button', { name: '詳細設定を開く' }).click()
+      await page.getByRole('button', { name: L('job.run.openAdvanced') }).click()
       await settle(page, 600)
     },
   },

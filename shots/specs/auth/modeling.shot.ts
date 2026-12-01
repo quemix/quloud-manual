@@ -9,6 +9,7 @@
 //
 // **「保存」は押さない。** 上書きでも新規でも開発 DB の Material を書き換える。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 /** psi4-verify（表示名「サンプルプロジェクト」）の数値 id。 */
@@ -39,7 +40,7 @@ defineShots([
     expectUrl: /\/viewers\/material\/modeler/,
     prepare: async (page) => {
       await openModeler(page, SI2, 'cell')
-      await page.getByText('スーパーセル', { exact: true }).first().click()
+      await page.getByText(L('modeler.supercell.title'), { exact: true }).first().click()
       await settle(page, 1200)
     },
   },
@@ -51,7 +52,7 @@ defineShots([
     expectUrl: /\/viewers\/material\/modeler/,
     prepare: async (page) => {
       await openModeler(page, SI2, 'cell')
-      await page.getByText('表面', { exact: true }).first().click()
+      await page.getByText(L('modeler.surface.title'), { exact: true }).first().click()
       await settle(page, 1200)
     },
   },

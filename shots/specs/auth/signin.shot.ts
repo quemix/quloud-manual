@@ -1,5 +1,6 @@
 // 3 章「サインイン・サインアウト」。サインイン後の画面。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 
 defineShots([
   {
@@ -10,7 +11,7 @@ defineShots([
     expectUrl: /\/dashboard/,
     prepare: async (page) => {
       await page.goto('/dashboard')
-      await page.getByRole('tab', { name: 'プロジェクト' }).waitFor()
+      await page.getByRole('tab', { name: L('dashboard.tabs.projects') }).waitFor()
       await settle(page)
     },
   },
@@ -22,10 +23,10 @@ defineShots([
     expectUrl: /\/dashboard/,
     prepare: async (page) => {
       await page.goto('/dashboard')
-      await page.getByRole('tab', { name: 'プロジェクト' }).waitFor()
+      await page.getByRole('tab', { name: L('dashboard.tabs.projects') }).waitFor()
       await settle(page)
-      await page.getByRole('button', { name: 'アカウント' }).click()
-      await page.getByText('サインアウト').waitFor()
+      await page.getByRole('button', { name: L('layout.navigation.account') }).click()
+      await page.getByText(L('layout.account.signOut')).waitFor()
       await settle(page, 300)
     },
   },

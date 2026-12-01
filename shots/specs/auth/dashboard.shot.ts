@@ -6,6 +6,7 @@
 // 名前は内部のテスト名のまま。置換表では追い切れないので、検索で 1 件に絞る。
 // 検索語もそのまま画面に写るが、置換表に載っている文字列を使えば置換される。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const openTab = async (page: Page, tab: string) => {
@@ -40,7 +41,7 @@ defineShots([
       await openTab(page, 'materials')
       await page.locator('button:has(.mdi-magnify)').first().click()
       await settle(page, 500)
-      await page.getByRole('button', { name: 'フィルター' }).click()
+      await page.getByRole('button', { name: L('common.filterToolbar.filter') }).click()
       await settle(page, 900)
     },
   },
@@ -53,7 +54,7 @@ defineShots([
     clip: '.v-overlay__content >> nth=-1',
     prepare: async (page) => {
       await openTab(page, 'projects')
-      await page.getByRole('button', { name: '新規プロジェクト' }).click()
+      await page.getByRole('button', { name: L('project.create.trigger') }).click()
       await page.getByRole('dialog').waitFor()
       await settle(page, 800)
     },

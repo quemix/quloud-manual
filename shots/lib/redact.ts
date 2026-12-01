@@ -13,6 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
+import { SHOT_LANG, type ShotLang } from './locale'
 
 export type RedactionRules = {
   /** 部分一致で置換する。キーが長いものから適用する。 */
@@ -23,7 +24,14 @@ export type RedactionRules = {
 
 const RULES_PATH = path.resolve(__dirname, '..', '..', 'meta', 'shots_redactions.json')
 
-export function loadRules(): RedactionRules {
+/**
+ * 置換表を読む。英語で撮るときは replace_en / replaceExact_en を上書きして使う。
+ *
+ * 英語用を別キーにしているのは、meta/ を main の撮影ハーネスと共有しているため。
+ * 値を {ja, en} のようなオブジェクトにすると、旧ハーネスでは "[object Object]" が
+ * 画面に入り、置換漏れの検査も素通りする。値は必ず文字列にする。
+ */
+export function loadRules(lang: ShotLang = SHOT_LANG): RedactionRules {
   if (!fs.existsSync(RULES_PATH)) {
     throw new Error(
       `置換表が無いので撮影を中止する: ${RULES_PATH}\n` +
@@ -31,10 +39,17 @@ export function loadRules(): RedactionRules {
     )
   }
   const raw = JSON.parse(fs.readFileSync(RULES_PATH, 'utf-8'))
-  const replace = raw.replace ?? {}
-  const replaceExact = raw.replaceExact ?? {}
+  const replace: Record<string, string> = {
+    ...(raw.replace ?? {}), ...(lang === 'en' ? raw.replace_en ?? {} : {}),
+  }
+  const replaceExact: Record<string, string> = {
+    ...(raw.replaceExact ?? {}), ...(lang === 'en' ? raw.replaceExact_en ?? {} : {}),
+  }
   if (Object.keys(replace).length === 0 && Object.keys(replaceExact).length === 0) {
     throw new Error(`置換表が空なので撮影を中止する: ${RULES_PATH}`)
+  }
+  for (const [key, value] of [...Object.entries(replace), ...Object.entries(replaceExact)]) {
+    if (typeof value !== 'string') throw new Error(`置換後の値が文字列でない: ${key}`)
   }
   return { replace, replaceExact }
 }

@@ -11,10 +11,12 @@
  * ~/v6.0 は他人の作業環境なので読み取りだけで済ませる。
  */
 import { test as setup, expect } from '@playwright/test'
+import { applyLocale } from '../lib/locale'
+import { L } from '../lib/labels'
 
 const AUTH_FILE = '.auth/user.json'
 
-setup('authenticate', async ({ page }) => {
+setup('authenticate', async ({ page, baseURL }) => {
   const email = process.env.QULOUD_SHOTS_EMAIL
   const password = process.env.QULOUD_SHOTS_PASSWORD
   if (!email || !password) {
@@ -25,13 +27,14 @@ setup('authenticate', async ({ page }) => {
     )
   }
 
+  await applyLocale(page, baseURL ?? 'http://localhost:3000')
   await page.goto('/sign_in')
   await page.getByTestId('signin-email').locator('input').fill(email)
   await page.getByTestId('signin-password').locator('input').fill(password)
   await page.getByTestId('signin-submit').click()
 
   await page.waitForURL(/\/dashboard/, { timeout: 90_000 })
-  await expect(page.getByRole('tab', { name: 'プロジェクト' })).toBeVisible()
+  await expect(page.getByRole('tab', { name: L('dashboard.tabs.projects') })).toBeVisible()
 
   await page.context().storageState({ path: AUTH_FILE })
 })

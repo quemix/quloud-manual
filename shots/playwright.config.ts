@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { SHOT_LANG } from './lib/locale'
 import { SHOT_VIEWPORT } from './lib/viewport'
 
 // 撮影対象はローカル Docker の Nuxt（~/v6.0 の docker compose）。
@@ -27,7 +28,8 @@ export default defineConfig({
     // 失敗時の Playwright 自動スクリーンショットは撮らない。撮影物と
     // 混ざると source/images/v70 に置いた画像との区別がつかなくなる。
     screenshot: 'off',
-    locale: 'ja-JP',
+    // 画面の言語は lib/locale.ts（cookie と current_user）で決まる。ブラウザの locale も揃える。
+    locale: SHOT_LANG === 'en' ? 'en-US' : 'ja-JP',
     timezoneId: 'Asia/Tokyo',
     // マニュアルの掲載画像はこの幅で撮る。lib/viewport.ts を参照。
     // projects[].use にも同じものを置く必要がある（devices の展開が

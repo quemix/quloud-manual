@@ -6,6 +6,7 @@
 // **「作成」は押さない。** 押すと開発 DB に Job が残る。ダイアログとフォームの
 // 見た目だけを撮る。
 import { defineShots, settle } from '../../lib/shot'
+import { L, stepTab } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
@@ -16,7 +17,7 @@ const SI_SEMINAR = 'mt-eb863c9d-5e58-4178-bdb8-ac87f3edd2e0'
 const openSelection = async (page: Page, material: string = SI2) => {
   await page.goto(`/materials/${material}`)
   await settle(page, 1500)
-  await page.getByRole('button', { name: 'ジョブ作成' }).first().click()
+  await page.getByRole('button', { name: L('job.create.trigger') }).first().click()
   await page.getByRole('dialog').waitFor()
   await settle(page, 800)
 }
@@ -25,9 +26,9 @@ const openForm = async (page: Page) => {
   await openSelection(page)
   await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
   await settle(page, 400)
-  await page.getByText('電子バンド構造', { exact: true }).first().click()
+  await page.getByText(L('master.capability.bands'), { exact: true }).first().click()
   await settle(page, 400)
-  await page.getByRole('button', { name: '開く' }).click()
+  await page.getByRole('button', { name: L('job.create.selection.open') }).click()
   await settle(page, 1500)
 }
 
@@ -50,7 +51,7 @@ defineShots([
       await openSelection(page)
       await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByText('電子バンド構造', { exact: true }).first().click()
+      await page.getByText(L('master.capability.bands'), { exact: true }).first().click()
       await settle(page, 600)
     },
   },
@@ -74,7 +75,7 @@ defineShots([
     prepare: async (page) => {
       await openForm(page)
       // ダイアログの中身をスクロールして、物理モデルより下のまとまりを出す。
-      await page.getByText('装置パラメータ', { exact: true }).scrollIntoViewIfNeeded()
+      await page.getByText(L('job.parameters.groups.instrument'), { exact: true }).scrollIntoViewIfNeeded()
       await settle(page, 500)
     },
   },
@@ -86,7 +87,7 @@ defineShots([
     expectUrl: /\/materials\//,
     prepare: async (page) => {
       await openForm(page)
-      await page.getByRole('tab', { name: /ステップ 3/ }).click()
+      await page.getByRole('tab', { name: stepTab(3) }).click()
       await settle(page, 800)
     },
   },
@@ -100,9 +101,9 @@ defineShots([
       await openSelection(page)
       await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByText('有効質量', { exact: true }).first().click()
+      await page.getByText(L('master.capability.effective_mass'), { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByRole('button', { name: '開く' }).click()
+      await page.getByRole('button', { name: L('job.create.selection.open') }).click()
       await settle(page, 2000)
     },
   },
@@ -116,9 +117,9 @@ defineShots([
       await openSelection(page, SI_SEMINAR)
       await page.getByText('Quantum ESPRESSO', { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByText('静電ポテンシャル', { exact: true }).first().click()
+      await page.getByText(L('master.capability.electrostatic_potential'), { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByRole('button', { name: '開く' }).click()
+      await page.getByRole('button', { name: L('job.create.selection.open') }).click()
       await settle(page, 2000)
     },
   },

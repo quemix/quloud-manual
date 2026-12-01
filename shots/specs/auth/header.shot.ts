@@ -7,6 +7,7 @@
 // /sign_in へ飛ばされる）。3 章のサインイン前のお問い合わせは
 // https://www.quemix.com/contact への外部リンクで、こちらとは別物。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const openHome = async (page: Page) => {
@@ -37,7 +38,7 @@ defineShots([
     state: '項目の一覧',
     expectUrl: /\/dashboard/,
     clip: '.v-overlay__content >> nth=-1',
-    prepare: (page) => openHeaderMenu(page, 'ヘルプ'),
+    prepare: (page) => openHeaderMenu(page, L('layout.navigation.help')),
   },
   {
     name: 'header_settings_menu',
@@ -46,7 +47,7 @@ defineShots([
     state: '項目の一覧',
     expectUrl: /\/dashboard/,
     clip: '.v-overlay__content >> nth=-1',
-    prepare: (page) => openHeaderMenu(page, '設定'),
+    prepare: (page) => openHeaderMenu(page, L('layout.navigation.settings')),
   },
   {
     name: 'header_information_dialog',
@@ -55,7 +56,7 @@ defineShots([
     state: 'ポイント・有効期限・ストレージ',
     expectUrl: /\/dashboard/,
     clip: '.v-overlay__content >> nth=-1',
-    prepare: (page) => openHeaderMenu(page, '利用情報'),
+    prepare: (page) => openHeaderMenu(page, L('layout.navigation.information')),
   },
   {
     name: 'header_usage_status',

@@ -87,7 +87,7 @@ defineShots([
 ])
 ```
 
-保存先は `source/images/v70/<name>.png`。
+保存先は `source/images/v70/<name>.png`（英語は `en/source/images/v70/`。`lib/locale.ts`）。
 
 ### 画面の一部だけを撮る（`clip`）
 
@@ -137,6 +137,36 @@ viewport（1280x720）が全体の `use.viewport` を**上書きする**。実�
 ```ts
 await page.locator('button:has(.mdi-email-plus-outline)').click()
 ```
+
+## 英語画面で撮る
+
+英語版マニュアル（`en/`）の画像は、同じスペックを英語の画面で撮る。
+
+```bash
+QULOUD_SHOTS_LANG=en QULOUD_SHOTS_EMAIL=<...> QULOUD_SHOTS_PASSWORD=<...> npx playwright test
+```
+
+`QULOUD_SHOTS_LANG` は `ja`（既定）か `en`。それ以外は撮影前に落ちる。
+
+- 保存先は `en/source/images/v70/<name>.png`。撮影記録は `shots/.out/en/<name>.json`
+  （日本語は `shots/.out/`）。記録には `lang` と `japanese_remaining` が入る
+- **開発 DB は書き換えない。** サインイン前の画面は cookie `quloud_locale` で英語になるが、
+  サインイン後はアプリが `GET /api/current_user` の `language_enum`（DB のユーザー設定）で
+  言語を決め直す。cookie だけでは英語にならない。そこで `lib/locale.ts` が
+  ブラウザの中で `current_user` の応答だけを `en` に書き換える。プロフィールの保存
+  （PATCH）には触れない
+- 置換表は `meta/shots_redactions.json` の `replace`・`replaceExact` に、英語のときだけ
+  `replace_en`・`replaceExact_en` を重ねて使う（同じキーなら英語用が勝つ）。
+  英語用が無くてもエラーにはならない。値は必ず文字列にする。`{ja, en}` のような
+  オブジェクトにすると、同じ表を読む日本語版の撮影で `[object Object]` が画面に入る
+- `japanese_remaining` は、撮影範囲（`clip` があればその要素、無ければ `body`）に
+  残っていた日本語の行。アプリ側の未翻訳か、マスタ・ユーザーデータ由来の日本語。
+  撮影は止めないので、撮影後に記録を集めて一覧にし、置換表に足すか、写さない題材に
+  替えるかを決める
+- スペックが要素を掴むのに使う画面の文言は `lib/labels.ts` の `L('<キー>')` で引く。
+  キーはアプリのロケールのキー。アプリの文言が変わって要素が掴めなくなったら、
+  ここの日英の値を直す。`master.*` はマスタ由来（`name_en` など）、`applicant.*` は
+  利用申込の画面で、文言が直書きの日本語のため英語でも同じ値
 
 ## 台帳
 

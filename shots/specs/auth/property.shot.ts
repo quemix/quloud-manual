@@ -6,6 +6,7 @@
 // **「登録」は押さない。** 押すと開発 DB に PropertyEntry が残る。
 // ダイアログの見た目だけを撮る（グループ一覧の取得は GET だけなので副作用が無い）。
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
 const SI2 = 'mt-63f38596-e00b-418c-b64a-cb70c637c281'
@@ -50,7 +51,7 @@ defineShots([
       await page.locator('.v-sheet .position-relative').first()
         .locator('button:has(.mdi-dots-vertical)').click()
       await settle(page, 400)
-      await page.getByRole('listitem').filter({ hasText: 'Propertyに登録' }).first().click()
+      await page.getByRole('listitem').filter({ hasText: L('job.parsedResults.menuAddToProperty') }).first().click()
       await page.getByRole('dialog').waitFor()
       await settle(page, 800)
     },
@@ -85,7 +86,7 @@ defineShots([
       await settle(page, 1500)
       // カードは result_type ごとに別コンポーネントで、共通の目印が無い。
       // カード内の Property 名で特定する（置換は撮影直前なのでここでは元の名前）。
-      await page.locator('.v-card:has-text("振動モード")').first()
+      await page.locator(`.v-card:has-text("${L('job.resultKeys.psi4_freq_modes.modes')}")`).first()
         .locator('button:has(.mdi-dots-vertical)').first().click()
       await settle(page, 600)
     },

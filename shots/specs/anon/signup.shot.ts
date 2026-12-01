@@ -2,6 +2,7 @@
 import { expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { defineShots, settle } from '../../lib/shot'
+import { L } from '../../lib/labels'
 
 /**
  * 申込フォームの入力欄を項目名で埋める。
@@ -34,7 +35,7 @@ const SAMPLE = [
 
 const fillApplicantForm = async (page: Page) => {
   for (const [label, value] of SAMPLE) await fillRow(page, label, value)
-  await page.getByLabel('同意する').check()
+  await page.getByLabel(L('applicant.agree')).check()
 }
 
 defineShots([
@@ -78,8 +79,8 @@ defineShots([
       // 「確認」は validate_only: true で投げるだけなので申込レコードは作られない
       // （API::ApplicantsController#create が valid? だけ見て head :ok を返す）。
       // 「申込」は押さない。押すと開発 DB に申込が残る。
-      await page.getByRole('button', { name: '確認' }).click()
-      await expect(page.getByRole('button', { name: '申込' })).toBeVisible()
+      await page.getByRole('button', { name: L('applicant.confirm') }).click()
+      await expect(page.getByRole('button', { name: L('applicant.submit') })).toBeVisible()
       await settle(page, 300)
     },
   },
