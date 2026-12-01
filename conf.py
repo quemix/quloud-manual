@@ -21,6 +21,8 @@ templates_path = ['_templates']
 exclude_patterns = [
     '_build', 'docs', 'Thumbs.db', '.DS_Store', '.venv',
     'source/_generated', 'meta', 'tools', 'README.md',
+    # 英語版は en/conf.py で別にビルドする（make strict）。ここで拾うと日本語版に混ざる。
+    'en',
 ]
 
 language = 'ja'
@@ -60,3 +62,14 @@ html_theme_options = {
 html_last_updated_fmt = '%b %d, %Y'
 html_favicon = 'source/images/favicon/Quloud_B.png'
 html_show_sphinx = False
+
+# サイドバーの言語の切り替え（_templates/layout.html）。英語版は en/ の下にある。
+html_context = {
+    'lang_switch': {
+        'caption': '言語',
+        'label': 'English',
+        'prefix': 'en/',
+        'up': 0,
+        'hreflang': 'en',
+    },
+}

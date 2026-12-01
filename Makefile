@@ -11,6 +11,8 @@ SPHINXOPTS  ?=
 SOURCEDIR   = .
 BUILDDIR    = _build/html
 PUBLISHDIR  = docs
+EN_SOURCEDIR = en
+EN_BUILDDIR  = $(BUILDDIR)/en
 
 .PHONY: venv html strict dump generate checkgen test release-notes \
         shots-install shots shots-ledger shots-check publish clean help claude-link
@@ -34,10 +36,12 @@ claude-link:
 
 html:
 	@$(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS)
+	@$(SPHINXBUILD) -b html "$(EN_SOURCEDIR)" "$(EN_BUILDDIR)" $(SPHINXOPTS)
 
-# 警告をエラーとして扱う。章の完了判定に使う。
+# 警告をエラーとして扱う。章の完了判定に使う。日本語版の後に英語版（en/ → _build/html/en）を作る。
 strict:
 	@$(SPHINXBUILD) -b html "$(SOURCEDIR)" "$(BUILDDIR)" -W $(SPHINXOPTS)
+	@$(SPHINXBUILD) -b html "$(EN_SOURCEDIR)" "$(EN_BUILDDIR)" -W $(SPHINXOPTS)
 
 # ~/v6.0 のマスタデータを meta/master_dump.json に落とす（rails コンテナが必要）
 dump:
@@ -108,8 +112,8 @@ clean:
 help:
 	@echo "venv          : .venv を作り requirements.txt を導入する"
 	@echo "claude-link   : CLAUDE.md / .claude/ を meta/claude/ へのシンボリックリンクとして張る"
-	@echo "html          : _build/html にビルドする"
-	@echo "strict        : 警告をエラーとしてビルドする"
+	@echo "html          : _build/html（日本語版）と _build/html/en（英語版）にビルドする"
+	@echo "strict        : 日本語版と英語版（en/）を警告エラーでビルドする"
 	@echo "dump          : ~/v6.0 のマスタデータを meta/master_dump.json に落とす"
 	@echo "generate      : dump から source/_generated/**.rst を生成する"
 	@echo "checkgen      : source/_generated/ 配下の全ファイルが RST として読めるか検査する"

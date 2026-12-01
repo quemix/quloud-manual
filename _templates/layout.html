@@ -1,0 +1,14 @@
+{#- 言語の切り替え。日本語版の source/x.html と英語版の en/source/x.html を相互に結ぶ。
+    リンクは相対パスで組むので、ローカルのビルドでも公開サイトでも同じように動く。
+    lang_switch は conf.py / en/conf.py の html_context で渡す。 -#}
+{% extends "!layout.html" %}
+{%- block menu %}
+  {{ super() }}
+  {%- if lang_switch %}
+  {%- set up = '../' * (pagename.count('/') + lang_switch.up) %}
+  <p class="caption" role="heading"><span class="caption-text">{{ lang_switch.caption }}</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="{{ lang_switch.hreflang }}" href="{{ up }}{{ lang_switch.prefix }}{{ pagename }}.html">{{ lang_switch.label }}</a></li>
+  </ul>
+  {%- endif %}
+{%- endblock %}
