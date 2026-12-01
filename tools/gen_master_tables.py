@@ -2,13 +2,14 @@
 """マスタデータの dump から Sphinx 用の RST 表を生成する。
 
 入力  : meta/master_dump.json（tools/dump_master.sh が作る）
-出力  : source/_generated/**.rst
+出力  : source/_generated/**.rst（日本語）または en/source/_generated/*.rst（英語）
 
 出力は生成物なので手で編集しない。章本文からは .. include:: で取り込む。
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -18,11 +19,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import rst  # noqa: E402
+from table_texts import JA, EnTexts, load_artifact_descriptions  # noqa: E402
 
 SCRIPT = "tools/gen_master_tables.py"
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_DUMP = REPO / "meta" / "master_dump.json"
 DEFAULT_OUT = REPO / "source" / "_generated"
+DEFAULT_OUT_EN = REPO / "en" / "source" / "_generated"
+DEFAULT_ARTIFACT_EN = REPO / "tools" / "artifact_descriptions_en.csv"
+
+
+class MissingEnglish(Exception):
+    """英語版の表に要る英語が無い。items に何が無いかを持つ。"""
+
+    def __init__(self, items: list[str]):
+        super().__init__(f"英語が無い項目が {len(items)} 件")
+        self.items = items
+
 
 # 比較、リテラルの配列への includes、同じ項目の選択肢を並べる OR に限る。
 _KEY = r"[A-Za-z0-9_]+"
@@ -36,71 +49,52 @@ _SAME_KEY_OR = re.compile(
     rf"params\.({_KEY})\s*===\s*{_VALUE}(?:\s*\|\|\s*params\.\1\s*===\s*{_VALUE})+"
 )
 
-INPUT_TYPE_JA = {
-    "integer": "整数",
-    "number": "数値",
-    "scientific": "数値（指数表記）",
-    "select": "選択",
-    "boolean": "有効・無効",
-    "file": "ファイル",
-    "string": "文字列",
-    "text": "文字列",
-    "textarea": "文字列（複数行）",
-    "flare_job": "ジョブ選択",
-    "kpath": "経路の指定",
-    "kkr_occupancy": "表（サイト占有率）",
-    "lammps_temperature_schedule": "表（温度スケジュール）",
-    # GROMACS の分子種ごとの正味電荷（Ver.7.0.2）。画面は「分子式」「正味電荷」の行を足していく表
-    "species_charges": "表（分子式・正味電荷）",
-}
-
-
 
 # --- 値の整形 -------------------------------------------------------------
 
-def format_default(value) -> str:
+def format_default(value, t=JA) -> str:
     if value is None or value == "":
         return "-"
     if isinstance(value, (list, dict)) and not value:
         return "-"
     if isinstance(value, bool):
-        return "有効" if value else "無効"
+        return t.enabled if value else t.disabled
     if isinstance(value, (list, dict)):
         return f"``{json.dumps(value, ensure_ascii=False)}``"
     return f"``{value}``"
 
 
-def format_validation(rules) -> str:
+def format_validation(rules, t=JA) -> str:
     if not rules:
         return "-"
     parts: list[str] = []
     lo, hi = rules.get("min"), rules.get("max")
     if lo is not None and hi is not None:
-        parts.append(f"{lo} 以上 {hi} 以下")
+        parts.append(t.range_both(lo, hi))
     elif lo is not None:
-        parts.append(f"{lo} 以上")
+        parts.append(t.range_min(lo))
     elif hi is not None:
-        parts.append(f"{hi} 以下")
+        parts.append(t.range_max(hi))
     if rules.get("step") is not None:
-        parts.append(f"刻み {rules['step']}")
+        parts.append(t.step(rules["step"]))
     if rules.get("required"):
-        parts.append("必須")
-    return "、".join(parts) if parts else "-"
+        parts.append(t.required)
+    return t.list_sep.join(parts) if parts else "-"
 
 
-def _option_label(option: dict) -> str:
-    return option.get("label_ja") or option.get("label_en") or str(option.get("value"))
+def _option_label(option: dict, t=JA) -> str:
+    return t.pick(option, "label") or str(option.get("value"))
 
 
-def format_options(options) -> str:
+def format_options(options, t=JA) -> str:
     if not options:
         return "-"
     return " / ".join(
-        f"{rst.escape(_option_label(o))}（``{o.get('value')}``）" for o in options
+        t.option(rst.escape(_option_label(o, t)), o.get("value")) for o in options
     )
 
 
-def _condition_value(param: dict, token: str) -> str:
+def _condition_value(param: dict, token: str, t=JA) -> str:
     quoted = token.startswith(("'", '"'))
     raw = token[1:-1] if quoted else token
     value = raw if quoted else json.loads(raw)
@@ -108,34 +102,30 @@ def _condition_value(param: dict, token: str) -> str:
     for option in options:
         candidate = option.get("value")
         if type(candidate) is type(value) and candidate == value:
-            return rst.escape(_option_label(option))
+            return rst.escape(_option_label(option, t))
     # 同じ選択肢が数値と文字列の両方で保存されることがある。
     for option in options:
         if str(option.get("value")) == raw:
-            return rst.escape(_option_label(option))
-    label = {"true": "有効", "false": "無効"}.get(raw, raw) if not quoted else raw
+            return rst.escape(_option_label(option, t))
+    label = {"true": t.enabled, "false": t.disabled}.get(raw, raw) if not quoted else raw
     return rst.escape(label)
 
 
-def _choice_clause(key: str, tokens: list[str], params_by_key: dict, negated: bool) -> str:
+def _choice_clause(key: str, tokens: list[str], params_by_key: dict, negated: bool, t=JA) -> str:
     param = params_by_key.get(key) or {}
-    key_label = rst.escape(param.get("label_ja") or key)
-    labels = dict.fromkeys(f"「{_condition_value(param, token)}」" for token in tokens)
-    if len(labels) == 1:
-        suffix = "以外" if negated else ""
-    else:
-        suffix = "のいずれでもない" if negated else "のいずれか"
-    return f"「{key_label}」が{'・'.join(labels)}{suffix}"
+    key_label = rst.escape(t.pick(param, "label") or key)
+    labels = list(dict.fromkeys(_condition_value(param, token, t) for token in tokens))
+    return t.choice(key_label, labels, negated)
 
 
-def format_condition(condition, params_by_key: dict) -> str:
-    """表示条件を日本語にする。式全体を解釈できない場合は原文を返す。"""
+def format_condition(condition, params_by_key: dict, t=JA) -> str:
+    """表示条件を読める文にする。式全体を解釈できない場合は原文を返す。"""
     if not condition:
         return "-"
     alternatives = _SAME_KEY_OR.fullmatch(condition.strip())
     if alternatives:
         tokens = [m.group(3) for m in _CLAUSE.finditer(alternatives.group())]
-        return _choice_clause(alternatives.group(1), tokens, params_by_key, False) + "のとき"
+        return t.finish([_choice_clause(alternatives.group(1), tokens, params_by_key, False, t)])
 
     rendered: list[str] = []
     start = 0
@@ -147,25 +137,25 @@ def format_condition(condition, params_by_key: dict) -> str:
         includes = _INCLUDES.fullmatch(clause)
         if includes:
             negated, values, key = includes.groups()
-            rendered.append(_choice_clause(key, re.findall(_VALUE, values), params_by_key, bool(negated)))
+            rendered.append(_choice_clause(key, re.findall(_VALUE, values), params_by_key,
+                                           bool(negated), t))
             continue
         comparison = _CLAUSE.fullmatch(clause)
         if not comparison:
             return f"``{condition}``"
         key, op, token = comparison.groups()
         param = params_by_key.get(key) or {}
-        key_label = rst.escape(param.get("label_ja") or key)
-        value_label = _condition_value(param, token)
+        key_label = rst.escape(t.pick(param, "label") or key)
+        value_label = _condition_value(param, token, t)
         if op == "===":
-            rendered.append(f"「{key_label}」が「{value_label}」")
-        elif value_label == "有効":
-            rendered.append(f"「{key_label}」が「無効」")
-        elif value_label == "無効":
-            rendered.append(f"「{key_label}」が「有効」")
+            rendered.append(t.equals(key_label, value_label))
+        elif value_label == t.enabled:
+            rendered.append(t.equals(key_label, t.disabled))
+        elif value_label == t.disabled:
+            rendered.append(t.equals(key_label, t.enabled))
         else:
-            rendered.append(f"「{key_label}」が「{value_label}」以外")
-    ending = "とき" if rendered[-1].endswith("のいずれでもない") else "のとき"
-    return "、かつ".join(rendered) + ending
+            rendered.append(t.not_equals(key_label, value_label))
+    return t.finish(rendered)
 
 
 # --- 表の生成 -------------------------------------------------------------
@@ -177,48 +167,37 @@ def _engine_name(dump: dict, code: str) -> str:
     return code
 
 
-def _capability_name(dump: dict, code: str) -> str:
+def _capability_name(dump: dict, code: str, t=JA) -> str:
     for c in dump.get("capabilities", []):
         if c["code"] == code:
-            return c.get("name_ja") or c.get("name_en") or code
+            return t.pick(c, "name") or code
     return code
 
 
-def _param_rows(params: list, params_by_key: dict) -> list[list[str]]:
+def _cap_names(dump: dict, t=JA) -> dict:
+    return {c["code"]: t.pick(c, "name") or c["code"] for c in dump.get("capabilities", [])}
+
+
+def _param_rows(params: list, params_by_key: dict, t=JA) -> list[list[str]]:
     rows = []
     for p in sorted(params, key=lambda x: x.get("sort_order") or 0):
         rows.append([
-            rst.escape(p.get("label_ja") or p.get("label_en")),
+            rst.escape(t.pick(p, "label")),
             f"``{p['key']}``",
-            INPUT_TYPE_JA.get(p.get("input_type"), rst.escape(p.get("input_type"))),
+            t.input_types.get(p.get("input_type"), rst.escape(p.get("input_type"))),
             rst.escape(p.get("unit")),
-            format_default(p.get("default_value")),
-            format_validation(p.get("validation_rules")),
-            format_options(p.get("options")),
-            format_condition(p.get("condition"), params_by_key),
+            format_default(p.get("default_value"), t),
+            format_validation(p.get("validation_rules"), t),
+            format_options(p.get("options"), t),
+            format_condition(p.get("condition"), params_by_key, t),
         ])
     return rows
 
 
-# capability_parameter.section（basic / advanced）は列に出さない。
-# 「ジョブ作成」フォーム（nuxt/components/job/capability-param-form.vue）は
-# section を一切参照しておらず、項目の出し分けにも並び順にも使っていない。
-# 画面が使うのは param_group の方。マスタに値はあるが画面に効かないものを
-# 表に出すと、読者が画面上で対応を探せない。
-PARAM_HEADERS = ["項目名", "キー", "型", "単位", "既定値", "範囲・制約", "選択肢", "表示条件"]
 PARAM_WIDTHS = [18, 16, 8, 6, 12, 16, 22, 22]
 
-# 「ジョブ作成」フォームが項目をまとめる見出し。フォームは
-# job.parameters.physicalModel と job.parameters.groups.<param_group> を使う。
-# 文言は nuxt/locals/ja/job.ts 由来で、マスタには入っていないのでここに置く。
-PHYSICAL_GROUP_JA = "物理モデル"
-PARAM_GROUP_JA = {
-    "experimental": "実験パラメータ",
-    "instrument": "装置パラメータ",
-}
 
-
-def render_engine_matrix(dump: dict) -> str:
+def render_engine_matrix(dump: dict, t=JA) -> str:
     # engine_capability.visible は列に出さない。マスタでは「UI 表示フラグ」だが、
     # Ver.7.0 の画面でこのフラグを見ているのは /api/capabilities（Job 検索の
     # ソフトウェア絞り込みリスト）だけで、「ジョブ作成」で選べるかどうかとは
@@ -231,14 +210,14 @@ def render_engine_matrix(dump: dict) -> str:
         rows.append([
             rst.escape(_engine_name(dump, ec["engine"])),
             f"``{ec['engine']}``",
-            rst.escape(_capability_name(dump, ec["capability"])),
+            rst.escape(_capability_name(dump, ec["capability"], t)),
             f"``{ec['capability']}``",
-            rst.escape(ec.get("ui_group_label_ja")),
+            rst.escape(t.pick(ec, "ui_group_label")),
         ])
     return (
         rst.header_comment(dump, SCRIPT)
         + rst.list_table(
-            ["計算エンジン", "エンジンコード", "機能", "機能コード", "区分"],
+            t.engine_matrix_headers,
             rows,
             widths=[22, 14, 28, 20, 16],
         )
@@ -256,7 +235,7 @@ def _compute_steps(template: dict) -> list:
     return steps or template.get("steps", [])
 
 
-def render_calc_list(dump: dict) -> str:
+def render_calc_list(dump: dict, t=JA) -> str:
     """「ジョブ作成」の選択ダイアログに出る組み合わせの一覧。
 
     ダイアログが見せるのはテンプレート名（name_ja）ではなく、
@@ -265,15 +244,15 @@ def render_calc_list(dump: dict) -> str:
     テンプレート名で表を作ると画面と一致しないので、ダイアログと同じ組み立てにする。
     """
     engines = {e["code"]: e.get("name") or e["code"] for e in dump.get("engines", [])}
-    caps = {c["code"]: c.get("name_ja") or c["code"] for c in dump.get("capabilities", [])}
+    caps = _cap_names(dump, t)
 
     rows = []
-    for t in dump.get("workflow_templates", []):
-        if not t.get("enabled"):
+    for template in dump.get("workflow_templates", []):
+        if not template.get("enabled"):
             continue
-        steps = _compute_steps(t)
+        steps = _compute_steps(template)
         engine_label = " + ".join(dict.fromkeys(engines.get(s["engine"], s["engine"]) for s in steps))
-        cap_code = t.get("capability")
+        cap_code = template.get("capability")
         step_label = " → ".join(caps.get(s["capability"], s["capability"]) for s in steps)
         rows.append([
             rst.escape(engine_label),
@@ -284,14 +263,14 @@ def render_calc_list(dump: dict) -> str:
     return (
         rst.header_comment(dump, SCRIPT)
         + rst.list_table(
-            ["計算ソフト", "計算機能", "機能コード", "実行されるステップ"],
+            t.calc_list_headers,
             rows,
             widths=[20, 24, 16, 40],
         )
     )
 
 
-def _params_body(ec: dict) -> str:
+def _params_body(ec: dict, t=JA) -> str:
     """入力項目の表だけを返す（ヘッダコメントを含まない）。
 
     表は「ジョブ作成」フォームと同じまとまりで分ける。フォームは
@@ -304,46 +283,36 @@ def _params_body(ec: dict) -> str:
     params_by_key = {p["key"]: p for p in [*params, *physical]}
 
     if not params and not physical:
-        return "この計算には、「ジョブ作成」で入力する項目はありません。\n"
+        return t.no_params
 
     out = []
 
+    # Ver.7.0.3 の「ジョブ作成」は param_group で項目をまとめる。section
+    # （basic / advanced）は表示や並び順に使われないため、表の列にも含めない。
     def table(title: str, items: list) -> None:
         out.append(rst.section(rst.escape(title), "~"))
         out.append("\n")
-        out.append(rst.list_table(PARAM_HEADERS, _param_rows(items, params_by_key),
+        out.append(rst.list_table(t.param_headers, _param_rows(items, params_by_key, t),
                                   widths=PARAM_WIDTHS))
         out.append("\n")
 
     if physical:
-        table(PHYSICAL_GROUP_JA, physical)
+        table(t.physical_group, physical)
 
     # param_group の出現順を保つ（フォームも visibleParams の出現順で並べる）。
     for group in dict.fromkeys(p.get("param_group") for p in
                                sorted(params, key=lambda x: x.get("sort_order") or 0)):
         items = [p for p in params if p.get("param_group") == group]
-        table(PARAM_GROUP_JA.get(group, group or "その他"), items)
+        table(t.param_groups.get(group, group or t.other), items)
 
     return "".join(out)
 
 
-def render_params(ec: dict, dump: dict) -> str:
-    return rst.header_comment(dump, SCRIPT) + _params_body(ec)
+def render_params(ec: dict, dump: dict, t=JA) -> str:
+    return rst.header_comment(dump, SCRIPT) + _params_body(ec, t)
 
 
-# 入力項目の表の直前に添える注記（engine, capability）→ RST。
-# 生成物は手で編集しない（CLAUDE.md §3）ので、章から注意事項へ誘導したい
-# 場合はここに書く。以前 params_all.rst へ直接書き足された注記があり、
-# 再生成で消えかけた。
-PARAMS_NOTES = {
-    ("qe", "xspectra"): (
-        "※ XSpectra につきましては、:doc:`specifications` の章の"
-        "「Quantum ESPRESSO に関する注意事項」もご覧ください。\n"
-    ),
-}
-
-
-def render_params_all(dump: dict) -> str:
+def render_params_all(dump: dict, t=JA) -> str:
     """全 engine x capability の入力項目を、見出し付きで 1 ファイルにまとめる。
 
     章から include するのはこのファイルだけにする。params/<engine>_<cap>.rst を
@@ -356,7 +325,7 @@ def render_params_all(dump: dict) -> str:
     出す「~」の見出しが入る。include する側の節（----）の下に置くこと。
     """
     engine_names = {e["code"]: e.get("name") or e["code"] for e in dump.get("engines", [])}
-    cap_names = {c["code"]: c.get("name_ja") or c["code"] for c in dump.get("capabilities", [])}
+    cap_names = _cap_names(dump, t)
 
     out = [rst.header_comment(dump, SCRIPT)]
     for engine_code in dict.fromkeys(ec["engine"] for ec in dump["engine_capabilities"]):
@@ -369,24 +338,22 @@ def render_params_all(dump: dict) -> str:
             cap = ec["capability"]
             out.append(rst.section(rst.escape(cap_names.get(cap, cap)), "+"))
             out.append("\n")
-            if (engine_code, cap) in PARAMS_NOTES:
-                out.append(PARAMS_NOTES[(engine_code, cap)])
+            # 注記は再生成時に消えないよう、各言語の文言からここで挿入する。
+            if (engine_code, cap) in t.params_notes:
+                out.append(t.params_notes[(engine_code, cap)])
                 out.append("\n")
-            out.append(_params_body(ec))
+            out.append(_params_body(ec, t))
             out.append("\n")
     return "".join(out)
 
 
-# 計算結果の一覧。列に「説明」は出さない。engine_capability_property_mappings と
-# canonical（capability_properties）の description は 246 件すべて空で、
-# 出しても "-" が並ぶだけになる（artifacts の description と同じ状態）。
-RESULT_HEADERS = ["項目名", "キー", "型", "単位"]
 RESULT_WIDTHS = [34, 30, 18, 18]
 
 
-def _results_body(ec: dict) -> str:
+def _results_body(ec: dict, t=JA) -> str:
     """1 つの engine × capability の結果を、結果グループごとの表で返す。
 
+    Ver.7.0.3 の結果項目は説明が全件空なので、表には説明列を設けない。
     グループ分けは画面と同じ単位にする。CreateJobPropertiesService は
     engine_capability_result_group ごとに ParsedResult を 1 件作り、
     parsed-result-summary.vue はそれをカード 1 枚として描く。
@@ -394,13 +361,13 @@ def _results_body(ec: dict) -> str:
     """
     mappings = ec.get("property_mappings") or []
     if not mappings:
-        return "この計算には、数値の一覧として表示される結果の登録はありません。\n"
+        return t.no_results
 
     out = []
     groups = sorted(
         {(m.get("result_group_sort_order") or 0,
           m.get("result_group_key") or "",
-          m.get("result_group_label_ja") or m.get("result_group_key") or "その他")
+          t.pick(m, "result_group_label") or m.get("result_group_key") or t.other)
          for m in mappings}
     )
     for _order, key, label in groups:
@@ -408,19 +375,19 @@ def _results_body(ec: dict) -> str:
         rows = []
         for m in sorted(items, key=lambda x: x.get("sort_order") or 0):
             rows.append([
-                rst.escape(m.get("label_ja") or m.get("label_en") or m.get("key")),
+                rst.escape(t.pick(m, "label") or m.get("key")),
                 f"``{m['key']}``",
-                INPUT_TYPE_JA.get(m.get("input_type"), rst.escape(m.get("input_type"))),
+                t.input_types.get(m.get("input_type"), rst.escape(m.get("input_type"))),
                 rst.escape(m.get("unit")),
             ])
         out.append(rst.section(rst.escape(label), "~"))
         out.append("\n")
-        out.append(rst.list_table(RESULT_HEADERS, rows, widths=RESULT_WIDTHS))
+        out.append(rst.list_table(t.result_headers, rows, widths=RESULT_WIDTHS))
         out.append("\n")
     return "".join(out)
 
 
-def render_results_all(dump: dict) -> str:
+def render_results_all(dump: dict, t=JA) -> str:
     """全 engine x capability の計算結果を、見出し付きで 1 ファイルにまとめる。
 
     params_all.rst と同じ理由で束ねる。章側で個別ファイルを並べると、
@@ -429,7 +396,7 @@ def render_results_all(dump: dict) -> str:
     その下の「~」が結果グループ（＝結果画面のカード）。
     """
     engine_names = {e["code"]: e.get("name") or e["code"] for e in dump.get("engines", [])}
-    cap_names = {c["code"]: c.get("name_ja") or c["code"] for c in dump.get("capabilities", [])}
+    cap_names = _cap_names(dump, t)
 
     out = [rst.header_comment(dump, SCRIPT)]
     for engine_code in dict.fromkeys(ec["engine"] for ec in dump["engine_capabilities"]):
@@ -442,20 +409,10 @@ def render_results_all(dump: dict) -> str:
             cap = ec["capability"]
             out.append(rst.section(rst.escape(cap_names.get(cap, cap)), "+"))
             out.append("\n")
-            out.append(_results_body(ec))
+            out.append(_results_body(ec, t))
             out.append("\n")
     return "".join(out)
 
-
-# 出力ファイルの役割。engine_capability_artifact_specs.artifact_role の値。
-ARTIFACT_ROLE_JA = {
-    "input": "入力",
-    "primary_output": "主な出力",
-    "aux_output": "補助出力",
-    "trajectory": "トラジェクトリ",
-    "structure": "構造",
-    "log": "ログ",
-}
 
 # Quloud が内部で受け渡すファイル。利用者が読むものではないので表に出さない。
 # rsdft.atom / parameters.json / sysinfo.json / QuloudJob.exit_status.json /
@@ -485,17 +442,17 @@ _BRACE_ALTS = re.compile(r"^\{([^{}]+,[^{}]+)\}$")
 _NEGLOOKAHEAD = re.compile(r"^\^\(\?!\.\*\\?\.(.+?)\\?\.\)")
 
 
-def _unescape(pattern: str) -> str:
+def _unescape(pattern: str, t=JA) -> str:
     """正規表現の断片をファイル名の見た目に戻す。"""
     s = _CASE_CLASS.sub(lambda m: m.group(1).lower()
                         if m.group(1).lower() == m.group(2).lower() else m.group(0), pattern)
-    s = _NUM.sub("<番号>", s)
-    s = _ANY.sub("<名前>", s)
+    s = _NUM.sub(t.number_token, s)
+    s = _ANY.sub(t.name_token, s)
     s = s.replace("\\.", ".").replace("$", "").replace("^", "")
     return s
 
 
-def format_filename_pattern(pattern) -> str:
+def format_filename_pattern(pattern, t=JA) -> str:
     r"""filename_pattern を読める形にする。解釈できないものは原文のまま出す。
 
     マスタの 22 件が正規表現・glob で、素で出すと
@@ -512,13 +469,13 @@ def format_filename_pattern(pattern) -> str:
     m = _BRACE_LIST.match(s)
     if m:
         exts = " / ".join(f"``.{e}``" for e in m.group(1).split(","))
-        return f"拡張子が {exts} のいずれか"
+        return t.extensions(exts)
 
     m = _BRACE_ALTS.match(s)
     if m:
         # glob の [0-9] は数字 1 文字。正規表現の [0-9]+ と同じく <番号> にする
-        parts = [f"``{p.replace('[0-9]', '<番号>')}``" for p in m.group(1).split(",")]
-        return " または ".join(parts)
+        parts = [f"``{p.replace('[0-9]', t.number_token)}``" for p in m.group(1).split(",")]
+        return t.or_word.join(parts)
 
     if not re.search(r"[\^\$\(\)\[\]\|\?\+\\]", s):
         return f"``{s}``"
@@ -527,38 +484,40 @@ def format_filename_pattern(pattern) -> str:
     neg = _NEGLOOKAHEAD.match(s)
     if neg:
         # neg.end() 以降に .* が残っているので、<名前> を重ねて付けない。
-        rest = _unescape(s[neg.end():])
-        return f"``{rest}``（``.{neg.group(1)}.`` を含むものを除く）"
+        rest = _unescape(s[neg.end():], t)
+        return t.excluding(rest, neg.group(1))
 
     alt = _ALT.match(s)
     if alt and "|" in alt.group(1) and "?" not in alt.group(1):
         # ^(A|B)$ と ^(A|B)\.suffix$ の両方がある。前者だけをここで扱う。
-        parts = [f"``{_unescape(p)}``" for p in alt.group(1).split("|")]
-        return " または ".join(parts)
+        parts = [f"``{_unescape(p, t)}``" for p in alt.group(1).split("|")]
+        return t.or_word.join(parts)
 
     # ^(A|B)\.suffix$ の形。接頭辞だけが選択肢になっている。
     # 接尾辞側に括弧や | が残っている式（^(a|b)(c|d)$ など）はここで扱わない。
     # 無理に展開すると存在しないファイル名を作ってしまう。
     m2 = re.match(r"^\^\(([^()]+)\)([^()|]*)\$$", s)
     if m2 and "|" in m2.group(1) and "?" not in m2.group(1):
-        suffix = _unescape(m2.group(2))
-        parts = [f"``{_unescape(p)}{suffix}``" for p in m2.group(1).split("|")]
-        return " または ".join(parts)
+        suffix = _unescape(m2.group(2), t)
+        parts = [f"``{_unescape(p, t)}{suffix}``" for p in m2.group(1).split("|")]
+        return t.or_word.join(parts)
 
     if re.fullmatch(r"\^[^()|?]*\$", s):
-        return f"``{_unescape(s)}``"
+        return f"``{_unescape(s, t)}``"
 
     return f"``{s}``"
 
 
-def _artifacts_body(ec: dict) -> str:
+def _artifacts_body(ec: dict, t=JA) -> str:
     """1 つの engine × capability の入出力ファイルの表。"""
     specs = [a for a in (ec.get("artifact_specs") or [])
              if (a.get("artifact_role") or "") not in ARTIFACT_SYSTEM_ROLES]
     if not specs:
-        return "この計算には、Quloud が登録する入出力ファイルはありません。\n"
+        return t.no_artifacts
 
-    order = list(ARTIFACT_ROLE_JA)
+    # 利用者が読むファイルを役割（入力、主な出力など）の順で並べる。
+    order = list(t.artifact_roles)
+
     def sort_key(a):
         role = a.get("artifact_role") or ""
         return (order.index(role) if role in order else len(order),
@@ -567,21 +526,23 @@ def _artifacts_body(ec: dict) -> str:
     rows = []
     for a in sorted(specs, key=sort_key):
         rows.append([
-            ARTIFACT_ROLE_JA.get(a.get("artifact_role"), rst.escape(a.get("artifact_role"))),
-            format_filename_pattern(a.get("filename_pattern")),
-            rst.escape(PUBLIC_ARTIFACT_DESCRIPTIONS.get(a.get("artifact_key"), a.get("description"))),
+            t.artifact_roles.get(a.get("artifact_role"), rst.escape(a.get("artifact_role"))),
+            format_filename_pattern(a.get("filename_pattern"), t),
+            rst.escape(t.artifact_description(
+                PUBLIC_ARTIFACT_DESCRIPTIONS.get(a.get("artifact_key"), a.get("description"))
+            )),
             rst.escape(a.get("format")),
         ])
-    return rst.list_table(["役割", "ファイル", "内容", "形式"], rows, widths=[14, 34, 38, 14])
+    return rst.list_table(t.artifact_headers, rows, widths=[14, 34, 38, 14])
 
 
-def render_artifacts_all(dump: dict) -> str:
+def render_artifacts_all(dump: dict, t=JA) -> str:
     """全 engine x capability の入出力ファイルを 1 ファイルにまとめる。
 
     params_all / results_all と同じ理由で束ねる。
     """
     engine_names = {e["code"]: e.get("name") or e["code"] for e in dump.get("engines", [])}
-    cap_names = {c["code"]: c.get("name_ja") or c["code"] for c in dump.get("capabilities", [])}
+    cap_names = _cap_names(dump, t)
 
     out = [rst.header_comment(dump, SCRIPT)]
     for engine_code in dict.fromkeys(ec["engine"] for ec in dump["engine_capabilities"]):
@@ -594,7 +555,7 @@ def render_artifacts_all(dump: dict) -> str:
             cap = ec["capability"]
             out.append(rst.section(rst.escape(cap_names.get(cap, cap)), "+"))
             out.append("\n")
-            out.append(_artifacts_body(ec))
+            out.append(_artifacts_body(ec, t))
             out.append("\n")
     return "".join(out)
 
@@ -622,41 +583,85 @@ def drop_inactive_engines(dump: dict) -> dict:
     return out
 
 
-def generate(dump: dict, out_dir: Path) -> list[Path]:
+def generate(dump: dict, out_dir: Path, t=JA) -> list[Path]:
     """RST を書き出し、書いたファイルの一覧を返す。
 
+    英語が欠けていれば、何も書かずに MissingEnglish を投げる（書きかけの表を残さない）。
     マスタから消えた engine_capability の RST が残ると、実在しない計算が
-    マニュアルに載るので、params/ と artifacts/ は毎回作り直す。
+    マニュアルに載るので、params/ は毎回作り直す。英語版は束ねたファイルだけを作る
+    （params/ の個別ファイルはどの章からも include されていない）。
     """
+    files: dict[str, str] = {
+        "engine_matrix.rst": render_engine_matrix(dump, t),
+        "calc_list.rst": render_calc_list(dump, t),
+        "params_all.rst": render_params_all(dump, t),
+        "results_all.rst": render_results_all(dump, t),
+        "artifacts_all.rst": render_artifacts_all(dump, t),
+    }
+    if t.lang == "ja":
+        for ec in dump["engine_capabilities"]:
+            files[f"params/{ec['engine']}_{ec['capability']}.rst"] = render_params(ec, dump, t)
+    missing = sorted(getattr(t, "missing", ()))
+    if missing:
+        raise MissingEnglish(missing)
+
     out_dir.mkdir(parents=True, exist_ok=True)
     # artifacts/ は artifacts_all.rst に畳んだので、残っていたら消す。
     shutil.rmtree(out_dir / "artifacts", ignore_errors=True)
-    for sub in ("params",):
-        shutil.rmtree(out_dir / sub, ignore_errors=True)
-        (out_dir / sub).mkdir(parents=True)
+    shutil.rmtree(out_dir / "params", ignore_errors=True)
+    if t.lang == "ja":
+        (out_dir / "params").mkdir(parents=True)
 
     written: list[Path] = []
-
-    def write(rel: str, text: str) -> None:
+    for rel, text in files.items():
         path = out_dir / rel
         path.write_text(text, encoding="utf-8")
         written.append(path)
-
-    write("engine_matrix.rst", render_engine_matrix(dump))
-    write("calc_list.rst", render_calc_list(dump))
-    write("params_all.rst", render_params_all(dump))
-    write("results_all.rst", render_results_all(dump))
-    write("artifacts_all.rst", render_artifacts_all(dump))
-    for ec in dump["engine_capabilities"]:
-        slug = f"{ec['engine']}_{ec['capability']}"
-        write(f"params/{slug}.rst", render_params(ec, dump))
     return written
+
+
+def artifact_description_texts(dump: dict) -> list[str]:
+    """日本語版の入出力ファイルの表に出る説明文（空を除く）。英語の対訳表のキーになる。"""
+    texts = set()
+    for ec in dump["engine_capabilities"]:
+        for a in ec.get("artifact_specs") or []:
+            if (a.get("artifact_role") or "") in ARTIFACT_SYSTEM_ROLES:
+                continue
+            text = PUBLIC_ARTIFACT_DESCRIPTIONS.get(a.get("artifact_key"), a.get("description"))
+            if text:
+                texts.add(text)
+    return sorted(texts)
+
+
+def sync_artifact_descriptions(dump: dict, path: Path) -> tuple[int, int, int]:
+    """対訳表をマスタに合わせる。新しい説明文は英訳を空にして足し、使われなくなった行は消す。
+
+    返り値は（追加、削除、英訳が空）の件数。
+    """
+    existing: dict[str, str] = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as f:
+            existing = {r["description_ja"]: r.get("description_en", "") for r in csv.DictReader(f)}
+    texts = artifact_description_texts(dump)
+    added = sum(1 for x in texts if x not in existing)
+    removed = sum(1 for x in existing if x not in set(texts))
+    rows = [{"description_ja": x, "description_en": existing.get(x, "")} for x in texts]
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["description_ja", "description_en"])
+        writer.writeheader()
+        writer.writerows(rows)
+    untranslated = sum(1 for r in rows if not r["description_en"].strip())
+    return added, removed, untranslated
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dump", type=Path, default=DEFAULT_DUMP)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--lang", choices=["ja", "en"], default="ja")
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--artifact-descriptions", type=Path, default=DEFAULT_ARTIFACT_EN)
+    parser.add_argument("--sync-artifact-descriptions", action="store_true",
+                        help="入出力ファイルの説明文の対訳表をマスタに合わせて終わる")
     args = parser.parse_args()
 
     if not args.dump.exists():
@@ -664,10 +669,24 @@ def main() -> int:
         return 1
 
     dump = drop_inactive_engines(json.loads(args.dump.read_text(encoding="utf-8")))
-    written = generate(dump, args.out)
-    print(f"generated {len(written)} files under {args.out}")
-    print(f"  source_commit={dump.get('source_commit', '(不明)')[:8]} "
-          f"({dump.get('source_branch', '(不明)')})")
+
+    if args.sync_artifact_descriptions:
+        added, removed, untranslated = sync_artifact_descriptions(dump, args.artifact_descriptions)
+        print(f"{args.artifact_descriptions}: 追加 {added} / 削除 {removed} / 英訳が空 {untranslated}")
+        return 0
+
+    out = args.out or (DEFAULT_OUT if args.lang == "ja" else DEFAULT_OUT_EN)
+    t = JA if args.lang == "ja" else EnTexts(load_artifact_descriptions(args.artifact_descriptions))
+    try:
+        written = generate(dump, out, t)
+    except MissingEnglish as e:
+        print(f"英語版の表に要る英語が {len(e.items)} 件無いので生成を止めた。", file=sys.stderr)
+        print("マスタの *_en、tools/artifact_descriptions_en.csv、"
+              "tools/table_texts.py の EN_OVERRIDES のいずれかで与える:", file=sys.stderr)
+        for item in e.items:
+            print(f"  {item}", file=sys.stderr)
+        return 1
+    print(f"generated {len(written)} files under {out}")
     return 0
 
 
