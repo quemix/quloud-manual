@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T11:14:35+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. Modeling</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -127,14 +127,15 @@
 You can build a supercell, cut a surface slab, substitute or remove atoms, or
 add molecules and crystals.</p>
 <p>The Modeler opens in <strong>a separate browser tab</strong>. By default, saving creates a
-new Material and preserves the original. When “Overwrite” is available, you
-can choose to replace the original.</p>
+new Material. To replace the original, use “Overwrite”. See <a class="reference internal" href="#save-the-material">4. Save the Material</a>
+for the conditions that enable this option.</p>
 </section>
 <section id="prerequisites">
 <h2><span class="section-number">8.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Register the Material you want to edit. See <a class="reference internal" href="jobs_and_models_atom.html"><span class="doc">Registering a Material</span></a>.</p></li>
-<li><p>Your tenant must be able to create Materials. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a> for usage restrictions.</p></li>
+<li><p>Your tenant must not be restricted. A restricted tenant shows “This tenant is
+restricted” at the top of the screen. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></li>
 </ul>
 </section>
 <section id="procedure">
@@ -159,8 +160,8 @@ also available when the starting Material is a crystal.</p></li>
 </section>
 <section id="edit-the-structure">
 <h3><span class="section-number">8.3.2. </span>2. Edit the structure<a class="headerlink" href="#edit-the-structure" title="Link to this heading"></a></h3>
-<p>The controls depend on the structure you opened, what you have added and
-whether you opened the Modeler from a Material or a Job form.</p>
+<p>Use the sections in the right panel to edit the structure. The available sections
+depend on the structure you opened and what you have added.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 29.0%" />
@@ -180,12 +181,6 @@ whether you opened the Modeler from a Material or a Job form.</p>
 </tr>
 <tr class="row-even"><td><p>“Atomic Coordinates”</p></td>
 <td><p>Edit each atom’s coordinates numerically.</p></td>
-</tr>
-<tr class="row-odd"><td><p>“spin”</p></td>
-<td><p>Set the initial spin by element or by atom when preparing Job inputs.</p></td>
-</tr>
-<tr class="row-even"><td><p>“constraints”</p></td>
-<td><p>When preparing Job inputs, choose the directions (x, y or z) in which to hold atoms fixed. Set constraints by element or by atom.</p></td>
 </tr>
 <tr class="row-odd"><td><p>“Cell Transform”</p></td>
 <td><p>Switch between the primitive and conventional cells.</p></td>
@@ -241,7 +236,7 @@ then click “Confirm Selection” to keep the one you want.</p>
 <section id="edit-individual-atoms">
 <h4><span class="section-number">8.3.2.3. </span>Edit individual atoms<a class="headerlink" href="#edit-individual-atoms" title="Link to this heading"></a></h4>
 <p>Right-click an atom in the 3D view and choose “Move”, “Remove” or
-“Substitute”. You can also apply an operation to several atoms at once.</p>
+“Substitute”. To edit another atom, right-click it and repeat the operation.</p>
 </section>
 </section>
 <section id="adjust-the-view">
@@ -289,6 +284,11 @@ the marks on selected atoms.</p>
 </tr>
 </tbody>
 </table>
+<p>“Overwrite” becomes unavailable as soon as you edit the structure. It stays
+disabled while any structural edits remain in the edit history. It is also
+disabled if a Job uses the original Material or you opened an interface structure.</p>
+<p>The checkbox is hidden in the add-molecule and add-cell modes and when
+there is no original Material to overwrite.</p>
 <p>Click “Save”, then “OK” to confirm. <strong>The Modeler tab closes, and the
 original tab opens the details of the saved Material.</strong> If Quloud cannot
 convert the structure to a file during an overwrite, it displays an error
@@ -310,8 +310,8 @@ click “Set Constraints and Initial Spin”. See <a class="reference internal" 
 </figcaption>
 </figure>
 <ul class="simple">
-<li><p>This mode shows “spin”, “constraints” or both, depending on the Job.
-The atomic structure is read-only.</p></li>
+<li><p>Only the Job input form opens the “spin” and “constraints” panels. Depending on the Job, you can set one or both.
+Enter the initial spin or choose which directions (x, y or z) to hold fixed, by element or by atom. The structure is read-only.</p></li>
 <li><p>Click the save icon (“Save &amp; Back”) to return the settings to the Job
 form. <strong>The settings become inputs for this Job. Saving here does not
 create a Material.</strong></p></li>

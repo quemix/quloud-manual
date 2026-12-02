@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T10:56:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1. Introduction</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. Sign-up" href="signup.html" />
-    <link rel="prev" title="Index" href="../index.html" /> 
+    <link rel="prev" title="Contents" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -113,7 +113,7 @@
 <h1><span class="section-number">1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.1 (checked on October 6, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).</p>
 </div>
 <p>Use Quloud in your browser to run materials simulations, including first-principles
 and molecular dynamics calculations, and to store and compare results. Register
@@ -201,14 +201,13 @@ Owners administer the tenant, invite users and monitor usage.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Engine</p></td>
 <td><p>The software that performs a calculation, such as Quantum ESPRESSO or OpenMX.
-The field in “Create Job” is labeled “Engine”.</p></td>
+Select it under “ENGINES” in the “Select Engine / Workflow” dialog.</p></td>
 </tr>
 <tr class="row-even"><td><p>Workflow</p></td>
-<td><p>The sequence of steps a Job runs for a given engine and calculation type.
-In “Create Job”, select the engine under “Engine”. Under “Workflow”, choose
-a calculation type such as Single-Point SCF (self-consistent field),
-geometry optimization or electronic band structure. A single Job runs all
-steps in sequence.</p></td>
+<td><p>The calculation type you select under “WORKFLOWS”, such as “Single-Point SCF”
+(self-consistent field), “Geometry Optimization” or “Electronic Band Structure”.
+Each engine and workflow combination defines one or more steps. A single Job
+runs those steps in sequence.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Property</p></td>
 <td><p>A Job result you choose to save with a Material. You can organize Properties into groups for each Material.</p></td>
@@ -583,9 +582,9 @@ steps in sequence.</p></td>
 </tr>
 </tbody>
 </table>
-<p>When you create a calculation Job, the fields are labeled “Engine” and
-“Workflow”. <strong>Only combinations with a predefined workflow are available.</strong>
-See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a> for the list.</p>
+<p><strong>In “Create Job”, you can select only the engine and workflow combinations
+that Quloud defines.</strong> See the table in <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a> for the
+available combinations.</p>
 <p>A workflow can run several steps in one Job. For example, the Quantum ESPRESSO
 “Electronic Band Structure” workflow runs “Single-Point SCF”, then
 “Fixed-Potential Electronic Structure (Band)”, then “Electronic Band Structure”.
@@ -615,7 +614,7 @@ See <a class="reference internal" href="calculation.html"><span class="doc">Crea
 <thead>
 <tr class="row-odd"><th class="head"><p>Engine</p></th>
 <th class="head"><p>Main uses</p></th>
-<th class="head"><p>What to prepare</p></th>
+<th class="head"><p>Before you start</p></th>
 </tr>
 </thead>
 <tbody>
@@ -644,7 +643,7 @@ See <a class="reference internal" href="calculation.html"><span class="doc">Crea
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Index" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="Contents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="signup.html" class="btn btn-neutral float-right" title="2. Sign-up" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

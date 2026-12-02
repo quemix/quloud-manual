@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>12. 計算結果の可視化</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -243,10 +243,8 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 </section>
 <section id="id3">
 <h2><span class="section-number">12.2. </span>前提<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Job の Status が「Succeeded」であること（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。
-それ以外の Status では「Results」に理由が表示され、カードは作られません</p></li>
-</ul>
+<p>結果カードを作成するには、Job の Status が「Succeeded」である必要があります（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。
+それ以外のときに「Results」に表示される案内は次のとおりです。</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 30.0%" />
@@ -270,8 +268,12 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 <tr class="row-odd"><td><p>Failed</p></td>
 <td><p>ジョブが失敗しました。</p></td>
 </tr>
+<tr class="row-even"><td><p>Timeout</p></td>
+<td><p>状態に応じたメッセージは表示されません。</p></td>
+</tr>
 </tbody>
 </table>
+<p>キャンセルの処理が完了するまで、Job の Status はそのままです。「Results」には引き続き、上の表の「ジョブを実行中です。」で始まる案内が表示されます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -311,9 +313,8 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 </section>
 <section id="id7">
 <h3><span class="section-number">12.3.3. </span>3. カードを読む<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p>各カードの下部には、どのファイルから取り出したか（<code class="docutils literal notranslate"><span class="pre">source</span></code>）と、
-いつ解析したか（<code class="docutils literal notranslate"><span class="pre">parsed</span></code>）が表示されます。値が計算し直されたかどうかは
-<code class="docutils literal notranslate"><span class="pre">parsed</span></code> の日時で判断できます。</p>
+<p>各カードの下部に、結果を取り出したファイル（<code class="docutils literal notranslate"><span class="pre">source</span></code>）と、最後に解析した日時（<code class="docutils literal notranslate"><span class="pre">parsed</span></code>）が表示されます。
+同じ出力ファイルを再解析した場合も、この日時は更新されます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -433,7 +434,7 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 <td><p>軌道エネルギー、HOMO-LUMO ギャップ、双極子モーメント</p></td>
 </tr>
 <tr class="row-odd"><td><p>交換結合パラメータ</p></td>
-<td><p>OpenMX</p></td>
+<td><p>OpenMX、SPRKKR</p></td>
 <td><p>原子間距離と交換結合定数（Jij）の関係を示すグラフ</p></td>
 </tr>
 <tr class="row-even"><td><p>モンテカルロ磁性計算</p></td>
@@ -3533,7 +3534,7 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

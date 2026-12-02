@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7. Material 詳細画面</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -189,8 +189,8 @@
 </div>
 <section id="id3">
 <h3><span class="section-number">7.2.1. </span>名前と説明を変える<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>「マテリアル名」の行と「説明」の枠にある鉛筆のアイコンを押すと、その場で編集できます。
-Enter で確定、Esc で取り消しです。</p>
+<p>「マテリアル名」の鉛筆を押すと名前を編集できます。Enter で確定、Esc で取り消します。
+説明を編集するには「説明」の鉛筆を押します。チェックマークで保存し、× で取り消します。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -199,10 +199,9 @@ Enter で確定、Esc で取り消しです。</p>
 <h3><span class="section-number">7.2.2. </span>初期構造を見る<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p>「Initial Structure」には、登録した原子構造が 3D で表示されます。</p>
 <ul class="simple">
-<li><p>ドラッグで向きを変えられます。マウスホイールで拡大・縮小できます</p></li>
-<li><p>右上の拡大アイコンで画面いっぱいに表示できます</p></li>
+<li><p>ビューアをクリックすると操作できます。ドラッグで回転し、マウスホイールで拡大・縮小します</p></li>
 <li><p>右側には構造から計算された情報が並びます。結晶では「結晶構造」（格子定数・
-空間群など）、分子では「分子構造」が表示され、いずれにも「化学構造」と
+空間群など）、分子では「分子構造」が表示され、いずれにも「化学情報」と
 「原子情報」が付きます</p></li>
 </ul>
 <p>見出しの右にある 2 つのボタンから、次の操作に進みます。</p>
@@ -275,16 +274,16 @@ Enter で確定、Esc で取り消しです。</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>実行</p></td>
-<td><p>Status が「Registered」の Job にだけ出ます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></td>
+<td><p>ジョブ投入ダイアログが開きます。Status が「Registered」の Job にだけ出ます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>キャンセル</p></td>
 <td><p>Status が「Submitted」「Prepared」「Running」の Job にだけ出ます。確認のダイアログが開きます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></td>
 </tr>
 <tr class="row-even"><td><p>説明</p></td>
-<td><p>Job の説明を編集します。</p></td>
+<td><p>Job の説明を表示します。</p></td>
 </tr>
 <tr class="row-odd"><td><p>編集</p></td>
-<td><p>ジョブ名を編集します。</p></td>
+<td><p>Job の名前と説明を編集します。</p></td>
 </tr>
 <tr class="row-even"><td><p>削除</p></td>
 <td><p>Job を削除します。</p></td>
@@ -349,16 +348,16 @@ Enter で確定、Esc で取り消しです。</p>
 <li><p>上部の「ジョブを選択」で、Material 自身（<code class="docutils literal notranslate"><span class="pre">initial</span></code>）とこの Material の
 Job を切り替えます</p></li>
 <li><p>Job を選ぶと「入力ファイル」「出力ファイル」の切り替えが現れます</p></li>
-<li><p>「表示」でテキストを確認できます。2 MB を超える出力テキストは先頭と末尾だけが表示されます。
+<li><p>「表示」列のアイコンを押すとテキストを確認できます。2 MB を超える出力テキストは先頭と末尾だけが表示されます。
 「ダウンロード」で 1 件ずつ、「一括ダウンロード」で ZIP にまとめてブラウザで保存できます</p></li>
 </ul>
 <p>ファイルの内容と、ダウンロードが混み合っている場合の対処は <a class="reference internal" href="files.html"><span class="doc">入出力ファイルとログ</span></a> の章をご参照ください。</p>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p><strong>ファイルを編集できるのは、Status が「Registered」の Job の入力ファイルだけです。</strong>
-Material 自身のファイルは Ver.7.0 では編集できません（閲覧のみ）。
-実行前の Job の入力ファイルを直接書き換えれば、画面に用意されていない
-細かい設定でも計算できます。Psi4 では「Run Job」でスレッド数とメモリを指定する行だけが書き換えられます。</p>
+実行前の Job の入力ファイルを直接書き換えれば、画面に用意されていない設定でも計算できます。
+Psi4 では「Run Job」でスレッド数とメモリを指定する行だけが書き換えられます。
+Ver.7.0 では Material 自身のファイルは読み取り専用です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -389,8 +388,8 @@ Material 自身のファイルは Ver.7.0 では編集できません（閲覧�
 削除ダイアログに対象の Job が一覧されるので、確認のチェックを入れてから
 「削除」を押します。</p>
 </div>
-<p>参加していないプロジェクトの Job がその Material を使っている場合は削除できません。
-そのプロジェクトのメンバーに依頼してください。</p>
+<p>その Material を使う Job の中に、自分が参加しているどのプロジェクトからも閲覧できないものがあると、Material は削除できません。
+その Job が属するプロジェクトのメンバーに削除を依頼してください。</p>
 </section>
 </section>
 </section>
@@ -407,7 +406,7 @@ Material 自身のファイルは Ver.7.0 では編集できません（閲覧�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

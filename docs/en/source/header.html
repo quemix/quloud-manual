@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T10:56:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>14. Header menu</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -228,7 +228,8 @@ a new browser tab.</p>
 </figcaption>
 </figure>
 <p>Quloud fills in your name and email address. The options in the “Category”
-list appear in Japanese even when the form is in English. Select a category,
+list appear in Japanese. The four options cover service, technical questions,
+pricing and other inquiries. Select a category,
 enter the subject in “Title” and your message in “Content”, then click
 “Confirm”. Review the inquiry and click “Submit”. You will receive a copy
 by email.</p>
@@ -247,10 +248,15 @@ by email.</p>
 <li><p>“Points” shows the tenant’s remaining balance. A balance of zero or less
 appears in red and prevents you from running Jobs. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></li>
 <li><p>“Expiration Date” shows when the contract ends.</p></li>
-<li><p>“Storage” shows the space used and the tenant’s limit. Deleting a Job,
-Material or Project updates the amount used. When a Job ends, Quloud
-measures its files and updates the total. Uploaded files and newly created
-Materials count toward usage when Quloud recalculates the total once a day.</p></li>
+<li><p>“Storage” shows the space used and the tenant’s limit. The timing of an
+update depends on what changed.</p>
+<ul>
+<li><p>When you delete a Job, Material or Project, its size is removed from the total.</p></li>
+<li><p>When a Job ends, Quloud measures its files and updates the total.</p></li>
+<li><p>Uploaded files and newly created Materials are added when Quloud
+recalculates the total once a day.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="settings">
@@ -333,7 +339,7 @@ history by “User” or “Type”.</p>
 </tbody>
 </table>
 <p>When a user leaves the tenant, the Job records retained for point history
-pass to the longest-standing Owner account still in the tenant. For those “Job Usage”
+pass to the remaining Owner whose account was created first. For those “Job Usage”
 entries, the “Reason” column includes a Japanese note meaning “deleted jobs
 of a user who has left”.</p>
 <p>Open “Storage” to see the space used by each Material and Job and when each
@@ -383,8 +389,8 @@ to make changes.</p>
 </tr>
 </tbody>
 </table>
-<p>To change your tenant, email address or role, contact a tenant Owner or
-Quloud support. <strong>These fields are read-only in your profile.</strong></p>
+<p><strong>You cannot change your tenant, email address or role in your profile.</strong>
+To change them, contact a tenant Owner or Quloud support.</p>
 <p>You can choose “Japanese” or “English” as your display language.</p>
 </section>
 </section>

@@ -40,7 +40,7 @@ on the left to switch between four panes.
 
 .. note::
 
-   **Hover over the icons in the left menu to see their names.**
+   The left menu shows only icons. **Hover over an icon to see its name.**
 
 ------------------------------
 Property
@@ -130,9 +130,9 @@ that Job.
    * - Menu item
      - Action
    * - "Run"
-     - Start the Job. Available only when its status is "Registered". See :doc:`runjob`.
+     - Open the run dialog. Appears only when the Job's status is "Registered". See :doc:`runjob`.
    * - "Cancel"
-     - Open the cancellation dialog. Available only for Jobs with the status "Submitted", "Prepared" or "Running". See :doc:`runjob`.
+     - Open the cancellation dialog. Appears only when the Job's status is "Submitted", "Prepared" or "Running". See :doc:`runjob`.
    * - "Description"
      - Read the Job description.
    * - "Edit"
@@ -184,7 +184,7 @@ Open "File" to view or download files for this Material or one of its Jobs.
 - Under "Select Job", choose ``initial`` for the Material's own files, or
   select a Job to see its files.
 - For a Job, switch between "Input Files" and "Output Files".
-- Click "Show" to preview a text file. For output text larger than 2 MB, the
+- Click the icon in the "Show" column to preview a text file. For output text larger than 2 MB, the
   preview shows only the beginning and end. Click "Download" to save one
   file or "Batch Download" to save a ZIP archive in your browser.
 
@@ -193,10 +193,10 @@ See :doc:`files` for file contents and what to do when downloads are busy.
 .. note::
 
    **You can edit input files only for a Job with the status "Registered".**
-   In Ver.7.0 the Material's own files are read-only. Before running a Job,
-   you can edit its input files directly to specify settings the form does
-   not offer. For Psi4, "Run Job" rewrites only the lines that set the
-   thread count and memory.
+   Before you run such a Job, you can edit its input files directly to use
+   settings that the form does not offer. For Psi4, "Run Job" rewrites only
+   the lines that set the thread count and memory. In Ver.7.0 the Material's
+   own files are read-only.
 
 ------------------------------
 Move or delete a Material
@@ -223,5 +223,6 @@ Choose "Delete" at the bottom of the left menu or from the three-dot menu
    lists Jobs, review the list and select the confirmation checkbox before you
    click "Delete".
 
-If a Job in a Project you do not belong to uses the Material, Quloud blocks
-deletion. Ask a member of that Project to handle the deletion.
+If you cannot view one of the Jobs that use the Material from any Project
+you belong to, Quloud blocks deletion. Ask a member of a Project that
+contains that Job to handle the deletion.

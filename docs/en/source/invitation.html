@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T10:56:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4. Inviting new users</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -146,12 +146,21 @@ delete users.</p>
 <td><p>Change the user’s role to Owner or Member.</p></td>
 </tr>
 <tr class="row-even"><td><p>“Delete User”</p></td>
-<td><p>Delete the user. You cannot delete yourself or another Owner.</p></td>
+<td><p>Choose whether to transfer the user’s data. You cannot delete yourself or another Owner.</p></td>
 </tr>
 </tbody>
 </table>
-<p>When you first sign in to a new tenant, you are its only user. See
-<a class="reference internal" href="signup.html"><span class="doc">Sign-up</span></a> and <a class="reference internal" href="signin.html"><span class="doc">Signing in and out</span></a> for those first steps.</p>
+<p>To keep the data, select another user to take over the Projects, Materials and Jobs.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you delete a user without transferring their data, any Collabo Project they created is deleted for all participants.
+The calculation data is deleted. Quloud transfers the Job records needed for
+the point history to the remaining Owner whose account was created first.
+This action is permanent.</p>
+</div>
+<p>When you first sign in to your new tenant, you are its only user. See
+<a class="reference internal" href="signup.html"><span class="doc">Sign-up</span></a> and <a class="reference internal" href="signin.html"><span class="doc">Signing in and out</span></a> for those first steps. To add other users,
+send invitations as described below.</p>
 </section>
 <section id="invite-a-new-user">
 <h2><span class="section-number">4.2. </span>Invite a new user<a class="headerlink" href="#invite-a-new-user" title="Link to this heading"></a></h2>
@@ -210,7 +219,7 @@ address the Owner registered for you.</p>
 <p><strong>An invitation link is valid for seven days from the time the email is sent.</strong>
 If it expires, ask an Owner of the tenant to click “Resend”.</p>
 </div>
-<p>Complete the following fields in order. All are required.</p>
+<p>The form has six fields, all required. Complete them from top to bottom.</p>
 <ol class="arabic simple">
 <li><p>Enter your last name, then your first name.</p></li>
 <li><p>Enter your last and first names again in katakana or Latin letters.</p></li>

@@ -24,7 +24,7 @@ and consumes no points.
 
    In Ver.6.1.2, you entered the MPI process count, thread count, node count
    and time limit as numbers. In Ver.7.0, select a configuration from the
-   cards or tables. The dialog displays the hourly point rate and the estimated
+   cards or tables. The dialog displays the point rate and the estimated
    points for your time limit. To enter values directly, click "Open Advanced Settings".
 
 ------------------------------
@@ -54,8 +54,8 @@ at the top right of the Job details screen.
 
    Job details before a run
 
-You can also open the run dialog by selecting "Run" from the three-dot menu
-(⋮) at the right end of the Job's row.
+You can also open the run dialog from the Job list. Open the three-dot menu (⋮) at
+the right end of the Job's row and select "Run".
 
 ##############################
 2. Select compute resources
@@ -117,7 +117,7 @@ the two "High-end" configurations.
    * - Extra High
      - 192 vCPUs / 384 GiB / 600 Gbps
 
-**Selecting two or more nodes displays the placement options.** "Cluster
+**Selecting two or more nodes displays "Placement (2+ nodes)".** "Cluster
 (fastest)" places the nodes close together for faster communication.
 "Spread (availability priority)" prioritizes finding available nodes.
 
@@ -161,13 +161,16 @@ Some engines support only one GPU. The columns for other counts are
 disabled, and a note below the table lists the available count.
 
 **Psi4 and LAMMPS with a SevenNet, FairChem UMA or CHGNet interatomic
-potential run as a single process.** In the CPU and HPC categories, the MPI
-process count is fixed at 1. The thread count sets the degree of parallelism.
-In simple settings, selecting a card sets the thread count to the vCPU
-count. If you change the thread count in advanced settings for a CPU Job,
-Quloud uses the instance with the fewest vCPUs that can supply both the
-threads and the memory requested. In the HPC category, you can select only
-one node. A note at the top of the CPU and HPC tabs explains these restrictions.
+potential run as a single process.** A note at the top of the CPU and HPC
+tabs explains this limit.
+
+- In the CPU and HPC categories, the MPI process count is fixed at 1. The
+  thread count sets the degree of parallelism.
+- In simple settings, selecting a card sets the thread count to the vCPU count.
+- In the CPU category, if you change the thread count in advanced settings,
+  Quloud uses the instance with the fewest vCPUs that can supply both the
+  threads and the memory requested.
+- In the HPC category, you can select only one node.
 
 ###############################
 3. Set the execution time limit
@@ -188,6 +191,10 @@ At the bottom of the dialog, enter the time allowed for the calculation in
      - 47 hours in hour-based mode or 2875 minutes in minute-based mode
    * - GPU
      - 47 hours in hour-based mode or 2875 minutes in minute-based mode
+
+The dialog footnote gives the overall limits of 72 hours for CPU and 48 hours
+for HPC and GPU. Quloud reserves five minutes of each limit to transfer output.
+Hour-based mode rounds the remaining time down to whole hours.
 
 **At the limit, Quloud stops the calculation and transfers the available
 output before ending the Job.** The calculation is incomplete. The transfer
@@ -212,12 +219,12 @@ To enter the MPI process count, thread count and memory directly, click
 "Open Advanced Settings" at the top right of the dialog.
 
 .. figure:: images/v70/runjob_dialog_advanced.png
-   :alt: Computer Setting & Run shows a CPU badge and a link back to simple settings. The parallelism limit is MPI × Threads = 64. The form lists MPI, threads, nodes, required vCPUs, memory and a time limit set to 60 minutes (3600 seconds). Nodes and required vCPUs are read-only.
+   :alt: A CPU badge appears beside Computer Setting & Run. MPI × Threads is limited to 64. Nodes and Required VCPUs are read-only. Memory is in GiB. The time limit is set to 60 minutes in Minute-based mode, with a maximum of 4315 minutes and an Hour-based option.
 
    Advanced compute resource settings
 
 - The form starts with values from the category you just selected. The
-  badge identifies the category.
+  badge beside the title identifies the category.
 - Quloud calculates "Required VCPUs" from the MPI process count, threads
   and memory. You cannot enter it directly.
 - Set the time limit in hours or minutes. The maxima are the same as in
@@ -266,13 +273,14 @@ Check the status and times in "Job summary" on the Job details screen.
    Job summary after a successful run
 
 "Elapsed" is the number of seconds between the start and finish times.
-The interval from submission to completion also includes the handoff to
-the compute server and retrieval of results, so the two times differ.
+The time from submission to completion also includes the handoff to the compute
+server and the retrieval of results. These intervals account for the difference
+from "Elapsed".
 
 Select "Compute" in the left menu to see the resources used for the Job.
 
 .. figure:: images/v70/runjob_compute_resource.png
-   :alt: The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours (86400 seconds). The Log section appears below.
+   :alt: The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours. The Log section appears below.
 
    Compute resources used for the Job
 
@@ -333,7 +341,8 @@ of the original Job determines whether it can be continued.
 
 For an eligible Job, click "Continue Job" at the top right.
 
-- The same dialog as "Run Job" opens. Select the resources and time limit for the new run.
+- The same dialog as "Run Job" opens. Select the resources and time limit for the new
+  run, then click "Continue & Run".
 - **You cannot change the inputs.** The new run uses the original Job's results.
 - The continuation is a separate Job. "Continuation history" on the Job
   details screen shows its relationship to the original.
@@ -361,9 +370,8 @@ Points reserved at submission
 When you submit a Job, Quloud reserves the amount shown under "Estimated
 Points". These points are unavailable to other Jobs until this one ends.
 
-**Quloud uses the estimate at the time limit to decide whether you can
-submit the Job.** Your balance, after subtracting the points reserved for
-running Jobs, must cover this estimate.
+**To submit a Job, you need enough points to run it for the full time limit.**
+Your balance, minus the points reserved for running Jobs, must cover the estimate.
 
 ##############################
 Points charged at completion

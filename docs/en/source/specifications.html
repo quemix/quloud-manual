@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T11:55:37+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T15:06:38+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>15. Specifications</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -133,9 +133,10 @@
 </section>
 <section id="workflows-available-under-create-job">
 <h2><span class="section-number">15.2. </span>Workflows available under “Create Job”<a class="headerlink" href="#workflows-available-under-create-job" title="Link to this heading"></a></h2>
-<p>In “Create Job”, choose one item from “ENGINES” and one from “WORKFLOWS”.
-The table lists the 48 available combinations. “Steps run” shows the
-calculations in the order they run for each combination.</p>
+<p>In “Create Job”, choose one item from “ENGINES” and one from “WORKFLOWS”. The table
+lists the available combinations. “Software” corresponds to “ENGINES” and
+“Calculation” to “WORKFLOWS”. “Capability code” identifies the calculation. “Steps run” shows the calculations in the order they run for each
+combination.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
@@ -413,9 +414,12 @@ calculations in the order they run for each combination.</p>
 <h2><span class="section-number">15.3. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
 <section id="general-notes-on-running-jobs">
 <h3><span class="section-number">15.3.1. </span>General notes on running Jobs<a class="headerlink" href="#general-notes-on-running-jobs" title="Link to this heading"></a></h3>
-<p>If AWS runs out of compute resources, a Job may stay in the “Prepared” status
-for several hours after you click “Run”.</p>
-<p><strong>A Job may show “Succeeded” even if the calculation failed.</strong></p>
+<p>A Job with the status “Prepared” is waiting to resume after a compute node failed.
+After three node failures, or if the Job has not resumed 30 minutes after the last
+failure, Quloud stops the Job and sets its status to “Failed”. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
+<p>A Job may show “Succeeded” even if the calculation failed. Before you use the
+results, check the “Calculation Result” card on the Job details screen and the log.
+The notes by software below describe known cases.</p>
 </section>
 <section id="changes-in-ver-7-0">
 <h3><span class="section-number">15.3.2. </span>Changes in Ver.7.0<a class="headerlink" href="#changes-in-ver-7-0" title="Link to this heading"></a></h3>
@@ -433,8 +437,8 @@ fails to converge.</p></li>
 code. Its status stays the same.</p></li>
 <li><p>The Job details screen and the “Edit Job” dialog show different information
 for Jobs created in Ver.6.1.2 or earlier and Jobs created in Ver.7.0.</p></li>
-<li><p>For some Jobs created before the migration, the “Material” column in the
-Job list is blank.</p></li>
+<li><p>For some Jobs migrated from Ver.5 to Ver.6, the “Material” column in the
+Job list is blank if Quloud cannot identify the associated Material.</p></li>
 </ul>
 </section>
 <section id="notes-by-software">
@@ -445,15 +449,18 @@ Job list is blank.</p></li>
 <p>For any Quantum ESPRESSO Job, increasing the thread count can make the
 calculation take longer.</p>
 <p><strong>“Hybrid (HSE06)” is available again as an exchange-correlation functional
-as of Ver.7.0.1.</strong> You can select it for Single-Point SCF, Geometry
-Optimization and Lattice Optimization. You can also use it for four workflows
-that start with SCF, namely Fixed-Potential Electronic Structure, Electronic Band
-Structure, Density of States (DOS) and Projected Density of States (PDOS).
-It is unavailable for phonon calculations, NEB, X-ray Absorption Spectrum
-(XSpectra), FLARE and calculations with noncollinear magnetism. Use only
-norm-conserving pseudopotentials. For Electronic Band Structure, enable
-“Using Symmetry” and leave spin polarization off. HSE06 substantially
-increases calculation time.</p>
+as of Ver.7.0.1.</strong> HSE06 substantially increases calculation time.</p>
+<ul class="simple">
+<li><p>You can select it for Single-Point SCF, Geometry Optimization and Lattice
+Optimization, and for four workflows that start with SCF: Fixed-Potential
+Electronic Structure, Electronic Band Structure, Density of States (DOS)
+and Projected Density of States (PDOS).</p></li>
+<li><p>It is unavailable for phonon calculations, NEB, X-ray Absorption Spectrum
+(XSpectra), FLARE and calculations with noncollinear magnetism.</p></li>
+<li><p>Use only norm-conserving pseudopotentials.</p></li>
+<li><p>For Electronic Band Structure, enable “Using Symmetry” and leave spin
+polarization off.</p></li>
+</ul>
 <p>Step 1 of “Effective Mass” excludes band structures obtained by HSE06
 interpolation. Even if you can select a Job, the effective mass calculation
 will end with the status “Failed” if a band crosses the Fermi level.</p>
@@ -509,17 +516,23 @@ for these elements.</p></li>
 <p>OpenMX uses pseudoatomic basis functions and supports a limited set of
 elements. When creating or running a Job, check Tables 1 and 2 in the
 <a class="reference external" href="https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf">OpenMX Ver.3.9 User’s Manual (Japanese)</a>.</p>
-<p><strong>For Exchange Coupling Parameters, use more than one MPI process. The
-default of one MPI process gives an error.</strong></p>
+<p><strong>For Exchange Coupling Parameters, use at least two MPI processes.</strong>
+The calculation gives an error with one process. The CPU and HPC cards in simple
+settings already use at least two. In advanced settings, keep “MPI processes” at 2 or more.</p>
 </section>
 <section id="notes-on-rsdft">
 <h4><span class="section-number">15.3.3.3. </span>Notes on RSDFT<a class="headerlink" href="#notes-on-rsdft" title="Link to this heading"></a></h4>
-<p>If a model is large or contains heavy elements, the calculation can run out
-of memory. Increase the thread count and run the calculation again. More
-threads can also increase calculation time. <strong>Too many threads can cause an
-error, so choose a count appropriate for your calculation.</strong></p>
-<p><strong>When running a Job by uploading the input files directly, you cannot
-upload the initial spin file</strong> <code class="docutils literal notranslate"><span class="pre">fort.980</span></code>.</p>
+<p>A calculation can run out of memory if the model is large or contains heavy
+elements. If this happens, increase the number of threads and run the calculation
+again. Using more threads can increase the calculation time.</p>
+<p>RSDFT reports “Too many threads” if the region assigned to an MPI process
+is outside the range of every nonlocal pseudopotential projector. In one example
+with a small molecule at the center of a large cell, 3 or 16 processes
+gave this error. The calculation ran with 4 processes (2×2×1) and with
+8 (2×2×2). Choose an MPI process count that lets every region overlap at
+least one projector. For more parallelism, keep that process count and increase
+the number of OpenMP threads.</p>
+<p>When creating an RSDFT Job from input files, you can upload the initial spin file <code class="docutils literal notranslate"><span class="pre">fort.980</span></code> along with <code class="docutils literal notranslate"><span class="pre">rsdft.in</span></code> and <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code>.</p>
 </section>
 <section id="notes-on-lammps">
 <h4><span class="section-number">15.3.3.4. </span>Notes on LAMMPS<a class="headerlink" href="#notes-on-lammps" title="Link to this heading"></a></h4>
@@ -603,8 +616,8 @@ also prevent the electrostatic energy from converging in a sparse system
 with few molecules. In “Add Cell”, you can set the padding around the
 molecule. The default is 35 Å. Materials created with “Add Cell” before
 Ver.7.0.2 have 10 Å of padding and may have a cell that is too small.</p>
-<p>If the structure contains an unsupported element, the error appears when
-you run the Job, after Job creation.</p>
+<p>If the structure contains an unsupported element, you can still create the Job, but
+it fails with an error when you run it.</p>
 <p>Automatic topology generation can take up to about 10 minutes per molecular
 species. Wait for it to finish even if you see no progress indicator.</p>
 <p>If geometry optimization does not converge within the maximum number of
@@ -631,10 +644,11 @@ more nodes in the HPC category, it uses only the first.</p>
 </section>
 <section id="notes-on-ase">
 <h4><span class="section-number">15.3.3.7. </span>Notes on ASE<a class="headerlink" href="#notes-on-ase" title="Link to this heading"></a></h4>
-<p><strong>If you select fairchem as the machine-learning potential provider, use
-more than one MPI process. The default of one MPI process gives an error.</strong></p>
-<p><strong>For Energy Barrier (NEB), the cell data for the initial and final
-structures must match exactly or the calculation fails.</strong></p>
+<p>ASE molecular dynamics and NEB calculations with fairchem run as a single
+process. In the CPU category, if you leave the thread count at its default
+of 1, the MPI process setting determines the number of OpenMP threads.
+The GPU category sets the MPI process count to 1.</p>
+<p><strong>For “NEB (Nudged Elastic Band)”, choose initial and final structures with matching lattice vectors in the periodic directions.</strong></p>
 </section>
 <section id="notes-on-flare">
 <h4><span class="section-number">15.3.3.8. </span>Notes on FLARE<a class="headerlink" href="#notes-on-flare" title="Link to this heading"></a></h4>
@@ -649,8 +663,7 @@ Fields such as the time step, temperature and uncertainty threshold are
 disabled. The calculation uses the values from the previous Job’s checkpoint.
 Specify the Quantum ESPRESSO settings for the reference calculation in the
 new Job.</p>
-<p><strong>On-the-fly MD ignores the per-atom initial spins and constraints you set
-under “spin” and “constraints” in the site property settings.</strong></p>
+<p><strong>Per-atom constraints and initial spin are unavailable for “On-the-fly Machine-Learning Potential Generation”.</strong></p>
 </section>
 <section id="notes-on-hybmd">
 <h4><span class="section-number">15.3.3.9. </span>Notes on HybMD<a class="headerlink" href="#notes-on-hybmd" title="Link to this heading"></a></h4>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T11:14:35+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>11. Property</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -121,10 +121,10 @@
 <p>A Property is a Job result card you save with a Material. Use Properties to
 compare results from different Jobs on the same Material details screen.</p>
 <ul class="simple">
-<li><p>Find the original result card on the details screen of the Job that
-produced it. See <a class="reference internal" href="visualization.html"><span class="doc">Visualizing calculation results</span></a>.</p></li>
+<li><p>Result cards appear only on the details screen of the Job that produced them. See
+<a class="reference internal" href="visualization.html"><span class="doc">Visualizing calculation results</span></a>.</p></li>
 <li><p>Save the card as a Property to display it in the Material’s “Property” pane.</p></li>
-<li><p>Choose a group for each Property. The group name becomes a heading above
+<li><p>Choose a <strong>group</strong> for each Property. The group name becomes a heading above
 its cards.</p></li>
 </ul>
 <div class="admonition note">
@@ -171,8 +171,8 @@ top right of the card and choose “Add to Property”.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Both a display name and a group are required.</strong> Once both are set, click
-“Register”.</p>
+<p><strong>Both a display name and a group are required.</strong> If you create a new group, also
+enter its name in “New Group Name”. Then click “Register”.</p>
 </section>
 <section id="find-the-property-on-the-material-screen">
 <h3><span class="section-number">11.3.2. </span>2. Find the Property on the Material screen<a class="headerlink" href="#find-the-property-on-the-material-screen" title="Link to this heading"></a></h3>
@@ -230,8 +230,7 @@ original result cards in “Results” on the Job details screen.</p>
 </figcaption>
 </figure>
 <p>Every card offers “Edit” and “Remove from Property”. Final structure cards
-have additional actions. For a Psi4 final structure, the additional action
-is “Save as Material”.</p>
+offer the additional actions marked in the table.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 28.0%" />
@@ -250,13 +249,13 @@ is “Save as Material”.</p>
 <td><p>Remove this Property from the Material. The original result is still available in the Job.</p></td>
 </tr>
 <tr class="row-even"><td><p>“Modeling”</p></td>
-<td><p>Open the final structure in the Modeler. See <a class="reference internal" href="modeling.html"><span class="doc">Modeling</span></a>.</p></td>
+<td><p>Final structure cards only, except Psi4. Open the final structure in the Modeler. See <a class="reference internal" href="modeling.html"><span class="doc">Modeling</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>“Create Job”</p></td>
-<td><p>Open “Select Engine / Workflow”. The Job uses the structure of the Material whose page you are viewing. See <a class="reference internal" href="calculation.html"><span class="doc">Creating calculation Jobs</span></a>.</p></td>
+<td><p>Final structure cards only, except Psi4. Open “Select Engine / Workflow” to create a Job on the original Material shown on this page. See <a class="reference internal" href="calculation.html"><span class="doc">Creating calculation Jobs</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p>“Save as Material”</p></td>
-<td><p>Register the final structure as a new Material.</p></td>
+<td><p>Final structure cards only. Register the final structure as a new Material.</p></td>
 </tr>
 </tbody>
 </table>
@@ -289,8 +288,8 @@ groups that held them stay in place.</p></li>
 <li><p>Deleting one card from a Job’s “Results” also removes the Properties
 registered from that card.</p></li>
 <li><p><strong>Deleting a Material deletes all its Property groups and Properties.</strong></p></li>
-<li><p>In Ver.7.0, use the group headings to browse results. “Select Property”
-was part of Ver.6.1.2.</p></li>
+<li><p>“Select Property” from Ver.6.1.2 is no longer available. Use the group headings to
+browse results.</p></li>
 <li><p>You can register Properties only for calculations that produce result
 cards. See <a class="reference internal" href="visualization.html"><span class="doc">Visualizing calculation results</span></a>.</p></li>
 </ul>

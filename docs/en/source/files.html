@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T12:03:28+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>13. Input/output files and logs</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -381,9 +381,9 @@ Edit the input file before running the Job to use settings that the form does no
 In Ver.7.0, the Material’s own files are read-only.</p>
 <p>For a manually edited Psi4 input file, “Run Job” updates only the <code class="docutils literal notranslate"><span class="pre">set_num_threads(...)</span></code>
 and <code class="docutils literal notranslate"><span class="pre">set_memory(...)</span></code> lines
-to match the threads and memory for the run. Your other edits remain in the file.
-Saving parameters in “Edit Job” regenerates the input file. Make your file edits after
-saving the parameters.</p>
+to match the threads and memory for the run. Your other edits remain in the file.</p>
+<p><strong>Saving parameters in “Edit Job” regenerates the input file, and your manual edits
+are lost.</strong> Make your file edits after you save the parameters.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -407,7 +407,7 @@ For automatic status updates, see <a class="reference internal" href="runjob.htm
 <h4><span class="section-number">13.2.1.1. </span>QuloudJob.scf.in<a class="headerlink" href="#quloudjob-scf-in" title="Link to this heading"></a></h4>
 <p>This file specifies the SCF calculation. The example below shows the input for a Job created
 with BaTiO3 as the Material.</p>
-<p><strong>Single-Point SCF, Electron Band Structure and Electron DOS</strong></p>
+<p><strong>Single-Point SCF, Electronic Band Structure and Density of States</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">control</span>
  <span class="n">calculation</span> <span class="o">=</span> <span class="s1">'scf'</span>
  <span class="n">prefix</span> <span class="o">=</span> <span class="s1">'QuloudJob'</span>
@@ -471,8 +471,9 @@ with BaTiO3 as the Material.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">nat</span></code> gives the total number of atoms in the model.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ntyp</span></code> gives the number of distinct atomic species in the model.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> sets the wavefunction energy cutoff in Ry.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> sets the energy cutoff for charge density and potential in Ry. The default
-is four times <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> sets the cutoff for charge density and potential in Ry. In the Quloud form, zero means unspecified.
+If you leave both cutoffs unspecified, Quloud uses the highest recommended value among the selected pseudopotentials.
+If you specify only <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code>, Quloud sets <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> to four times that value.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ibrav</span></code> specifies the Bravais lattice. With the default value of <code class="docutils literal notranslate"><span class="pre">0</span></code>, specify the
 lattice vectors explicitly in <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tot_charge</span></code> sets the total charge. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> for a neutral model (the default),
@@ -481,8 +482,8 @@ lattice vectors explicitly in <code class="docutils literal notranslate"><span c
 <code class="docutils literal notranslate"><span class="pre">'smearing'</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">smearing</span></code> specifies the smearing method. The default is <code class="docutils literal notranslate"><span class="pre">'gauss'</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">degauss</span></code> sets the Gaussian smearing width in Ry. The default is <code class="docutils literal notranslate"><span class="pre">0.01</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nspin</span></code> specifies whether to include spin-orbit coupling. The default is <code class="docutils literal notranslate"><span class="pre">1</span></code>
-(off).</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">nspin</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code> (the default) means no spin polarization and <code class="docutils literal notranslate"><span class="pre">2</span></code> means collinear spin polarization.
+For noncollinear magnetism, Quloud sets both <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> and <code class="docutils literal notranslate"><span class="pre">lspinorb</span></code> to true to include spin-orbit coupling.</p></li>
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&amp;electrons</span></code></p>
@@ -495,7 +496,7 @@ energy error falls below this value. The default is 1e-10 Ry.</p></li>
 <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
 </ul>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> lists the element symbol, mass number and pseudopotential file name.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> lists the element symbol, atomic weight and pseudopotential file name.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> lists the atomic positions. By default, the coordinates are relative
 to the lattice vectors.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> lists the lattice vectors explicitly when <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>. The
@@ -504,7 +505,7 @@ default unit is Å.</p></li>
 numbers give the grid dimensions. The last three specify the grid offsets, each <code class="docutils literal notranslate"><span class="pre">0</span></code> (no
 offset) by default.</p></li>
 </ul>
-<p><strong>Atomic Structure Opt.</strong></p>
+<p><strong>Geometry Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">control</span>
  <span class="n">calculation</span> <span class="o">=</span> <span class="s1">'relax'</span>
  <span class="n">prefix</span> <span class="o">=</span> <span class="s1">'QuloudJob'</span>
@@ -556,23 +557,21 @@ offset) by default.</p></li>
 <span class="mi">4</span> <span class="mi">4</span> <span class="mi">4</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">0</span>
 </pre></div>
 </div>
-<p>Atomic structure optimization changes or adds the following settings.</p>
+<p>Geometry optimization changes or adds the following settings.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&amp;control</span></code></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calculation</span></code> sets the calculation type. The default is <code class="docutils literal notranslate"><span class="pre">'relax'</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">etot_conv_thr</span></code> sets the energy-change threshold for geometry or lattice
-optimization. The default is 0.00001 Ry.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">forc_conv_thr</span></code> sets the force-change threshold for optimization. The default is
-0.0001 Ry/Bohr.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">etot_conv_thr</span></code> sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forc_conv_thr</span></code> sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.</p></li>
 </ul>
-<p>The calculation converges only when both changes fall below their respective thresholds.</p>
+<p>Convergence requires both the energy and force criteria to be met.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">nstep</span></code> sets the number of optimization steps. The default is <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nstep</span></code> limits the number of optimization steps. This example uses <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
 </ul>
 </li>
 </ul>
-<p><strong>Lattice Opt.</strong></p>
+<p><strong>Lattice Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">control</span>
  <span class="n">calculation</span> <span class="o">=</span> <span class="s1">'vc-relax'</span>
  <span class="n">prefix</span> <span class="o">=</span> <span class="s1">'QuloudJob'</span>
@@ -631,22 +630,16 @@ optimization. The default is 0.00001 Ry.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&amp;control</span></code></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">calculation</span></code> sets the calculation type. The default is <code class="docutils literal notranslate"><span class="pre">'vc-relax'</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">etot_conv_thr</span></code> sets the energy-change threshold for geometry or lattice
-optimization. The default is 0.00001 Ry.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">forc_conv_thr</span></code> sets the force-change threshold for optimization. The default is
-0.0001 Ry/Bohr.</p></li>
-</ul>
-<p>The calculation converges only when both changes fall below their respective thresholds.</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">nstep</span></code> sets the number of optimization steps. The default is <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">etot_conv_thr</span></code> sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forc_conv_thr</span></code> sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nstep</span></code> limits the number of optimization steps. This example uses <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&amp;cell</span></code></p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">press</span></code> sets the target pressure on the model during lattice optimization. The
 default is 0.0 kbar.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">press_conv_thr</span></code> sets the pressure-change threshold for convergence during lattice
-optimization. The default is 0.5 kbar.</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">press_conv_thr</span></code> sets the pressure threshold for variable-cell relaxation (<code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>). This example uses 0.5 kbar.</p>
 <p>Convergence also requires both the <code class="docutils literal notranslate"><span class="pre">etot_conv_thr</span></code> and <code class="docutils literal notranslate"><span class="pre">forc_conv_thr</span></code> criteria to
 be met.</p>
 </li>
@@ -658,7 +651,7 @@ be met.</p>
 <h4><span class="section-number">13.2.1.2. </span>QuloudJob.nscf.in<a class="headerlink" href="#quloudjob-nscf-in" title="Link to this heading"></a></h4>
 <p>This file uses the potential from the SCF calculation to calculate electronic bands or the
 electronic density of states. The examples use BaTiO3 as the Material.</p>
-<p><strong>Electron Band Structure</strong></p>
+<p><strong>Electronic Band Structure</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;control
  calculation = 'bands'
  prefix = 'QuloudJob'
@@ -740,7 +733,7 @@ X → R → M → A. Coordinates are relative to the reciprocal lattice vectors.
 after each point gives the number of samples along the segment to the next point. For
 example, <code class="docutils literal notranslate"><span class="pre">20</span></code> after the first G gives 20 samples along G → X.</p></li>
 </ul>
-<p><strong>Electron DOS</strong></p>
+<p><strong>Density of States</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">control</span>
  <span class="n">calculation</span> <span class="o">=</span> <span class="s1">'nscf'</span>
  <span class="n">prefix</span> <span class="o">=</span> <span class="s1">'QuloudJob'</span>
@@ -800,7 +793,7 @@ example, <code class="docutils literal notranslate"><span class="pre">20</span><
 </section>
 <section id="quloudjob-bands-in">
 <h4><span class="section-number">13.2.1.3. </span>QuloudJob.bands.in<a class="headerlink" href="#quloudjob-bands-in" title="Link to this heading"></a></h4>
-<p>This is the input file for an electronic band calculation (Electron Band Structure).</p>
+<p>This is the input file for an electronic band calculation (Electronic Band Structure).</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">bands</span>
  <span class="n">outdir</span> <span class="o">=</span> <span class="s1">'./work'</span>
  <span class="n">prefix</span><span class="o">=</span><span class="s1">'QuloudJob'</span>
@@ -823,7 +816,7 @@ example, <code class="docutils literal notranslate"><span class="pre">20</span><
 </section>
 <section id="quloudjob-dos-in">
 <h4><span class="section-number">13.2.1.4. </span>QuloudJob.dos.in<a class="headerlink" href="#quloudjob-dos-in" title="Link to this heading"></a></h4>
-<p>This is the input file for an electronic density of states calculation (Electron DOS).</p>
+<p>This is the input file for an electronic density of states calculation (Density of States).</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">dos</span>
  <span class="n">outdir</span> <span class="o">=</span> <span class="s1">'./work'</span>
  <span class="n">prefix</span><span class="o">=</span><span class="s1">'QuloudJob'</span>
@@ -946,10 +939,10 @@ method.</p>
 <ul class="simple">
 <li><p>BEGIN_PATH_INPUT <span class="math notranslate nohighlight">\(\sim\)</span> END_PATH_INPUT</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_of_images</span></code> sets how many images to place between the initial and final
-structures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_of_images</span></code> counts all images, including the initial and final structures.
+The default of five gives three intermediate images.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">nstep_path</span></code> sets the maximum number of iterations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code> sets the convergence threshold in Ry/bohr.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code> sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å.</p></li>
 </ul>
 </li>
 <li><p>BEGIN_ENGINE_INPUT <span class="math notranslate nohighlight">\(\sim\)</span> END_ENGINE_INPUT</p>
@@ -1136,19 +1129,19 @@ space.</p>
 <section id="quloudjob-scf-out">
 <h4><span class="section-number">13.2.2.1. </span>QuloudJob.scf.out<a class="headerlink" href="#quloudjob-scf-out" title="Link to this heading"></a></h4>
 <p>The file contains the following output.</p>
-<p><strong>Single-Point SCF, Electron Band Structure and Electron DOS</strong></p>
+<p><strong>Single-Point SCF, Electronic Band Structure and Density of States</strong></p>
 <ul class="simple">
 <li><p>The input read from <code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>.</p></li>
 <li><p>Total energy at each SCF step and its variation as the calculation converges.</p></li>
 </ul>
-<p><strong>Atomic Structure Opt.</strong></p>
+<p><strong>Geometry Optimization</strong></p>
 <ul class="simple">
 <li><p>The input read from <code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>.</p></li>
 <li><p>Total energy at each SCF step and its variation as the calculation converges.</p></li>
 <li><p>Atomic coordinates, total energy and atomic forces at each geometry optimization step,
 with their variation as the calculation converges.</p></li>
 </ul>
-<p><strong>Lattice Opt.</strong></p>
+<p><strong>Lattice Optimization</strong></p>
 <ul class="simple">
 <li><p>The input read from <code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>.</p></li>
 <li><p>Total energy at each SCF step and its variation as the calculation converges.</p></li>
@@ -1159,12 +1152,12 @@ optimization step, with their variation as the calculation converges.</p></li>
 <section id="quloudjob-nscf-out">
 <h4><span class="section-number">13.2.2.2. </span>QuloudJob.nscf.out<a class="headerlink" href="#quloudjob-nscf-out" title="Link to this heading"></a></h4>
 <p>The file contains the following output.</p>
-<p><strong>Electron Band Structure</strong></p>
+<p><strong>Electronic Band Structure</strong></p>
 <ul class="simple">
 <li><p>The input read from <code class="docutils literal notranslate"><span class="pre">QuloudJob.nscf.in</span></code>.</p></li>
 <li><p>The energy at each k-point in the band calculation, in eV.</p></li>
 </ul>
-<p><strong>Electron DOS</strong></p>
+<p><strong>Density of States</strong></p>
 <ul class="simple">
 <li><p>The input read from <code class="docutils literal notranslate"><span class="pre">QuloudJob.nscf.in</span></code>.</p></li>
 <li><p>The energy at each k-point in the density of states calculation, in eV.</p></li>
@@ -1172,7 +1165,7 @@ optimization step, with their variation as the calculation converges.</p></li>
 </section>
 <section id="quloudjob-bands-out">
 <h4><span class="section-number">13.2.2.3. </span>QuloudJob.bands.out<a class="headerlink" href="#quloudjob-bands-out" title="Link to this heading"></a></h4>
-<p>Use this file to check whether the Electron Band Structure Job finished.</p>
+<p>Use this file to check whether the Electronic Band Structure Job finished.</p>
 </section>
 <section id="quloudjob-bands">
 <h4><span class="section-number">13.2.2.4. </span>QuloudJob.bands<a class="headerlink" href="#quloudjob-bands" title="Link to this heading"></a></h4>
@@ -1184,7 +1177,7 @@ optimization step, with their variation as the calculation converges.</p></li>
 </section>
 <section id="quloudjob-dos-out">
 <h4><span class="section-number">13.2.2.6. </span>QuloudJob.dos.out<a class="headerlink" href="#quloudjob-dos-out" title="Link to this heading"></a></h4>
-<p>Use this file to check whether the Electron DOS Job finished.</p>
+<p>Use this file to check whether the Density of States Job finished.</p>
 </section>
 <section id="quloudjob-dos">
 <h4><span class="section-number">13.2.2.7. </span>QuloudJob.dos<a class="headerlink" href="#quloudjob-dos" title="Link to this heading"></a></h4>
@@ -1213,8 +1206,8 @@ optimization step, with their variation as the calculation converges.</p></li>
 </section>
 <section id="log">
 <h3><span class="section-number">13.2.3. </span>Log<a class="headerlink" href="#log" title="Link to this heading"></a></h3>
-<p>Quantum ESPRESSO writes very little to the log. Check the output files to follow the
-calculation.</p>
+<p>Quantum ESPRESSO writes very little to the log. To follow the calculation, check the
+<code class="docutils literal notranslate"><span class="pre">.out</span></code> files, such as <code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.out</span></code>.</p>
 </section>
 </section>
 <section id="openmx">
@@ -1229,7 +1222,7 @@ calculation.</p>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1292,7 +1285,9 @@ calculation.</p>
 <ul>
 <li><p>File Name</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">System.CurrrentDirectory</span></code> specifies the output directory. The default is <code class="docutils literal notranslate"><span class="pre">./</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">System.CurrentDirectory</span></code> sets the output directory. Quloud Ver.7.0.3 writes
+<code class="docutils literal notranslate"><span class="pre">System.CurrrentDirectory</span></code>, which OpenMX ignores. The default <code class="docutils literal notranslate"><span class="pre">./</span></code> is used.
+To specify a different directory, correct the keyword to <code class="docutils literal notranslate"><span class="pre">System.CurrentDirectory</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">System.Name</span></code> specifies the output file name. The default is <code class="docutils literal notranslate"><span class="pre">QuloudJob</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> specifies the path to the VPS and PAO directories. The default is
 <code class="docutils literal notranslate"><span class="pre">/usr/local/rsdft/DFT_DATA19</span></code>.</p></li>
@@ -1404,12 +1399,12 @@ profile. The following setting applies 1.0 GV/m (10⁹ V/m) along the a axis.</p
 </ul>
 </li>
 </ul>
-<p><strong>Atomic Structure Opt.</strong></p>
+<p><strong>Geometry Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1476,7 +1471,7 @@ profile. The following setting applies 1.0 GV/m (10⁹ V/m) along the a axis.</p
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">4</span>
 </pre></div>
 </div>
-<p>Atomic structure optimization adds the following settings.</p>
+<p>Geometry optimization adds the following settings.</p>
 <ul class="simple">
 <li><p>Opt</p>
 <ul>
@@ -1496,12 +1491,12 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 </ul>
 </li>
 </ul>
-<p><strong>Lattice Opt.</strong></p>
+<p><strong>Lattice Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1603,12 +1598,12 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 </ul>
 </li>
 </ul>
-<p><strong>Electron Band Structure</strong></p>
+<p><strong>Electronic Band Structure</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1711,12 +1706,12 @@ lattice vectors computed from <code class="docutils literal notranslate"><span c
 </ul>
 </li>
 </ul>
-<p><strong>Electron DOS</strong></p>
+<p><strong>Density of States</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1793,12 +1788,12 @@ zone in the density of states calculation.</p></li>
 </ul>
 </li>
 </ul>
-<p><strong>Energy Barrier (NEB)</strong></p>
+<p><strong>NEB (Nudged Elastic Band)</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1863,7 +1858,7 @@ zone in the density of states calculation.</p></li>
 <span class="n">scf</span><span class="o">.</span><span class="n">Mixing</span><span class="o">.</span><span class="n">StartPulay</span> <span class="mi">6</span>
 <span class="n">scf</span><span class="o">.</span><span class="n">Electric</span><span class="o">.</span><span class="n">Field</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">0</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">NEB</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Number</span><span class="o">.</span><span class="n">Images</span> <span class="mi">10</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Number</span><span class="o">.</span><span class="n">Images</span> <span class="mi">3</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Spring</span><span class="o">.</span><span class="n">Const</span> <span class="mf">0.1</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.01</span>
@@ -1883,8 +1878,8 @@ reactant.</p></li>
 <li><p>Parameters at the end of the file</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Type</span></code> must be <code class="docutils literal notranslate"><span class="pre">NEB</span></code> for an NEB calculation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Number.Images</span></code> sets the number of images along the energy path, excluding
-the two endpoint structures (reactant and product). The default is <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Number.Images</span></code> counts only the intermediate images. Quloud’s default of five images includes both
+endpoints, so Quloud writes <code class="docutils literal notranslate"><span class="pre">3</span></code> to the OpenMX input file.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Spring.Const</span></code> sets the spring constant. The default is <code class="docutils literal notranslate"><span class="pre">0.1</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.maxIter</span></code> sets the maximum number of energy path optimization iterations. The
 default is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
@@ -1903,7 +1898,7 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -2002,7 +1997,7 @@ Quloud leaves initial velocities unspecified by default.</p></li>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -2180,17 +2175,17 @@ in electron density.</p>
 </section>
 <section id="quloudjob-band">
 <h4><span class="section-number">13.3.2.14. </span>QuloudJob.Band<a class="headerlink" href="#quloudjob-band" title="Link to this heading"></a></h4>
-<p>Electron Band Structure generates this band dispersion data file when <code class="docutils literal notranslate"><span class="pre">Band.Nkpath</span></code> is at
-least 0 and <code class="docutils literal notranslate"><span class="pre">scf.EigenvalueSolver=Band</span></code>.</p>
+<p>For Electronic Band Structure, OpenMX writes the band dispersion to this file when
+<code class="docutils literal notranslate"><span class="pre">scf.EigenvalueSolver=Band</span></code>, <code class="docutils literal notranslate"><span class="pre">Band.dispersion</span></code> is on and <code class="docutils literal notranslate"><span class="pre">Band.Nkpath</span></code> is greater than zero.</p>
 </section>
 <section id="quloudjob-dos-val">
 <h4><span class="section-number">13.3.2.15. </span>QuloudJob.Dos.val<a class="headerlink" href="#quloudjob-dos-val" title="Link to this heading"></a></h4>
-<p>For Electron DOS with <code class="docutils literal notranslate"><span class="pre">Dos.fileout=ON</span></code>, this file contains eigenvalues for calculating the
+<p>For Density of States with <code class="docutils literal notranslate"><span class="pre">Dos.fileout=ON</span></code>, this file contains eigenvalues for calculating the
 density of states.</p>
 </section>
 <section id="quloudjob-dos-vec">
 <h4><span class="section-number">13.3.2.16. </span>QuloudJob.Dos.vec<a class="headerlink" href="#quloudjob-dos-vec" title="Link to this heading"></a></h4>
-<p>For Electron DOS with <code class="docutils literal notranslate"><span class="pre">Dos.fileout=ON</span></code>, this file contains eigenvectors for calculating the
+<p>For Density of States with <code class="docutils literal notranslate"><span class="pre">Dos.fileout=ON</span></code>, this file contains eigenvectors for calculating the
 density of states.</p>
 </section>
 <section id="jx-log">
@@ -2247,7 +2242,7 @@ the initial potential held fixed to obtain suitable wavefunctions. The default i
 <li><p><code class="docutils literal notranslate"><span class="pre">OC</span></code> controls the output of wavefunctions, density and potential. The default is <code class="docutils literal notranslate"><span class="pre">2</span></code>
 (write density and potential only).</p></li>
 </ul>
-<p><strong>Atomic Structure Opt.</strong></p>
+<p><strong>Geometry Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">XCTYPE</span> <span class="n">GGA_PBE96</span> <span class="o">/</span>
 <span class="n">PSSET</span> <span class="n">FHI</span> <span class="o">/</span>
 <span class="n">NGRID</span> <span class="mi">36</span> <span class="mi">36</span> <span class="mi">36</span> <span class="o">/</span>
@@ -2264,13 +2259,13 @@ the initial potential held fixed to obtain suitable wavefunctions. The default i
 <span class="n">OC</span> <span class="mi">2</span> <span class="o">/</span>
 </pre></div>
 </div>
-<p>Atomic structure optimization adds the following settings.</p>
+<p>Geometry optimization adds the following settings.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">SWOPT</span></code> selects the geometry optimization algorithm.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ATOMOPT1</span></code> controls conjugate-gradient geometry optimization. The first number limits CG
 iterations. The second sets the force convergence criterion in Hartree/Bohr.</p></li>
 </ul>
-<p><strong>Lattice Opt.</strong></p>
+<p><strong>Lattice Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">XCTYPE</span> <span class="n">GGA_PBE96</span> <span class="o">/</span>
 <span class="n">PSSET</span> <span class="n">FHI</span> <span class="o">/</span>
 <span class="n">NGRID</span> <span class="mi">36</span> <span class="mi">36</span> <span class="mi">36</span> <span class="o">/</span>
@@ -2297,7 +2292,7 @@ iterations. The second sets the force convergence criterion in Hartree/Bohr.</p>
 structure, for example whether to keep lattice vector lengths equal along different
 directions.</p></li>
 </ul>
-<p><strong>Electron Band Structure</strong></p>
+<p><strong>Electronic Band Structure</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">XCTYPE</span> <span class="n">GGA_PBE96</span> <span class="o">/</span>
 <span class="n">PSSET</span> <span class="n">FHI</span> <span class="o">/</span>
 <span class="n">NGRID</span> <span class="mi">36</span> <span class="mi">36</span> <span class="mi">36</span> <span class="o">/</span>
@@ -2334,7 +2329,7 @@ each segment into five intervals.</p>
 </div>
 </li>
 </ul>
-<p><strong>Electron DOS</strong></p>
+<p><strong>Density of States</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">XCTYPE</span> <span class="n">GGA_PBE96</span> <span class="o">/</span>
 <span class="n">PSSET</span> <span class="n">FHI</span> <span class="o">/</span>
 <span class="n">NGRID</span> <span class="mi">36</span> <span class="mi">36</span> <span class="mi">36</span> <span class="o">/</span>
@@ -2380,8 +2375,8 @@ each segment into five intervals.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">MDSTEP</span></code> sets the number of MD steps. The default is <code class="docutils literal notranslate"><span class="pre">2000</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MDDT</span></code> sets the duration of one MD step. The default is 0.5 fs.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MDTEMP</span></code> sets the MD temperature. The default is 300 K.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MDNHC</span></code> sets the frequency when the Nosé–Hoover chain method controls the MD
-temperature. The default is 200 cm⁻¹.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MDNHC</span></code> sets the thermostat frequency for Nosé–Hoover chain temperature
+control in MD. The default is 200 cm⁻¹.</p></li>
 </ul>
 </section>
 <section id="rsdft-atom">
@@ -2444,13 +2439,13 @@ a Job created with BaTiO3 as the Material.</p>
 </section>
 <section id="band-json">
 <h4><span class="section-number">13.4.2.3. </span>band.json<a class="headerlink" href="#band-json" title="Link to this heading"></a></h4>
-<p>For Electron Band Structure, this file contains the data for the band plot. Entries such as
+<p>For Electronic Band Structure, this file contains the data for the band plot. Entries such as
 <code class="docutils literal notranslate"><span class="pre">Band</span> <span class="pre">#1</span></code> give energies in Hartree atomic units. The plot’s vertical axis shows these
 energies after subtracting the Fermi energy (<code class="docutils literal notranslate"><span class="pre">efermi</span></code>) on line 3 of the file.</p>
 </section>
 <section id="dos-json">
 <h4><span class="section-number">13.4.2.4. </span>dos.json<a class="headerlink" href="#dos-json" title="Link to this heading"></a></h4>
-<p>For Electron DOS, this file contains the electronic density of states results. The <code class="docutils literal notranslate"><span class="pre">x</span></code> field
+<p>For Density of States, this file contains the electronic density of states results. The <code class="docutils literal notranslate"><span class="pre">x</span></code> field
 gives the horizontal-axis energies in Hartree atomic units.</p>
 </section>
 <section id="info-dat">
@@ -2542,9 +2537,9 @@ primitive cell of diamond-structure Si requires a tilted box. Its dimensions are
 <li><p>a = 3.84 Å</p></li>
 <li><p>b = 3.84 Å</p></li>
 <li><p>c = 3.84 Å</p></li>
-<li><p>α (angle between a and b) = 60°</p></li>
-<li><p>β (angle between b and c) = 60°</p></li>
-<li><p>γ (angle between c and a) = 60°</p></li>
+<li><p>α (angle between b and c) = 60°</p></li>
+<li><p>β (angle between a and c) = 60°</p></li>
+<li><p>γ (angle between a and b) = 60°</p></li>
 </ul>
 </div></blockquote>
 <p>The input file expresses this cell as follows.</p>
@@ -2563,8 +2558,7 @@ primitive cell of diamond-structure Si requires a tilted box. Its dimensions are
 </ul>
 </div></blockquote>
 <p>For details, see the <a class="reference external" href="https://docs.lammps.org/create_box.html">LAMMPS documentation for create_box</a>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">Masses</span></code> section identifies the atomic species by mass number and assigns each a type
-number. In the example, 1 is Ba, 2 is Ti and 3 is O.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Masses</span></code> section lists each atom type number and the corresponding atomic weight. In the example, 1 is Ba, 2 is Ti and 3 is O.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">Atoms</span></code> section uses the type numbers from <code class="docutils literal notranslate"><span class="pre">Masses</span></code> and gives the coordinates of each
 atom.</p>
 </section>
@@ -2572,7 +2566,7 @@ atom.</p>
 <h4><span class="section-number">13.5.1.2. </span>in.QuloudJob<a class="headerlink" href="#in-quloudjob" title="Link to this heading"></a></h4>
 <p>This file configures geometry optimization or MD. The example shows the input for a Job
 created with BaTiO3 as the Material.</p>
-<p><strong>Atomic Structure Opt.</strong></p>
+<p><strong>Geometry Optimization</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#Generated by Quloud</span>
 <span class="n">units</span> <span class="n">metal</span>
 <span class="n">boundary</span> <span class="n">p</span> <span class="n">p</span> <span class="n">p</span>
@@ -2593,7 +2587,7 @@ created with BaTiO3 as the Material.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">units</span></code> selects the unit system. The <code class="docutils literal notranslate"><span class="pre">metal</span></code> setting uses the following units.</p>
 <ul>
-<li><p>Mass number in g/mol</p></li>
+<li><p>Molar mass in g/mol (numerically equal to the atomic weight)</p></li>
 <li><p>Distance in Å</p></li>
 <li><p>Time in ps</p></li>
 <li><p>Energy in eV</p></li>
@@ -2642,7 +2636,7 @@ optimization ends when any of the following occurs.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">write_data</span></code> names the output data file in text format. The default is
 <code class="docutils literal notranslate"><span class="pre">QuloudJob.out.lmp</span></code>.</p></li>
 </ul>
-<p><strong>Molecular Dynamics</strong></p>
+<p><strong>Classical MD</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#Generated by Quloud</span>
 <span class="n">units</span> <span class="n">metal</span>
 <span class="n">boundary</span> <span class="n">p</span> <span class="n">p</span> <span class="n">p</span>
@@ -2665,7 +2659,7 @@ optimization ends when any of the following occurs.</p>
 <span class="n">write_data</span> <span class="n">QuloudJob</span><span class="o">.</span><span class="n">out</span><span class="o">.</span><span class="n">lmp</span>
 </pre></div>
 </div>
-<p>Molecular dynamics changes or adds the following settings.</p>
+<p>Classical MD changes or adds the following settings.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> sets the temperature and velocity distribution. The example uses 300 K and a
 Gaussian distribution.</p></li>
@@ -2684,9 +2678,11 @@ simulation under <code class="docutils literal notranslate"><span class="pre">fi
 </section>
 <section id="id8">
 <h3><span class="section-number">13.5.2. </span>Output files<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="#input-and-output-files-registered-by-quloud">Input and output files registered by Quloud</a> at the end of this chapter for this engine’s output files.</p>
 </section>
 <section id="id9">
 <h3><span class="section-number">13.5.3. </span>Log<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>Open “Log” on the Job details screen to view the log. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
 </section>
 </section>
 <section id="flare">
@@ -2838,7 +2834,7 @@ describe angular information.</p></li>
 </ul>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> sets the maximum number of hyperparameter optimization iterations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">species</span></code> specifies the atomic species by mass number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">species</span></code> lists atomic numbers. In this example, Ba is 56, Ti is 22 and O is 8.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">stress_noise</span></code> sets the noise level for the probability distribution of stress.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">use_mapping</span></code> writes a coefficients file for LAMMPS when set to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">variance_type</span></code> uses the local energy variance to estimate error when set to
@@ -2869,13 +2865,12 @@ ESPRESSO settings for the current Job.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">number_of_steps</span></code> sets the cumulative MD step count. For a restart, enter a value
 greater than the step reached by the previous Job.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">output_name</span></code> sets the output file name.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">std_tolerance_factor</span></code> sets the error threshold that triggers a DFT calculation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std_tolerance_factor</span></code> determines when FLARE calls DFT. A call is triggered if the force uncertainty for any atom exceeds the threshold. A negative value sets the threshold to its absolute value.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">store_dft_output</span></code> specifies the parameters for saving DFT output.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">train_hyps</span></code> schedules hyperparameter optimization at the specified DFT
 calculations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">update_style</span></code> with the value <code class="docutils literal notranslate"><span class="pre">threshold</span></code> runs DFT and updates the model when all
-atoms exceed the error criterion.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">update_threshold</span></code> sets the error criterion for <code class="docutils literal notranslate"><span class="pre">update_style=threshold</span></code>.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">update_style</span></code> set to <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, FLARE uses each atom’s uncertainty to select atomic environments for training after a DFT calculation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_threshold</span></code> sets the uncertainty threshold for adding an atomic environment to the training set in this mode.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">wandb_log</span></code> can upload log data to a remote WandB server. Quloud does not use this
 feature.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">write_model</span></code> controls the amount written to logs and files. The recommended value
@@ -2899,9 +2894,11 @@ The default is 1 in each direction (original size).</p></li>
 </section>
 <section id="id11">
 <h3><span class="section-number">13.6.2. </span>Output files<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="#input-and-output-files-registered-by-quloud">Input and output files registered by Quloud</a> at the end of this chapter for this engine’s output files.</p>
 </section>
 <section id="id12">
 <h3><span class="section-number">13.6.3. </span>Log<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>Open “Log” on the Job details screen to view the log. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
 </section>
 </section>
 <section id="ase">
@@ -2960,6 +2957,7 @@ The default is 1 in each direction (original size).</p></li>
 </section>
 <section id="id15">
 <h3><span class="section-number">13.7.3. </span>Log<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>Open “Log” on the Job details screen to view the log. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
 </section>
 </section>
 <section id="sprkkr">
@@ -2968,7 +2966,7 @@ The default is 1 in each direction (original size).</p></li>
 <h3><span class="section-number">13.8.1. </span>Input files<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
 <section id="occupation-dat">
 <h4><span class="section-number">13.8.1.1. </span>occupation.dat<a class="headerlink" href="#occupation-dat" title="Link to this heading"></a></h4>
-<p>First-Principles SCF uses this file to identify the species at each site in the model and
+<p>Single-Point SCF uses this file to identify the species at each site in the model and
 their fractional occupancies.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"Ba"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
 <span class="p">{</span><span class="s2">"Ti"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
@@ -2980,17 +2978,12 @@ their fractional occupancies.</p>
 </section>
 <section id="quloudjob-pot">
 <h4><span class="section-number">13.8.1.2. </span>QuloudJob.pot<a class="headerlink" href="#quloudjob-pot" title="Link to this heading"></a></h4>
-<p>This file stores the potential from the preceding SCF calculation. To use that potential
-as input for the next calculation, follow these steps.</p>
-<blockquote>
-<div><ol class="arabic simple">
-<li><p>Prepare a dummy <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot</span></code> file and run First-Principles SCF.</p></li>
-<li><p>Use the resulting <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot_new</span></code> as the input file <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot</span></code> for the
-Exchange Coupling Parameters calculation.</p></li>
-</ol>
-</div></blockquote>
-<p><strong>First-Principles SCF</strong></p>
-<p>To run SCF, prepare a dummy potential file like the following one.</p>
+<p>Quloud generates the starting <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot</span></code> for Single-Point SCF from the
+Material. When you create an Exchange Coupling Parameters Job, select the
+preceding SCF Job. Quloud copies its <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot_new</span></code> to the new Job
+as <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot</span></code>.</p>
+<p><strong>Single-Point SCF</strong></p>
+<p>The following example shows a starting potential generated by Quloud.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">*******************************************************************************</span>
 <span class="n">HEADER</span>              <span class="n">SPR</span><span class="o">-</span><span class="n">KKR</span> <span class="n">potential</span> <span class="n">file</span><span class="p">,</span> <span class="n">created</span> <span class="n">at</span> <span class="mi">2025</span><span class="o">-</span><span class="mi">10</span><span class="o">-</span><span class="mi">24</span> <span class="mi">13</span><span class="p">:</span><span class="mi">18</span><span class="p">:</span><span class="mf">50.728285</span>
 <span class="o">*******************************************************************************</span>
@@ -3226,7 +3219,7 @@ vector.</p></li>
 </li>
 </ul>
 <p><strong>Exchange Coupling Parameters</strong></p>
-<p>Use the contents of <code class="docutils literal notranslate"><span class="pre">QuloudJob.pot_new</span></code> from the preceding SCF calculation as they are.</p>
+<p>Quloud uses the potential from the selected SCF Job without modifying its contents.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">*******************************************************************************</span>
 <span class="n">HEADER</span>    <span class="s1">'SPR-KKR dataset created by KKRSCF    '</span>
 <span class="o">*******************************************************************************</span>
@@ -3611,7 +3604,7 @@ after SCF.</p>
 </section>
 <section id="quloudjob-scf-inp">
 <h4><span class="section-number">13.8.1.3. </span>QuloudJob_SCF.inp<a class="headerlink" href="#quloudjob-scf-inp" title="Link to this heading"></a></h4>
-<p>This is the input file for First-Principles SCF.</p>
+<p>This is the input file for Single-Point SCF.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CONTROL</span>
     <span class="n">DATASET</span><span class="o">=</span><span class="n">QuloudJob</span>
     <span class="n">ADSI</span><span class="o">=</span><span class="n">SCF</span>
@@ -3770,9 +3763,11 @@ to <code class="docutils literal notranslate"><span class="pre">ALAT</span></cod
 </section>
 <section id="id17">
 <h3><span class="section-number">13.8.2. </span>Output files<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="#input-and-output-files-registered-by-quloud">Input and output files registered by Quloud</a> at the end of this chapter for this engine’s output files.</p>
 </section>
 <section id="id18">
 <h3><span class="section-number">13.8.3. </span>Log<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>Open “Log” on the Job details screen to view the log. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
 </section>
 </section>
 <section id="quloud-mag">
@@ -3781,14 +3776,14 @@ to <code class="docutils literal notranslate"><span class="pre">ALAT</span></cod
 <h3><span class="section-number">13.9.1. </span>Input files<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
 <section id="control-in">
 <h4><span class="section-number">13.9.1.1. </span>control.in<a class="headerlink" href="#control-in" title="Link to this heading"></a></h4>
-<p><strong>Monte Carlo (Quloud-Mag)</strong></p>
+<p><strong>Magnetic Monte Carlo</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span> <span class="mi">0</span>
 </pre></div>
 </div>
 <p>The left value selects the initial state. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> for Searching Equilibrium, <code class="docutils literal notranslate"><span class="pre">1</span></code> for
 Random Start or <code class="docutils literal notranslate"><span class="pre">2</span></code> to follow the <code class="docutils literal notranslate"><span class="pre">heis.in</span></code> input file.</p>
 <p>The right value selects the algorithm. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> for Metropolis or <code class="docutils literal notranslate"><span class="pre">1</span></code> for Heat Bath.</p>
-<p><strong>Micro-Magnetic Simulation (Quloud-Mag-LLG)</strong></p>
+<p><strong>LLG Dynamics</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">1</span> <span class="mi">0</span>
 <span class="mf">1E-9</span> <span class="mf">1E-13</span> <span class="mf">1E-7</span>
 </pre></div>
@@ -3799,7 +3794,7 @@ all in seconds.</p>
 </section>
 <section id="heis-in">
 <h4><span class="section-number">13.9.1.2. </span>heis.in<a class="headerlink" href="#heis-in" title="Link to this heading"></a></h4>
-<p>Monte Carlo (Quloud-Mag)</p>
+<p>Magnetic Monte Carlo</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">3.990377622196221</span> <span class="mf">3.990377622196221</span> <span class="mf">4.102653757520632</span> <span class="mi">90</span> <span class="mi">90</span> <span class="mi">90</span>
 <span class="mi">10</span> <span class="mi">10</span> <span class="mi">10</span>
 <span class="mi">4</span>
@@ -3916,7 +3911,7 @@ vector components.</p>
 </section>
 <section id="omp-in">
 <h4><span class="section-number">13.9.1.3. </span>omp.in<a class="headerlink" href="#omp-in" title="Link to this heading"></a></h4>
-<p>Monte Carlo (Quloud-Mag), Micro-Magnetic Simulation (Quloud-Mag-LLG)</p>
+<p>Magnetic Monte Carlo, LLG Dynamics</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">1</span> <span class="mi">1</span> <span class="mi">1</span>
 <span class="mi">0</span>
 </pre></div>
@@ -3926,7 +3921,7 @@ vector components.</p>
 </section>
 <section id="boundary-in">
 <h4><span class="section-number">13.9.1.4. </span>boundary.in<a class="headerlink" href="#boundary-in" title="Link to this heading"></a></h4>
-<p>Monte Carlo (Quloud-Mag)</p>
+<p>Magnetic Monte Carlo</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">1</span> <span class="mi">1</span> <span class="mi">1</span>
 </pre></div>
 </div>
@@ -3935,7 +3930,7 @@ boundaries.</p>
 </section>
 <section id="structure-in">
 <h4><span class="section-number">13.9.1.5. </span>structure.in<a class="headerlink" href="#structure-in" title="Link to this heading"></a></h4>
-<p>Micro-Magnetic Simulation (Quloud-Mag-LLG)</p>
+<p>LLG Dynamics</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">50</span> <span class="mi">50</span> <span class="mi">50</span> <span class="mf">10E-9</span> <span class="mf">10E-9</span> <span class="mf">10E-9</span>
 <span class="mi">1</span>
 <span class="mi">296</span> <span class="mi">99999</span> <span class="mi">100000</span>
@@ -3967,6 +3962,7 @@ direction.</p>
 </section>
 <section id="id20">
 <h3><span class="section-number">13.9.2. </span>Output files<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<p>See <a class="reference internal" href="#input-and-output-files-registered-by-quloud">Input and output files registered by Quloud</a> at the end of this chapter for this engine’s output files.</p>
 </section>
 <section id="id21">
 <h3><span class="section-number">13.9.3. </span>Log<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
@@ -4012,8 +4008,9 @@ which have no separate sections above.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Quloud also passes files internally, including <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code>, <code class="docutils literal notranslate"><span class="pre">parameters.json</span></code> and
-<code class="docutils literal notranslate"><span class="pre">sysinfo.json</span></code>. The tables omit these files because users are not meant to read them.</p>
+<p>The tables omit files used only for internal transfers, such as <code class="docutils literal notranslate"><span class="pre">parameters.json</span></code>
+and <code class="docutils literal notranslate"><span class="pre">sysinfo.json</span></code>. The SPRKKR tables list <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> with the role “Structure”.
+RSDFT uses this file for its input structure, but the RSDFT tables omit it.</p>
 <p>A dash (<code class="docutils literal notranslate"><span class="pre">-</span></code>) under “Contents” means no description is available.
 Use the file name and role to identify the file.</p>
 </div>

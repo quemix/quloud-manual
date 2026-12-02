@@ -4,7 +4,7 @@ Introduction
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.1 (checked on October 6, 2026).
+   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
 
 Use Quloud in your browser to run materials simulations, including first-principles
 and molecular dynamics calculations, and to store and compare results. Register
@@ -95,13 +95,12 @@ Terms
      - A single calculation run. A Job specifies the Material, the input parameters and the computing resources.
    * - Engine
      - The software that performs a calculation, such as Quantum ESPRESSO or OpenMX.
-       The field in "Create Job" is labeled "Engine".
+       Select it under "ENGINES" in the "Select Engine / Workflow" dialog.
    * - Workflow
-     - The sequence of steps a Job runs for a given engine and calculation type.
-       In "Create Job", select the engine under "Engine". Under "Workflow", choose
-       a calculation type such as Single-Point SCF (self-consistent field),
-       geometry optimization or electronic band structure. A single Job runs all
-       steps in sequence.
+     - The calculation type you select under "WORKFLOWS", such as "Single-Point SCF"
+       (self-consistent field), "Geometry Optimization" or "Electronic Band Structure".
+       Each engine and workflow combination defines one or more steps. A single Job
+       runs those steps in sequence.
    * - Property
      - A Job result you choose to save with a Material. You can organize Properties into groups for each Material.
    * - Points
@@ -115,9 +114,9 @@ The table lists the calculation capabilities that each engine supports.
 
 .. include:: _generated/engine_matrix.rst
 
-When you create a calculation Job, the fields are labeled "Engine" and
-"Workflow". **Only combinations with a predefined workflow are available.**
-See :doc:`specifications` for the list.
+**In "Create Job", you can select only the engine and workflow combinations
+that Quloud defines.** See the table in :doc:`specifications` for the
+available combinations.
 
 A workflow can run several steps in one Job. For example, the Quantum ESPRESSO
 "Electronic Band Structure" workflow runs "Single-Point SCF", then
@@ -148,7 +147,7 @@ See :doc:`calculation` to create a Job.
 
    * - Engine
      - Main uses
-     - What to prepare
+     - Before you start
    * - GROMACS
      - Geometry optimization and classical molecular dynamics for organic molecular systems
      - Quloud generates the force field, charges and topology from the input structure.

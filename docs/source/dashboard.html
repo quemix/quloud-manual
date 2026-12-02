@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5. ホーム画面</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -121,7 +121,7 @@
 </div>
 <section id="id2">
 <h2><span class="section-number">5.1. </span>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>サインインすると開く画面です。テナントにあるものを 4 つのタブで一覧します。</p>
+<p>サインインするとホーム画面が開きます。4 つのタブには、自分が参加するプロジェクトと、そこで閲覧できる Material・Job・Property が表示されます。</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 22.0%" />
@@ -147,8 +147,7 @@
 </tr>
 </tbody>
 </table>
-<p>いずれのタブも同じ作りで、一覧の上に検索と絞り込み、各行の右端に「⋮」の
-メニューがあります。</p>
+<p>どのタブでも、タブの右にある虫めがねを押すと検索・絞り込みの欄が開きます。各行の右端の「⋮」を押すと、その項目に対する操作を選べます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -157,7 +156,7 @@
 <section id="id3">
 <h2><span class="section-number">5.2. </span>プロジェクト<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <figure class="align-default" id="id9">
-<img alt="ホーム画面のプロジェクトのタブ。プロジェクト・マテリアル・ジョブ・プロパティの 4 つのタブが並び、右に検索アイコン、更新アイコン、「＋ 新規プロジェクト」ボタンがある。表には名前・説明・アクセス・マテリアル・ジョブ・更新日時・作成日時・作成者の列があり、1 件のプロジェクトが Private で表示されている。" src="../_images/dashboard_projects_tab.png" />
+<img alt="プロジェクトの一覧にアクセス区分、マテリアル数、ジョブ数の列が並ぶ。タブの右に虫めがねと更新のアイコンがあり、その右に「新規プロジェクト」がある。" src="../_images/dashboard_projects_tab.png" />
 <figcaption>
 <p><span class="caption-number">図 5.1 </span><span class="caption-text">ホーム画面（プロジェクトのタブ）</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
 </figcaption>
@@ -202,7 +201,7 @@
 <td><p>説明を表示します。</p></td>
 </tr>
 <tr class="row-odd"><td><p>編集</p></td>
-<td><p>名前・説明・共有するメンバーを変更します。共有するメンバーを変更できるのは管理ユーザー（Owner）だけです。</p></td>
+<td><p>名前と説明を変更します。管理ユーザー（Owner）は、共有するメンバーも変更できます。</p></td>
 </tr>
 <tr class="row-even"><td><p>削除</p></td>
 <td><p>プロジェクトと、このプロジェクトだけに属する Job・Material を削除します。ほかのプロジェクトにも属する Job・Material は残ります。</p></td>
@@ -251,7 +250,7 @@
 </tbody>
 </table>
 <figure class="align-default" id="id11">
-<img alt="ホーム画面のジョブのタブを検索で絞り込んだ状態。検索欄に Al-fcc と入力されており、その下に「1 / 109 件」と表示されている。表には名前・説明・ソフトウェア / 計算種別・状態・マテリアル・プロジェクト・更新日時・作成日時・作成者の列があり、1 件のジョブが Succeeded で表示されている。" src="../_images/dashboard_jobs_tab.png" />
+<img alt="ホーム画面の「ジョブ」タブで Al-fcc を検索した結果。検索欄の下に「1 / 217 件」と表示され、該当するジョブの状態は Succeeded。" src="../_images/dashboard_jobs_tab.png" />
 <figcaption>
 <p><span class="caption-number">図 5.3 </span><span class="caption-text">ホーム画面（ジョブのタブ、検索で絞り込んだ状態）</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
 </figcaption>
@@ -265,7 +264,7 @@
 <h2><span class="section-number">5.4. </span>検索と絞り込み<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>タブの右にある虫眼鏡を押すと、検索欄と「フィルター」が現れます。</p>
 <figure class="align-default" id="id12">
-<img alt="ホーム画面のマテリアルのタブで「フィルター」を開いた状態。種別（結晶 8 件・分子 2 件）、プロジェクト（サンプルプロジェクト 10 件）、作成者（山田 太郎 10 件）の 3 つのまとまりにチェックボックスが並び、右下に「条件をクリア」と「10 件を表示」のボタンがある。その下に絞り込み後の一覧が表示されている。" src="../_images/dashboard_filter_panel.png" />
+<img alt="「マテリアル」タブのフィルター。種別は結晶 60 件・分子 10 件。プロジェクトはサンプルプロジェクト 41 件・Quloud ハンズオン 1 件・ハンズオンセミナー 28 件。作成者は 1 人で 70 件。条件の下に「条件をクリア」と「70 件を表示」があり、その下に絞り込み前の一覧が並ぶ。" src="../_images/dashboard_filter_panel.png" />
 <figcaption>
 <p><span class="caption-number">図 5.4 </span><span class="caption-text">フィルターのパネル（マテリアルのタブ）</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
 </figcaption>
@@ -340,7 +339,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

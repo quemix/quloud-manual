@@ -49,8 +49,9 @@ For the calculation log, open "Log" on the Job details screen. See :doc:`runjob`
    For a manually edited Psi4 input file, "Run Job" updates only the ``set_num_threads(...)``
    and ``set_memory(...)`` lines
    to match the threads and memory for the run. Your other edits remain in the file.
-   Saving parameters in "Edit Job" regenerates the input file. Make your file edits after
-   saving the parameters.
+
+   **Saving parameters in "Edit Job" regenerates the input file, and your manual edits
+   are lost.** Make your file edits after you save the parameters.
 
 .. note::
 
@@ -85,7 +86,7 @@ This file specifies the SCF calculation. The example below shows the input for a
 with BaTiO3 as the Material.
 
 
-**Single-Point SCF, Electron Band Structure and Electron DOS**
+**Single-Point SCF, Electronic Band Structure and Density of States**
 
 ::
 
@@ -150,8 +151,9 @@ The input parameters have the following meanings.
     -   ``nat`` gives the total number of atoms in the model.
     -   ``ntyp`` gives the number of distinct atomic species in the model.
     -   ``ecutwfc`` sets the wavefunction energy cutoff in Ry.
-    -   ``ecutrho`` sets the energy cutoff for charge density and potential in Ry. The default
-        is four times ``ecutwfc``.
+    -   ``ecutrho`` sets the cutoff for charge density and potential in Ry. In the Quloud form, zero means unspecified.
+        If you leave both cutoffs unspecified, Quloud uses the highest recommended value among the selected pseudopotentials.
+        If you specify only ``ecutwfc``, Quloud sets ``ecutrho`` to four times that value.
     -   ``ibrav`` specifies the Bravais lattice. With the default value of ``0``, specify the
         lattice vectors explicitly in ``CELL_PARAMETERS``.
     -   ``tot_charge`` sets the total charge. Use ``0`` for a neutral model (the default),
@@ -160,8 +162,8 @@ The input parameters have the following meanings.
         ``'smearing'``.
     -   ``smearing`` specifies the smearing method. The default is ``'gauss'``.
     -   ``degauss`` sets the Gaussian smearing width in Ry. The default is ``0.01``.
-    -   ``nspin`` specifies whether to include spin-orbit coupling. The default is ``1``
-        (off).
+    -   For ``nspin``, ``1`` (the default) means no spin polarization and ``2`` means collinear spin polarization.
+        For noncollinear magnetism, Quloud sets both ``noncolin`` and ``lspinorb`` to true to include spin-orbit coupling.
 
 -   ``&electrons``
 
@@ -172,7 +174,7 @@ The input parameters have the following meanings.
     -   ``electron_maxstep`` sets the maximum number of SCF iterations. The default is
         ``100``.
 
--   ``ATOMIC_SPECIES`` lists the element symbol, mass number and pseudopotential file name.
+-   ``ATOMIC_SPECIES`` lists the element symbol, atomic weight and pseudopotential file name.
 
 -   ``ATOMIC_POSITIONS`` lists the atomic positions. By default, the coordinates are relative
     to the lattice vectors.
@@ -185,7 +187,7 @@ The input parameters have the following meanings.
     offset) by default.
 
 
-**Atomic Structure Opt.**
+**Geometry Optimization**
 
 ::
 
@@ -239,22 +241,20 @@ The input parameters have the following meanings.
     K_POINTS {automatic}
     4 4 4 0 0 0
 
-Atomic structure optimization changes or adds the following settings.
+Geometry optimization changes or adds the following settings.
 
 -   ``&control``
 
     -   ``calculation`` sets the calculation type. The default is ``'relax'``.
-    -   ``etot_conv_thr`` sets the energy-change threshold for geometry or lattice
-        optimization. The default is 0.00001 Ry.
-    -   ``forc_conv_thr`` sets the force-change threshold for optimization. The default is
-        0.0001 Ry/Bohr.
+    -   ``etot_conv_thr`` sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.
+    -   ``forc_conv_thr`` sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.
 
-    The calculation converges only when both changes fall below their respective thresholds.
+    Convergence requires both the energy and force criteria to be met.
 
-    -   ``nstep`` sets the number of optimization steps. The default is ``50``.
+    -   ``nstep`` limits the number of optimization steps. This example uses ``50``.
 
 
-**Lattice Opt.**
+**Lattice Optimization**
 
 ::
 
@@ -315,21 +315,15 @@ Lattice optimization changes or adds the following settings.
 -   ``&control``
 
     -   ``calculation`` sets the calculation type. The default is ``'vc-relax'``.
-    -   ``etot_conv_thr`` sets the energy-change threshold for geometry or lattice
-        optimization. The default is 0.00001 Ry.
-    -   ``forc_conv_thr`` sets the force-change threshold for optimization. The default is
-        0.0001 Ry/Bohr.
-
-    The calculation converges only when both changes fall below their respective thresholds.
-
-    -   ``nstep`` sets the number of optimization steps. The default is ``50``.
+    -   ``etot_conv_thr`` sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.
+    -   ``forc_conv_thr`` sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.
+    -   ``nstep`` limits the number of optimization steps. This example uses ``50``.
 
 -   ``&cell``
 
     -   ``press`` sets the target pressure on the model during lattice optimization. The
         default is 0.0 kbar.
-    -   ``press_conv_thr`` sets the pressure-change threshold for convergence during lattice
-        optimization. The default is 0.5 kbar.
+    -   ``press_conv_thr`` sets the pressure threshold for variable-cell relaxation (``vc-relax``). This example uses 0.5 kbar.
 
         Convergence also requires both the ``etot_conv_thr`` and ``forc_conv_thr`` criteria to
         be met.
@@ -343,7 +337,7 @@ This file uses the potential from the SCF calculation to calculate electronic ba
 electronic density of states. The examples use BaTiO3 as the Material.
 
 
-**Electron Band Structure**
+**Electronic Band Structure**
 
 ::
 
@@ -426,7 +420,7 @@ The following settings differ from ``QuloudJob.scf.in``.
     example, ``20`` after the first G gives 20 samples along G → X.
 
 
-**Electron DOS**
+**Density of States**
 
 ::
 
@@ -487,7 +481,7 @@ The following settings differ from ``QuloudJob.scf.in``.
 QuloudJob.bands.in
 ++++++++++++++++++++++++++++++
 
-This is the input file for an electronic band calculation (Electron Band Structure).
+This is the input file for an electronic band calculation (Electronic Band Structure).
 
 ::
 
@@ -512,7 +506,7 @@ The input parameters have the following meanings.
 QuloudJob.dos.in
 ++++++++++++++++++++++++++++++
 
-This is the input file for an electronic density of states calculation (Electron DOS).
+This is the input file for an electronic density of states calculation (Density of States).
 
 ::
 
@@ -639,10 +633,10 @@ The main input parameters are listed below.
 
 -   BEGIN_PATH_INPUT :math:`\sim` END_PATH_INPUT
 
-    -   ``num_of_images`` sets how many images to place between the initial and final
-        structures.
+    -   ``num_of_images`` counts all images, including the initial and final structures.
+        The default of five gives three intermediate images.
     -   ``nstep_path`` sets the maximum number of iterations.
-    -   ``path_thr`` sets the convergence threshold in Ry/bohr.
+    -   ``path_thr`` sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å.
 
 -   BEGIN_ENGINE_INPUT :math:`\sim` END_ENGINE_INPUT
 
@@ -852,13 +846,13 @@ QuloudJob.scf.out
 The file contains the following output.
 
 
-**Single-Point SCF, Electron Band Structure and Electron DOS**
+**Single-Point SCF, Electronic Band Structure and Density of States**
 
 -   The input read from ``QuloudJob.scf.in``.
 -   Total energy at each SCF step and its variation as the calculation converges.
 
 
-**Atomic Structure Opt.**
+**Geometry Optimization**
 
 -   The input read from ``QuloudJob.scf.in``.
 -   Total energy at each SCF step and its variation as the calculation converges.
@@ -866,7 +860,7 @@ The file contains the following output.
     with their variation as the calculation converges.
 
 
-**Lattice Opt.**
+**Lattice Optimization**
 
 -   The input read from ``QuloudJob.scf.in``.
 -   Total energy at each SCF step and its variation as the calculation converges.
@@ -881,13 +875,13 @@ QuloudJob.nscf.out
 The file contains the following output.
 
 
-**Electron Band Structure**
+**Electronic Band Structure**
 
 -   The input read from ``QuloudJob.nscf.in``.
 -   The energy at each k-point in the band calculation, in eV.
 
 
-**Electron DOS**
+**Density of States**
 
 -   The input read from ``QuloudJob.nscf.in``.
 -   The energy at each k-point in the density of states calculation, in eV.
@@ -897,7 +891,7 @@ The file contains the following output.
 QuloudJob.bands.out
 ++++++++++++++++++++++++++++++
 
-Use this file to check whether the Electron Band Structure Job finished.
+Use this file to check whether the Electronic Band Structure Job finished.
 
 
 ++++++++++++++++++++++++++++++
@@ -918,7 +912,7 @@ This file contains the data for plotting the electronic band structure.
 QuloudJob.dos.out
 ++++++++++++++++++++++++++++++
 
-Use this file to check whether the Electron DOS Job finished.
+Use this file to check whether the Density of States Job finished.
 
 
 ++++++++++++++++++++++++++++++
@@ -967,8 +961,8 @@ This file contains the X-Spectra calculation results.
 Log
 ##############################
 
-Quantum ESPRESSO writes very little to the log. Check the output files to follow the
-calculation.
+Quantum ESPRESSO writes very little to the log. To follow the calculation, check the
+``.out`` files, such as ``QuloudJob.scf.out``.
 
 
 ------------------------------
@@ -996,7 +990,7 @@ The following example shows a file created for a Job with BaTiO3 as its Material
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1058,7 +1052,9 @@ The input parameters have the following meanings.
 
 -   File Name
 
-    -   ``System.CurrrentDirectory`` specifies the output directory. The default is ``./``.
+    -   ``System.CurrentDirectory`` sets the output directory. Quloud Ver.7.0.3 writes
+        ``System.CurrrentDirectory``, which OpenMX ignores. The default ``./`` is used.
+        To specify a different directory, correct the keyword to ``System.CurrentDirectory``.
     -   ``System.Name`` specifies the output file name. The default is ``QuloudJob``.
     -   ``DATA.PATH`` specifies the path to the VPS and PAO directories. The default is
         ``/usr/local/rsdft/DFT_DATA19``.
@@ -1179,7 +1175,7 @@ The input parameters have the following meanings.
         0``.
 
 
-**Atomic Structure Opt.**
+**Geometry Optimization**
 
 ::
 
@@ -1187,7 +1183,7 @@ The input parameters have the following meanings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1253,7 +1249,7 @@ The input parameters have the following meanings.
     MD.Opt.StartDIIS 10
     MD.Opt.DIIS.History 4
 
-Atomic structure optimization adds the following settings.
+Geometry optimization adds the following settings.
 
 -   Opt
 
@@ -1272,7 +1268,7 @@ Atomic structure optimization adds the following settings.
         optimization. The default is ``4``.
 
 
-**Lattice Opt.**
+**Lattice Optimization**
 
 ::
 
@@ -1280,7 +1276,7 @@ Atomic structure optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1378,7 +1374,7 @@ Lattice optimization adds the following settings.
         optimization. The default is ``4``.
 
 
-**Electron Band Structure**
+**Electronic Band Structure**
 
 ::
 
@@ -1386,7 +1382,7 @@ Lattice optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1490,7 +1486,7 @@ An electronic band structure calculation adds the following settings.
         The last two letter labels name the starting and ending k-points.
 
 
-**Electron DOS**
+**Density of States**
 
 ::
 
@@ -1498,7 +1494,7 @@ An electronic band structure calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1573,7 +1569,7 @@ An electronic density of states calculation adds the following settings.
         zone in the density of states calculation.
 
 
-**Energy Barrier (NEB)**
+**NEB (Nudged Elastic Band)**
 
 ::
 
@@ -1581,7 +1577,7 @@ An electronic density of states calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1646,7 +1642,7 @@ An electronic density of states calculation adds the following settings.
     scf.Mixing.StartPulay 6 
     scf.Electric.Field 0 0 0 
     MD.Type NEB
-    MD.NEB.Number.Images 10
+    MD.NEB.Number.Images 3
     MD.NEB.Spring.Const 0.1
     MD.maxIter 100
     MD.Opt.criterion 0.01
@@ -1664,8 +1660,8 @@ An NEB energy barrier calculation adds the following settings.
 -   Parameters at the end of the file
 
     -   ``MD.Type`` must be ``NEB`` for an NEB calculation.
-    -   ``MD.NEB.Number.Images`` sets the number of images along the energy path, excluding
-        the two endpoint structures (reactant and product). The default is ``10``.
+    -   ``MD.NEB.Number.Images`` counts only the intermediate images. Quloud's default of five images includes both
+        endpoints, so Quloud writes ``3`` to the OpenMX input file.
     -   ``MD.NEB.Spring.Const`` sets the spring constant. The default is ``0.1``.
     -   ``MD.maxIter`` sets the maximum number of energy path optimization iterations. The
         default is ``100``.
@@ -1686,7 +1682,7 @@ An NEB energy barrier calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1789,7 +1785,7 @@ First-principles MD adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -2011,15 +2007,15 @@ in electron density.
 QuloudJob.Band
 ++++++++++++++++++++++++++++++
 
-Electron Band Structure generates this band dispersion data file when ``Band.Nkpath`` is at
-least 0 and ``scf.EigenvalueSolver=Band``.
+For Electronic Band Structure, OpenMX writes the band dispersion to this file when
+``scf.EigenvalueSolver=Band``, ``Band.dispersion`` is on and ``Band.Nkpath`` is greater than zero.
 
 
 ++++++++++++++++++++++++++++++
 QuloudJob.Dos.val
 ++++++++++++++++++++++++++++++
 
-For Electron DOS with ``Dos.fileout=ON``, this file contains eigenvalues for calculating the
+For Density of States with ``Dos.fileout=ON``, this file contains eigenvalues for calculating the
 density of states.
 
 
@@ -2027,7 +2023,7 @@ density of states.
 QuloudJob.Dos.vec
 ++++++++++++++++++++++++++++++
 
-For Electron DOS with ``Dos.fileout=ON``, this file contains eigenvectors for calculating the
+For Density of States with ``Dos.fileout=ON``, this file contains eigenvectors for calculating the
 density of states.
 
 
@@ -2102,7 +2098,7 @@ The input parameters have the following meanings.
     (write density and potential only).
 
 
-**Atomic Structure Opt.**
+**Geometry Optimization**
 
 ::
 
@@ -2121,14 +2117,14 @@ The input parameters have the following meanings.
     ATOMOPT1 100 0.000499865 /
     OC 2 /
 
-Atomic structure optimization adds the following settings.
+Geometry optimization adds the following settings.
 
 -   ``SWOPT`` selects the geometry optimization algorithm.
 -   ``ATOMOPT1`` controls conjugate-gradient geometry optimization. The first number limits CG
     iterations. The second sets the force convergence criterion in Hartree/Bohr.
 
 
-**Lattice Opt.**
+**Lattice Optimization**
 
 ::
 
@@ -2158,7 +2154,7 @@ Lattice optimization adds the following settings.
     directions.
 
 
-**Electron Band Structure**
+**Electronic Band Structure**
 
 ::
 
@@ -2199,7 +2195,7 @@ An electronic band structure calculation adds the following settings.
         KPTDIVNUM 5 5 5 5 5 5 5 5 5 5 5
 
 
-**Electron DOS**
+**Density of States**
 
 ::
 
@@ -2250,8 +2246,8 @@ First-principles MD changes or adds the following settings.
 -   ``MDSTEP`` sets the number of MD steps. The default is ``2000``.
 -   ``MDDT`` sets the duration of one MD step. The default is 0.5 fs.
 -   ``MDTEMP`` sets the MD temperature. The default is 300 K.
--   ``MDNHC`` sets the frequency when the Nosé–Hoover chain method controls the MD
-    temperature. The default is 200 cm⁻¹.
+-   ``MDNHC`` sets the thermostat frequency for Nosé–Hoover chain temperature
+    control in MD. The default is 200 cm⁻¹.
 
 
 ++++++++++++++++++++++++++++++
@@ -2328,7 +2324,7 @@ This file records the geometry optimization history.
 band.json
 ++++++++++++++++++++++++++++++
 
-For Electron Band Structure, this file contains the data for the band plot. Entries such as
+For Electronic Band Structure, this file contains the data for the band plot. Entries such as
 ``Band #1`` give energies in Hartree atomic units. The plot's vertical axis shows these
 energies after subtracting the Fermi energy (``efermi``) on line 3 of the file.
 
@@ -2337,7 +2333,7 @@ energies after subtracting the Fermi energy (``efermi``) on line 3 of the file.
 dos.json
 ++++++++++++++++++++++++++++++
 
-For Electron DOS, this file contains the electronic density of states results. The ``x`` field
+For Density of States, this file contains the electronic density of states results. The ``x`` field
 gives the horizontal-axis energies in Hartree atomic units.
 
 
@@ -2447,9 +2443,9 @@ primitive cell of diamond-structure Si requires a tilted box. Its dimensions are
     -   a = 3.84 Å
     -   b = 3.84 Å
     -   c = 3.84 Å
-    -   α (angle between a and b) = 60°
-    -   β (angle between b and c) = 60°
-    -   γ (angle between c and a) = 60°
+    -   α (angle between b and c) = 60°
+    -   β (angle between a and c) = 60°
+    -   γ (angle between a and b) = 60°
 
 The input file expresses this cell as follows.
 
@@ -2469,8 +2465,7 @@ The box dimensions and tilt factors satisfy the following relations.
 For details, see the `LAMMPS documentation for create_box
 <https://docs.lammps.org/create_box.html>`__.
 
-The ``Masses`` section identifies the atomic species by mass number and assigns each a type
-number. In the example, 1 is Ba, 2 is Ti and 3 is O.
+The ``Masses`` section lists each atom type number and the corresponding atomic weight. In the example, 1 is Ba, 2 is Ti and 3 is O.
 
 The ``Atoms`` section uses the type numbers from ``Masses`` and gives the coordinates of each
 atom.
@@ -2484,7 +2479,7 @@ This file configures geometry optimization or MD. The example shows the input fo
 created with BaTiO3 as the Material.
 
 
-**Atomic Structure Opt.**
+**Geometry Optimization**
 
 ::
 
@@ -2507,7 +2502,7 @@ The input parameters have the following meanings.
 
 -   ``units`` selects the unit system. The ``metal`` setting uses the following units.
 
-    -   Mass number in g/mol
+    -   Molar mass in g/mol (numerically equal to the atomic weight)
     -   Distance in Å
     -   Time in ps
     -   Energy in eV
@@ -2555,7 +2550,7 @@ The input parameters have the following meanings.
     ``QuloudJob.out.lmp``.
 
 
-**Molecular Dynamics**
+**Classical MD**
 
 ::
 
@@ -2580,7 +2575,7 @@ The input parameters have the following meanings.
     run 10000
     write_data QuloudJob.out.lmp
 
-Molecular dynamics changes or adds the following settings.
+Classical MD changes or adds the following settings.
 
 -   ``velocity`` sets the temperature and velocity distribution. The example uses 300 K and a
     Gaussian distribution.
@@ -2600,11 +2595,13 @@ Molecular dynamics changes or adds the following settings.
 Output files
 ##############################
 
+See `Input and output files registered by Quloud`_ at the end of this chapter for this engine's output files.
 
 ##############################
 Log
 ##############################
 
+Open "Log" on the Job details screen to view the log. See :doc:`runjob`.
 
 ------------------------------
 FLARE
@@ -2761,7 +2758,7 @@ The input parameters have the following meanings.
         -   ``sigma`` sets the variance.
 
     -   ``max_iterations`` sets the maximum number of hyperparameter optimization iterations.
-    -   ``species`` specifies the atomic species by mass number.
+    -   ``species`` lists atomic numbers. In this example, Ba is 56, Ti is 22 and O is 8.
     -   ``stress_noise`` sets the noise level for the probability distribution of stress.
     -   ``use_mapping`` writes a coefficients file for LAMMPS when set to ``true``.
     -   ``variance_type`` uses the local energy variance to estimate error when set to
@@ -2790,13 +2787,12 @@ The input parameters have the following meanings.
     -   ``number_of_steps`` sets the cumulative MD step count. For a restart, enter a value
         greater than the step reached by the previous Job.
     -   ``output_name`` sets the output file name.
-    -   ``std_tolerance_factor`` sets the error threshold that triggers a DFT calculation.
+    -   ``std_tolerance_factor`` determines when FLARE calls DFT. A call is triggered if the force uncertainty for any atom exceeds the threshold. A negative value sets the threshold to its absolute value.
     -   ``store_dft_output`` specifies the parameters for saving DFT output.
     -   ``train_hyps`` schedules hyperparameter optimization at the specified DFT
         calculations.
-    -   ``update_style`` with the value ``threshold`` runs DFT and updates the model when all
-        atoms exceed the error criterion.
-    -   ``update_threshold`` sets the error criterion for ``update_style=threshold``.
+    -   With ``update_style`` set to ``threshold``, FLARE uses each atom's uncertainty to select atomic environments for training after a DFT calculation.
+    -   ``update_threshold`` sets the uncertainty threshold for adding an atomic environment to the training set in this mode.
     -   ``wandb_log`` can upload log data to a remote WandB server. Quloud does not use this
         feature.
     -   ``write_model`` controls the amount written to logs and files. The recommended value
@@ -2818,11 +2814,13 @@ The input parameters have the following meanings.
 Output files
 ##############################
 
+See `Input and output files registered by Quloud`_ at the end of this chapter for this engine's output files.
 
 ##############################
 Log
 ##############################
 
+Open "Log" on the Job details screen to view the log. See :doc:`runjob`.
 
 ------------------------------
 ASE
@@ -2900,6 +2898,7 @@ This file contains the structural trajectory for an NEB calculation.
 Log
 ##############################
 
+Open "Log" on the Job details screen to view the log. See :doc:`runjob`.
 
 ------------------------------
 SPRKKR
@@ -2915,7 +2914,7 @@ Input files
 occupation.dat
 ++++++++++++++++++++++++++++++
 
-First-Principles SCF uses this file to identify the species at each site in the model and
+Single-Point SCF uses this file to identify the species at each site in the model and
 their fractional occupancies.
 
 ::
@@ -2931,18 +2930,15 @@ their fractional occupancies.
 QuloudJob.pot
 ++++++++++++++++++++++++++++++
 
-This file stores the potential from the preceding SCF calculation. To use that potential
-as input for the next calculation, follow these steps.
-
-    1. Prepare a dummy ``QuloudJob.pot`` file and run First-Principles SCF.
-
-    2. Use the resulting ``QuloudJob.pot_new`` as the input file ``QuloudJob.pot`` for the
-       Exchange Coupling Parameters calculation.
+Quloud generates the starting ``QuloudJob.pot`` for Single-Point SCF from the
+Material. When you create an Exchange Coupling Parameters Job, select the
+preceding SCF Job. Quloud copies its ``QuloudJob.pot_new`` to the new Job
+as ``QuloudJob.pot``.
 
 
-**First-Principles SCF**
+**Single-Point SCF**
 
-To run SCF, prepare a dummy potential file like the following one.
+The following example shows a starting potential generated by Quloud.
 
 ::
 
@@ -3174,7 +3170,7 @@ The input parameters have the following meanings.
 
 **Exchange Coupling Parameters**
 
-Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as they are.
+Quloud uses the potential from the selected SCF Job without modifying its contents.
 
 ::
 
@@ -3559,7 +3555,7 @@ The SCF calculation changes or adds the following settings.
 QuloudJob_SCF.inp
 ++++++++++++++++++++++++++++++
 
-This is the input file for First-Principles SCF.
+This is the input file for Single-Point SCF.
 
 ::
 
@@ -3718,11 +3714,13 @@ The input parameters have the following meanings.
 Output files
 ##############################
 
+See `Input and output files registered by Quloud`_ at the end of this chapter for this engine's output files.
 
 ##############################
 Log
 ##############################
 
+Open "Log" on the Job details screen to view the log. See :doc:`runjob`.
 
 ------------------------------
 Quloud-Mag
@@ -3739,7 +3737,7 @@ control.in
 ++++++++++++++++++++++++++++++
 
 
-**Monte Carlo (Quloud-Mag)**
+**Magnetic Monte Carlo**
 
 ::
 
@@ -3751,7 +3749,7 @@ Random Start or ``2`` to follow the ``heis.in`` input file.
 The right value selects the algorithm. Use ``0`` for Metropolis or ``1`` for Heat Bath.
 
 
-**Micro-Magnetic Simulation (Quloud-Mag-LLG)**
+**LLG Dynamics**
 
 ::
 
@@ -3768,7 +3766,7 @@ all in seconds.
 heis.in
 ++++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)
+Magnetic Monte Carlo
 
 ::
 
@@ -3908,7 +3906,7 @@ vector components.
 omp.in
 ++++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag), Micro-Magnetic Simulation (Quloud-Mag-LLG)
+Magnetic Monte Carlo, LLG Dynamics
 
 ::
 
@@ -3924,7 +3922,7 @@ On line 2, enter ``0`` to disable OpenMP lattice division or ``1`` to enable it.
 boundary.in
 ++++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)
+Magnetic Monte Carlo
 
 ::
 
@@ -3938,7 +3936,7 @@ boundaries.
 structure.in
 ++++++++++++++++++++++++++++++
 
-Micro-Magnetic Simulation (Quloud-Mag-LLG)
+LLG Dynamics
 
 ::
 
@@ -3984,6 +3982,7 @@ Line 13 sets the field direction.
 Output files
 ##############################
 
+See `Input and output files registered by Quloud`_ at the end of this chapter for this engine's output files.
 
 ##############################
 Log
@@ -4023,8 +4022,9 @@ The "Role" column identifies how each file is used.
 
 .. note::
 
-   Quloud also passes files internally, including ``rsdft.atom``, ``parameters.json`` and
-   ``sysinfo.json``. The tables omit these files because users are not meant to read them.
+   The tables omit files used only for internal transfers, such as ``parameters.json``
+   and ``sysinfo.json``. The SPRKKR tables list ``rsdft.atom`` with the role "Structure".
+   RSDFT uses this file for its input structure, but the RSDFT tables omit it.
 
    A dash (``-``) under "Contents" means no description is available.
    Use the file name and role to identify the file.

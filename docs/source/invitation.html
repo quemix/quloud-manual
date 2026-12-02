@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4. 新規ユーザーの招待</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -153,10 +153,16 @@
 <td><p>権限（Owner / Member）を変更します。</p></td>
 </tr>
 <tr class="row-even"><td><p>ユーザーを削除</p></td>
-<td><p>ユーザーを削除します。自分自身と、権限が Owner のユーザーは削除できません。</p></td>
+<td><p>削除するユーザーのデータを移管するかどうかを選びます。自分自身と Owner は削除できません。</p></td>
 </tr>
 </tbody>
 </table>
+<p>移管する場合は、移管先のユーザーを選びます。そのユーザーにプロジェクト、Material、Job が移ります。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>移管せずに削除すると、削除対象のユーザーが作成した Collabo プロジェクトは、ほかの参加者の一覧からも削除されます。
+計算データは削除されます。ポイント履歴に必要な Job の記録だけが、テナントに残る Owner のうち、アカウントの登録が最も早かった人に移管されます。この操作は取り消せません。</p>
+</div>
 <p>利用申込（<a class="reference internal" href="signup.html"><span class="doc">サインアップ</span></a> の章）とサインイン（<a class="reference internal" href="signin.html"><span class="doc">サインイン・サインアウト</span></a> の章）を終えた直後は、
 テナントのユーザーは本人のみです。ここに新規ユーザーを追加する方法を以下で説明します。</p>
 <div class="line-block">
@@ -259,7 +265,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

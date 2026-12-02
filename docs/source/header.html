@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>14. ヘッダーメニュー</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -132,7 +132,7 @@
 <p>画面の上端は全画面で共通です。左端のロゴを押すとホーム画面に戻ります。
 右端には 5 つのアイコンが並びます。</p>
 <figure class="align-default" id="id13">
-<img alt="画面上端のヘッダー。左に Quloud のロゴと version 7.0.0 の表示、右に丸に i・丸に疑問符・ボード・歯車・アカウントのアバターの 5 つのアイコンが並んでいる。" src="../_images/header_icons.png" />
+<img alt="画面上端のヘッダー。左に Quloud のロゴと version 7.0.3 の表示、右に丸に i・丸に疑問符・ボード・歯車・アカウントのアバターの 5 つのアイコンが並んでいる。" src="../_images/header_icons.png" />
 <figcaption>
 <p><span class="caption-number">図 14.1 </span><span class="caption-text">ヘッダー</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
 </figcaption>
@@ -264,9 +264,13 @@
 <li><p><strong>ポイント</strong> — テナントに残っているポイントです。0 以下になると赤く表示され、
 Job を実行できなくなります（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）</p></li>
 <li><p><strong>有効期限</strong> — 契約の終了日です</p></li>
-<li><p><strong>ストレージ</strong> — 使用中の容量と上限です。Job・Material・プロジェクトを削除すると、削除分が使用量に反映されます。
-Job の終了後は、その Job のファイル容量を集計して使用量を更新します。
-ファイルのアップロードや Material の作成による増加分は、1 日 1 回の集計で反映されます。</p></li>
+<li><p><strong>ストレージ</strong> — 使用中の容量と上限です。使用量は次のタイミングで更新されます。</p>
+<ul>
+<li><p>Job・Material・プロジェクトを削除すると、削除分が使用量から差し引かれます。</p></li>
+<li><p>Job が終了すると、その Job のファイル容量が集計されます。</p></li>
+<li><p>アップロードしたファイルや新しく作成した Material の容量は、1 日 1 回の集計で反映されます。</p></li>
+</ul>
+</li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -358,7 +362,7 @@ Job の終了後は、その Job のファイル容量を集計して使用量�
 </table>
 <p>「ジョブ使用」の行のうち、退会したユーザーの Job を引き継いだ分には、「理由」列に
 「（退会ユーザーの削除済みジョブ）」という注記が付きます。退会したユーザーの Job は、
-テナントに残っている最も古いオーナーへ引き継がれるためです。</p>
+テナントに残る Owner のうち、アカウントの登録が最も早かった人に移管されるためです。</p>
 <p><strong>ストレージのタブ</strong>には、Material・Job ごとの使用容量と最終利用日時が並びます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -447,7 +451,7 @@ Job の終了後は、その Job のファイル容量を集計して使用量�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

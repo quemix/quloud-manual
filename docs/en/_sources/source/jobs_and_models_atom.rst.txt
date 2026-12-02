@@ -15,9 +15,9 @@ Overview
 A Material is the atomic structure you use in a calculation. Choose one of
 three ways to register a structure in your Project.
 
-1. Search Materials Project for a crystal.
-2. Search PubChem for a molecule or select a polymer preset.
-3. Upload a structure file from your computer.
+1. Choose "Search in Crystal DB" to find a crystal in Materials Project.
+2. Choose "Search in Molecule DB" to search PubChem or select a polymer preset.
+3. Choose "File Upload" to upload a structure file from your computer.
 
 You can also edit a registered structure in the Modeler and save it as a new
 Material. See :doc:`modeling`.
@@ -27,7 +27,9 @@ Prerequisites
 ------------------------------
 
 - You must belong to the Project where you want to register the Material.
-- Your tenant must be able to create Materials. See :doc:`runjob` for usage restrictions.
+- Your tenant must not be restricted. A tenant is restricted when it has no
+  points left, has exceeded its storage limit or is outside its contract
+  period. See :doc:`runjob`.
 
 ------------------------------
 Procedure
@@ -176,12 +178,12 @@ Click "File Upload" to open the "Upload Files" dialog.
 
    Upload Files dialog
 
-Drag your files into the drop area, or click it to browse. You can select
-several files at once. Click "Upload".
-
 For a CIF, **each site must contain a single element with an occupancy of 1.**
 Quloud rejects files with partial occupancies or multiple elements at the same
 position.
+
+Drag your files into the drop area, or click it to browse. You can select
+several files at once. Click "Upload".
 
 .. list-table::
    :header-rows: 1
@@ -209,9 +211,10 @@ will see an error when you register the Material.
 Create a Job together with a Material from input files
 ######################################################
 
-To run a calculation with input files you have already prepared, choose the
-corresponding option under "Software" and upload the files. **Quloud creates
-both the Material and a Job that uses those files directly.**
+To calculate with input files you prepared yourself, instead of setting the
+conditions in "Create Job", choose the corresponding option under "Software"
+and upload the files. **Quloud creates both the Material and a Job that uses
+those files directly.**
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +249,8 @@ The Job starts with the status "Registered". To run it, see :doc:`runjob`.
 Notes
 ------------------------------
 
-- **A Material belongs to one Project at a time.** To use it in another Project,
-  choose "Move to another Project" on the Material details screen. See :doc:`jobdetail`.
-- If any Jobs use the Material, check the deletion conditions in :doc:`jobdetail`.
+- A Material can be linked to more than one Project. On the Material details screen,
+  "Move to another Project" replaces the link to the source Project with a link to the destination. See :doc:`jobdetail`.
+- If Jobs use the Material, the deletion dialog lists them. Review the list and confirm that you want to delete those Jobs too.
+  If you cannot view one of those Jobs from any Project you belong to, you cannot delete the Material. See :doc:`jobdetail`.
 - If Materials Project or PubChem does not respond to a search, try again later.

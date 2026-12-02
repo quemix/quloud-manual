@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>16. 変更履歴</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -278,7 +278,7 @@ Ver.7.0.2 と Ver.7.0.1 の各項もそれぞれ直前の版と比較し、Ver.7
 </li>
 <li><p>hybmd</p>
 <ul class="simple">
-<li><p>元素ごとの Core Width の既定値を、全元素共通の 1.88973 bohr（1 Å）から、元素と擬ポテンシャルの系統（BLPS・HQLPP）ごとの推奨値に変更（擬ポテンシャルのファイルを選ぶと、その系統の推奨値に合わせます）。以前の既定値では、Bader 電荷の元素への割り当てを誤り、電場ありの計算で補正力が正しく求まらないことがあった</p></li>
+<li><p>元素ごとの Core Width の既定値を、全元素共通の 1.88973 bohr（1 Å）から、元素と擬ポテンシャルの系統（BLPS・HQLPP）ごとの推奨値に変更（自分で値を入力していない元素では、擬ポテンシャルのファイルを選ぶと、その系統の推奨値が入ります）。以前の既定値では、Bader 電荷の元素への割り当てを誤り、電場ありの計算で補正力が正しく求まらないことがあった</p></li>
 <li><p>「Continue Job」で継続した Job で、原子の位置は引き継がれるが速度が引き継がれず、元の Job の開始時と同じ速度から計算し直していた問題を解消。あわせて、継続した Job の乱数シードは元の Job のシードに 1 を足した値にするよう変更（元の Job の乱数シードが 0 または空の場合は変更しない）</p></li>
 </ul>
 <div class="line-block">
@@ -1471,7 +1471,7 @@ Ver.7.0.2 と Ver.7.0.1 の各項もそれぞれ直前の版と比較し、Ver.7
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

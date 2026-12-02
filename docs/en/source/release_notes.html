@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T11:55:37+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>16. Release notes</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -103,7 +103,9 @@
 <p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
 The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
 The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
-preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
+preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.
+For Ver.6.1.2 and earlier, follow the link to the Japanese edition at the
+end of this page.</p>
 </div>
 <p><strong>Ver.7.0.3</strong></p>
 <div class="line-block">
@@ -221,7 +223,7 @@ preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
 </li>
 <li><p>Quantum ESPRESSO</p>
 <ul class="simple">
-<li><p>Added the “Effective Mass” workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. It runs on the Quloud server and typically takes seconds, sometimes more than ten. It uses no compute node and consumes no points.</p></li>
+<li><p>Added the “Effective Mass” workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. The calculation usually takes a few seconds to just over ten seconds on the Quloud server. It uses no compute node and consumes no points.</p></li>
 <li><p>Added the “Electrostatic Potential” workflow. Select a successful Single-Point SCF, Geometry Optimization or Lattice Optimization Job for the same Material. The calculation outputs the sum of the local ionic and Hartree potentials. The result card plots averages over planes perpendicular to each lattice axis. The three-dimensional values are available in a cube file.</p></li>
 <li><p>Fixed an issue where “Input” on the Job details screen showed the default NSCF k-grid for Jobs such as DOS and PDOS using “Hybrid (HSE06)”. These calculations used the SCF k-grid.</p></li>
 <li><p>Fixed an issue where Electronic Band Structure results had no band plot if the input specified tot_magnetization or if SCF used fixed occupations without smearing.</p></li>
@@ -274,7 +276,7 @@ preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
 </li>
 <li><p>HybMD</p>
 <ul class="simple">
-<li><p>Changed the default core width from 1.88973 bohr (1 Å) for all elements to the recommended value for each element and pseudopotential family (BLPS or HQLPP). Selecting a pseudopotential file sets the default for that family. The old default could assign Bader charges to the wrong elements and produce incorrect force corrections in calculations with an electric field.</p></li>
+<li><p>Changed the default “Core Width” from 1.88973 bohr (1 Å) for all elements to the recommended value for each element and pseudopotential family (BLPS or HQLPP). When you select a pseudopotential file, the form uses the recommendation for that family unless you have entered your own value. The old default could assign Bader charges to the wrong elements and produce incorrect force corrections in calculations with an electric field.</p></li>
 <li><p>Fixed an issue where “Continue Job” carried over atom positions but restarted the calculation with the original Job’s initial velocities. A continuation now also adds one to the original random seed unless it is zero or blank.</p></li>
 </ul>
 <div class="line-block">
@@ -391,7 +393,7 @@ preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
 </li>
 <li><p>RadonPy</p>
 <ul class="simple">
-<li><p>Added the option to select the “Solubility Parameter” workflow for up to 31 polymer chains.</p></li>
+<li><p>The “Solubility Parameter” workflow is now available for systems with up to 31 polymer chains.</p></li>
 <li><p>Fixed an issue where the Polymer Equilibration MD result card could show only the density or no values at all.</p></li>
 <li><p>Fixed an issue where the property calculation in step 3 could fail immediately in the CPU category for Jobs with a large target atom count and many polymer chains.</p></li>
 <li><p>Fixed an issue where a glass transition temperature calculation could report a value outside the cooling range. It now reports that the temperature could not be determined in that case. Also fixed an error that could occur during analysis after the calculation finished.</p></li>
@@ -473,7 +475,7 @@ preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
 <li><p>Changed the exchange-correlation options to make “Hybrid (HSE06)” available again after it was unavailable in Ver.7.0.0. See the Specifications chapter for supported workflows and conditions. Also fixed an issue where selecting GGA-PBEsol ran the calculation with GGA-PBE.</p></li>
 <li><p>Changed the result code and message on the Job details screen to identify a failure to converge in NEB, the phonon step of Phonon Band Dispersion or Phonon DOS, and X-ray Absorption Spectrum (XSpectra). Previously, the results reported an abnormal termination without a reason. The Job status stays “Failed”.</p></li>
 <li><p>Fixed an issue where Phonon Band Dispersion and Phonon DOS results omitted the time for step 4 (matdyn), and Density of States results omitted the time for the DOS step.</p></li>
-<li><p>Fixed an issue where you could select a different Material with the same atomic positions as the initial structure and create a NEB Job. The Job then failed when run. The form now shows an error when you create the Job or save changes in “Edit Job”.</p></li>
+<li><p>The NEB form now checks the final structure when you create a Job or save changes in “Edit Job”. If the final Material has the same atomic positions as the initial structure, the form reports an error. Previously, you could save a different Material with identical positions as the final structure, and the Job would fail at run time.</p></li>
 <li><p>Fixed an issue where creating a Quantum ESPRESSO Job failed without explanation if the structure file could not be read as a crystal, for example for a molecular Material. The form now explains why creation failed.</p></li>
 </ul>
 <div class="line-block">
@@ -786,8 +788,7 @@ preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
 </div>
 </li>
 </ul>
-<p>For release notes for Ver.6.1.2 and earlier, see the
-<a class="reference external" href="../../source/release_notes.html">Japanese edition</a>.</p>
+<p>See the <a class="reference external" href="../../source/release_notes.html">Japanese edition</a> for release notes through Ver.6.1.2.</p>
 </section>
 
 

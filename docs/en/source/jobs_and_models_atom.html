@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T11:14:35+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>6. Registering a Material</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -129,9 +129,9 @@
 <p>A Material is the atomic structure you use in a calculation. Choose one of
 three ways to register a structure in your Project.</p>
 <ol class="arabic simple">
-<li><p>Search Materials Project for a crystal.</p></li>
-<li><p>Search PubChem for a molecule or select a polymer preset.</p></li>
-<li><p>Upload a structure file from your computer.</p></li>
+<li><p>Choose “Search in Crystal DB” to find a crystal in Materials Project.</p></li>
+<li><p>Choose “Search in Molecule DB” to search PubChem or select a polymer preset.</p></li>
+<li><p>Choose “File Upload” to upload a structure file from your computer.</p></li>
 </ol>
 <p>You can also edit a registered structure in the Modeler and save it as a new
 Material. See <a class="reference internal" href="modeling.html"><span class="doc">Modeling</span></a>.</p>
@@ -140,7 +140,9 @@ Material. See <a class="reference internal" href="modeling.html"><span class="do
 <h2><span class="section-number">6.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>You must belong to the Project where you want to register the Material.</p></li>
-<li><p>Your tenant must be able to create Materials. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a> for usage restrictions.</p></li>
+<li><p>Your tenant must not be restricted. A tenant is restricted when it has no
+points left, has exceeded its storage limit or is outside its contract
+period. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></li>
 </ul>
 </section>
 <section id="procedure">
@@ -301,11 +303,11 @@ Compare the SMILES strings and atom counts, select a row and click “Select”.
 <p><span class="caption-number">Fig. 6.6 </span><span class="caption-text">Upload Files dialog</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>Drag your files into the drop area, or click it to browse. You can select
-several files at once. Click “Upload”.</p>
 <p>For a CIF, <strong>each site must contain a single element with an occupancy of 1.</strong>
 Quloud rejects files with partial occupancies or multiple elements at the same
 position.</p>
+<p>Drag your files into the drop area, or click it to browse. You can select
+several files at once. Click “Upload”.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 30.0%" />
@@ -341,9 +343,10 @@ position.</p>
 will see an error when you register the Material.</p>
 <section id="create-a-job-together-with-a-material-from-input-files">
 <h3><span class="section-number">6.6.1. </span>Create a Job together with a Material from input files<a class="headerlink" href="#create-a-job-together-with-a-material-from-input-files" title="Link to this heading"></a></h3>
-<p>To run a calculation with input files you have already prepared, choose the
-corresponding option under “Software” and upload the files. <strong>Quloud creates
-both the Material and a Job that uses those files directly.</strong></p>
+<p>To calculate with input files you prepared yourself, instead of setting the
+conditions in “Create Job”, choose the corresponding option under “Software”
+and upload the files. <strong>Quloud creates both the Material and a Job that uses
+those files directly.</strong></p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40.0%" />
@@ -390,9 +393,10 @@ reports an error if a required file is missing or its contents are invalid.</p>
 <section id="notes">
 <h2><span class="section-number">6.7. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>A Material belongs to one Project at a time.</strong> To use it in another Project,
-choose “Move to another Project” on the Material details screen. See <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
-<li><p>If any Jobs use the Material, check the deletion conditions in <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
+<li><p>A Material can be linked to more than one Project. On the Material details screen,
+“Move to another Project” replaces the link to the source Project with a link to the destination. See <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
+<li><p>If Jobs use the Material, the deletion dialog lists them. Review the list and confirm that you want to delete those Jobs too.
+If you cannot view one of those Jobs from any Project you belong to, you cannot delete the Material. See <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
 <li><p>If Materials Project or PubChem does not respond to a search, try again later.</p></li>
 </ul>
 </section>

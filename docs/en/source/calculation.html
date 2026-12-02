@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T12:03:28+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>9. Creating calculation Jobs</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -313,9 +313,9 @@ Job in “Select Band Structure Result” in step 1.</p></li>
 <li><p>For “Electrostatic Potential” (Quantum ESPRESSO), choose a single-point SCF,
 geometry optimization or lattice optimization Job in “Select SCF Result” in step 1.</p></li>
 </ul>
-<p>For effective mass and electrostatic potential, choose a Quantum ESPRESSO Job
-for the same Material in the same Project. The Job must have finished
-successfully and still have the required output. Neither workflow has
+<p>For effective mass and electrostatic potential, the list shows Quantum ESPRESSO Jobs
+for the same Material in the same Project. Choose a Job that finished successfully
+and still has the required output. Neither workflow has
 parameters to set in step 2.</p>
 <figure class="align-default" id="id130">
 <img alt="In the Effective Mass form for Quantum ESPRESSO, Step 1 is Select Band Structure Result and Step 2 is Effective Mass. Four electronic band structure Jobs have radio buttons and columns for Job Name, Workflow and Finished." src="../_images/calculation_select_band_job.png" />
@@ -336,8 +336,8 @@ that saved Material in the NEB form. See <a class="reference internal" href="vis
 </section>
 <section id="using-the-new-engines">
 <h3><span class="section-number">9.3.3. </span>Using the new engines<a class="headerlink" href="#using-the-new-engines" title="Link to this heading"></a></h3>
-<p>The following engines have specific requirements for the Material or the
-inputs you supply when creating a Job.</p>
+<p>GROMACS, HybMD, RadonPy and Psi4 were added in Ver.7.0. They have specific
+requirements for the Material or the inputs you supply when creating a Job.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 18.0%" />
@@ -358,10 +358,10 @@ molecules, enter the charge for each species in “Net Charge per Species”.
 See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HybMD</p></td>
-<td><p>Under “Pseudopotential”, select a file and set the core width for each
-element. Selecting a file fills in the recommended width for the element
-and file family (BLPS or HQLPP). If you change an element’s core width
-yourself, selecting another file preserves your value.</p></td>
+<td><p>Under “Per-element Pseudopotential / Core Width”, select a pseudopotential file for each element.
+The element’s “Core Width” field shows the recommendation for the element and
+file family (BLPS or HQLPP). If you enter your own value, it is kept when you
+select another file.</p></td>
 </tr>
 <tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>RadonPy is available only for Materials with a SMILES string. The form
@@ -460,16 +460,16 @@ headings, “Physical Model”, “Experimental Parameters” and “Instrument 
 <p class="admonition-title">Note</p>
 <p>Two parameters in the tables have dedicated editors.</p>
 <ul class="simple">
-<li><p>“Temperature Schedule” appears for LAMMPS molecular dynamics with the
+<li><p><strong>“Temperature Schedule”</strong> appears for LAMMPS molecular dynamics with the
 “NVT (canonical)” or “NPT (isothermal-isobaric)” ensemble. In each row,
 set the temperature, pressure (NPT only) and number of steps. Click
 “Add row” to add a row or use the button on the right to remove one.
 <strong>The last row sets the temperature, pressure (for NPT) and number of
 steps for the production MD run, including measurements.</strong> Each earlier
 row sets the number of steps over which the system moves to the values
-in the next row. With “NVE (microcanonical)”, the schedule is hidden.
-Enter one temperature and one step count as before.</p></li>
-<li><p>“Site Occupancy” appears for SPRKKR single-point SCF. For each atomic
+in the next row. With “NVE (microcanonical)”, the schedule is hidden, and you enter a single
+temperature and step count instead.</p></li>
+<li><p><strong>“Site Occupancy”</strong> appears for SPRKKR single-point SCF. For each atomic
 site, edit the elements and their occupancies in the table. Open the
 periodic table with the button at the top right to add elements. You
 can also remove elements you have added. <strong>Occupancies at each site

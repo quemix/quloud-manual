@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. モデリング</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -128,11 +128,11 @@
 </div>
 <section id="id2">
 <h2><span class="section-number">8.1. </span>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>モデラーは、登録済みの Material の原子構造を加工して**別の Material を作る**画面です。
+<p>モデラーは、登録済みの Material の原子構造を加工して<strong>別の Material を作る</strong>画面です。
 スーパーセルの作成、表面（スラブ）の切り出し、原子の置換・削除、分子や結晶の追加などが
 行えます。</p>
-<p>モデラーは**別のタブで開きます。** 加工した結果は「保存」で Material として登録され、
-元の Material はそのまま残ります（上書きも選べます）。</p>
+<p>モデラーは<strong>別のタブで開きます。</strong> 「保存」の既定では加工した構造を新しい Material として登録します。
+「上書き」を選べる条件は、この章の「4. 保存する」をご覧ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -142,7 +142,7 @@
 <h2><span class="section-number">8.2. </span>前提<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>加工したい Material が登録されていること（<a class="reference internal" href="jobs_and_models_atom.html"><span class="doc">Material の登録</span></a> の章）</p></li>
-<li><p>テナントが利用制限中でないこと（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）</p></li>
+<li><p>テナントが利用制限中でないこと。制限中は画面上部に「このテナントは利用制限中です」と表示されます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -198,12 +198,6 @@
 <tr class="row-even"><td><p>原子座標</p></td>
 <td><p>原子ごとの座標を数値で編集します。</p></td>
 </tr>
-<tr class="row-odd"><td><p>スピン</p></td>
-<td><p>元素ごと・原子ごとの初期スピンを指定します。</p></td>
-</tr>
-<tr class="row-even"><td><p>拘束条件</p></td>
-<td><p>元素ごと・原子ごとに、動かさない方向（x / y / z）を指定します。</p></td>
-</tr>
 <tr class="row-odd"><td><p>セル変換</p></td>
 <td><p>プリミティブセルと慣用セルを切り替えます。</p></td>
 </tr>
@@ -232,7 +226,7 @@
 <p><span class="caption-number">図 8.2 </span><span class="caption-text">スーパーセル</span><a class="headerlink" href="#id15" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>a・b・c に**単位セルに対する倍率**を入れて「スーパーセルを適用」を押します。
+<p>a・b・c に<strong>単位セルに対する倍率</strong>を入れて「スーパーセルを適用」を押します。
 最初は読み込んだ構造そのものが単位セルで、a・b・c にはいずれも 1 が入っています。</p>
 <p>原子の追加・削除・置換や格子パラメータの変更など、構造に手を加えると、<strong>その時点の
 構造が新しい単位セル</strong>になり、a・b・c の表示は 1 に戻ります。そこから改めて倍率を
@@ -261,8 +255,7 @@
 </section>
 <section id="id9">
 <h4><span class="section-number">8.3.2.3. </span>原子を個別に操作する<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
-<p>3D ビューで原子を右クリックすると、「移動」「削除」「置換」のメニューが出ます。
-複数の原子にまとめて適用することもできます。</p>
+<p>3D ビューで編集する原子を右クリックし、「移動」「削除」「置換」のいずれかを選びます。ほかの原子も編集する場合は、その原子を右クリックして操作を繰り返します。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -284,7 +277,7 @@
 </section>
 <section id="id11">
 <h3><span class="section-number">8.3.4. </span>4. 保存する<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p>左上の保存アイコンを押すと「モデルを保存」ダイアログが開きます。</p>
+<p>右パネルのツールバーの左端にある保存アイコンを押すと、「モデルを保存」が開きます。</p>
 <figure class="align-default" id="id18">
 <img alt="「モデルを保存」ダイアログ。名前（必須、もとのマテリアル名が入っている）、説明、上書きのチェックボックスが縦に並び、下部に「キャンセル」と緑色の「保存」ボタンがある。" src="../_images/modeling_save_dialog.png" />
 <figcaption>
@@ -315,6 +308,9 @@
 </tr>
 </tbody>
 </table>
+<p>構造を一度でも編集すると、その変更が編集履歴に残っている間は「上書き」を選べません。
+もとの Material を使う Job がある場合や、界面の構造を開いた場合も「上書き」は無効です。</p>
+<p>分子追加モードやセル追加モードで開いた場合と、上書き先の Material がない場合は、チェック欄自体が表示されません。</p>
 <p>「保存」を押すと確認のメッセージが出ます。「OK」で保存され、
 <strong>モデラーのタブは閉じ、元のタブが保存先の Material 詳細画面に切り替わります。</strong>
 上書きで保存するときに構造ファイルへ変換できなかった場合は、エラーが表示されて
@@ -329,17 +325,17 @@
 </section>
 <section id="id12">
 <h2><span class="section-number">8.4. </span>原子ごとの拘束条件・初期スピン<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
-<p>同じモデラーは、計算 Job の入力を指定する画面としても使われます。
-「ジョブ作成」フォームの「拘束条件を設定」「初期スピンを設定」を押すと、
-モデラーが別のタブで開きます（<a class="reference internal" href="calculation.html"><span class="doc">計算 Job の登録</span></a> の章）。</p>
+<p>モデラーでは、Job に使う拘束条件や初期スピンも準備できます。
+「拘束条件」と「スピン」のパネルは、Job の入力を指定するときだけ使います。
+「ジョブ作成」で「拘束条件を設定」「初期スピンを設定」「拘束条件・初期スピンを設定」のいずれかを押すと、モデラーが別のタブで開きます（<a class="reference internal" href="calculation.html"><span class="doc">計算 Job の登録</span></a> の章）。</p>
 <figure class="align-default" id="id19">
-<img alt="サイトプロパティ設定の画面。右のパネルに「スピン」と「拘束条件」だけが表示され、それぞれ元素ごとの表と原子ごとの表に分かれている。スピンは数値入力、拘束条件は固定・x・y・z のチェックボックスになっている。左上のアイコンは保存と設定の 2 つだけで、元に戻す・やり直すは無い。" src="../_images/modeling_site_property.png" />
+<img alt="右パネルに「スピン」と「拘束条件」があり、元素ごと・原子ごとに設定できる。スピンには数値入力欄、拘束条件には固定・x・y・z のチェック欄がある。パネル上部のツールバーには保存と設定のアイコンがある。" src="../_images/modeling_site_property.png" />
 <figcaption>
 <p><span class="caption-number">図 8.6 </span><span class="caption-text">サイトプロパティ設定</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
-<li><p>表示されるのは「スピン」と「拘束条件」だけです。構造は変えられません</p></li>
+<li><p>選んだ Job に応じて、拘束条件と初期スピンの一方または両方を設定します。元素ごと、または原子ごとに、固定する方向（x / y / z）や初期スピンを指定します。構造は変えられません</p></li>
 <li><p>保存アイコンは「保存して戻る」です。<strong>Material は作られません。</strong>
 指定した内容がジョブ作成フォームに戻り、その Job の入力になります</p></li>
 </ul>
@@ -372,7 +368,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

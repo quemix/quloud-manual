@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T12:03:28+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10. Running calculation Jobs</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -142,7 +142,7 @@ and consumes no points.</p>
 <p class="admonition-title">Note</p>
 <p>In Ver.6.1.2, you entered the MPI process count, thread count, node count
 and time limit as numbers. In Ver.7.0, select a configuration from the
-cards or tables. The dialog displays the hourly point rate and the estimated
+cards or tables. The dialog displays the point rate and the estimated
 points for your time limit. To enter values directly, click “Open Advanced Settings”.</p>
 </div>
 </section>
@@ -169,8 +169,8 @@ at the top right of the Job details screen.</p>
 <p><span class="caption-number">Fig. 10.1 </span><span class="caption-text">Job details before a run</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>You can also open the run dialog by selecting “Run” from the three-dot menu
-(⋮) at the right end of the Job’s row.</p>
+<p>You can also open the run dialog from the Job list. Open the three-dot menu (⋮) at
+the right end of the Job’s row and select “Run”.</p>
 </section>
 <section id="select-compute-resources">
 <h3><span class="section-number">10.3.2. </span>2. Select compute resources<a class="headerlink" href="#select-compute-resources" title="Link to this heading"></a></h3>
@@ -233,7 +233,7 @@ the two “High-end” configurations.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Selecting two or more nodes displays the placement options.</strong> “Cluster
+<p><strong>Selecting two or more nodes displays “Placement (2+ nodes)”.</strong> “Cluster
 (fastest)” places the nodes close together for faster communication.
 “Spread (availability priority)” prioritizes finding available nodes.</p>
 </section>
@@ -283,13 +283,17 @@ hover over it to see “This software does not support the GPU tier.”</p>
 <p>Some engines support only one GPU. The columns for other counts are
 disabled, and a note below the table lists the available count.</p>
 <p><strong>Psi4 and LAMMPS with a SevenNet, FairChem UMA or CHGNet interatomic
-potential run as a single process.</strong> In the CPU and HPC categories, the MPI
-process count is fixed at 1. The thread count sets the degree of parallelism.
-In simple settings, selecting a card sets the thread count to the vCPU
-count. If you change the thread count in advanced settings for a CPU Job,
+potential run as a single process.</strong> A note at the top of the CPU and HPC
+tabs explains this limit.</p>
+<ul class="simple">
+<li><p>In the CPU and HPC categories, the MPI process count is fixed at 1. The
+thread count sets the degree of parallelism.</p></li>
+<li><p>In simple settings, selecting a card sets the thread count to the vCPU count.</p></li>
+<li><p>In the CPU category, if you change the thread count in advanced settings,
 Quloud uses the instance with the fewest vCPUs that can supply both the
-threads and the memory requested. In the HPC category, you can select only
-one node. A note at the top of the CPU and HPC tabs explains these restrictions.</p>
+threads and the memory requested.</p></li>
+<li><p>In the HPC category, you can select only one node.</p></li>
+</ul>
 </section>
 </section>
 <section id="set-the-execution-time-limit">
@@ -318,6 +322,9 @@ one node. A note at the top of the CPU and HPC tabs explains these restrictions.
 </tr>
 </tbody>
 </table>
+<p>The dialog footnote gives the overall limits of 72 hours for CPU and 48 hours
+for HPC and GPU. Quloud reserves five minutes of each limit to transfer output.
+Hour-based mode rounds the remaining time down to whole hours.</p>
 <p><strong>At the limit, Quloud stops the calculation and transfers the available
 output before ending the Job.</strong> The calculation is incomplete. The transfer
 can take up to 5 minutes. “Estimated Points (computation stops at the
@@ -337,14 +344,14 @@ time, so actual point consumption can exceed this estimate.</p>
 <p>To enter the MPI process count, thread count and memory directly, click
 “Open Advanced Settings” at the top right of the dialog.</p>
 <figure class="align-default" id="id6">
-<img alt="Computer Setting &amp; Run shows a CPU badge and a link back to simple settings. The parallelism limit is MPI × Threads = 64. The form lists MPI, threads, nodes, required vCPUs, memory and a time limit set to 60 minutes (3600 seconds). Nodes and required vCPUs are read-only." src="../_images/runjob_dialog_advanced.png" />
+<img alt="A CPU badge appears beside Computer Setting &amp; Run. MPI × Threads is limited to 64. Nodes and Required VCPUs are read-only. Memory is in GiB. The time limit is set to 60 minutes in Minute-based mode, with a maximum of 4315 minutes and an Hour-based option." src="../_images/runjob_dialog_advanced.png" />
 <figcaption>
 <p><span class="caption-number">Fig. 10.6 </span><span class="caption-text">Advanced compute resource settings</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
 <li><p>The form starts with values from the category you just selected. The
-badge identifies the category.</p></li>
+badge beside the title identifies the category.</p></li>
 <li><p>Quloud calculates “Required VCPUs” from the MPI process count, threads
 and memory. You cannot enter it directly.</p></li>
 <li><p>Set the time limit in hours or minutes. The maxima are the same as in
@@ -405,11 +412,12 @@ the Job consumes no points.</p></td>
 </figcaption>
 </figure>
 <p>“Elapsed” is the number of seconds between the start and finish times.
-The interval from submission to completion also includes the handoff to
-the compute server and retrieval of results, so the two times differ.</p>
+The time from submission to completion also includes the handoff to the compute
+server and the retrieval of results. These intervals account for the difference
+from “Elapsed”.</p>
 <p>Select “Compute” in the left menu to see the resources used for the Job.</p>
 <figure class="align-default" id="id8">
-<img alt="The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours (86400 seconds). The Log section appears below." src="../_images/runjob_compute_resource.png" />
+<img alt="The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours. The Log section appears below." src="../_images/runjob_compute_resource.png" />
 <figcaption>
 <p><span class="caption-number">Fig. 10.8 </span><span class="caption-text">Compute resources used for the Job</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
 </figcaption>
@@ -470,7 +478,8 @@ of the original Job determines whether it can be continued.</p>
 </table>
 <p>For an eligible Job, click “Continue Job” at the top right.</p>
 <ul class="simple">
-<li><p>The same dialog as “Run Job” opens. Select the resources and time limit for the new run.</p></li>
+<li><p>The same dialog as “Run Job” opens. Select the resources and time limit for the new
+run, then click “Continue &amp; Run”.</p></li>
 <li><p><strong>You cannot change the inputs.</strong> The new run uses the original Job’s results.</p></li>
 <li><p>The continuation is a separate Job. “Continuation history” on the Job
 details screen shows its relationship to the original.</p></li>
@@ -491,9 +500,8 @@ See <a class="reference internal" href="header.html"><span class="doc">Header me
 <h3><span class="section-number">10.8.1. </span>Points reserved at submission<a class="headerlink" href="#points-reserved-at-submission" title="Link to this heading"></a></h3>
 <p>When you submit a Job, Quloud reserves the amount shown under “Estimated
 Points”. These points are unavailable to other Jobs until this one ends.</p>
-<p><strong>Quloud uses the estimate at the time limit to decide whether you can
-submit the Job.</strong> Your balance, after subtracting the points reserved for
-running Jobs, must cover this estimate.</p>
+<p><strong>To submit a Job, you need enough points to run it for the full time limit.</strong>
+Your balance, minus the points reserved for running Jobs, must cover the estimate.</p>
 </section>
 <section id="points-charged-at-completion">
 <h3><span class="section-number">10.8.2. </span>Points charged at completion<a class="headerlink" href="#points-charged-at-completion" title="Link to this heading"></a></h3>

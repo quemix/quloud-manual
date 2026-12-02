@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>6. Material の登録</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -133,9 +133,9 @@
 <h2><span class="section-number">6.1. </span>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>Material は計算の対象となる原子構造です。原子構造の指定には 3 つの方法があります。</p>
 <ol class="arabic simple">
-<li><p><strong>結晶データベースから選ぶ</strong> — Materials Project を検索します</p></li>
-<li><p><strong>分子データベースから選ぶ</strong> — PubChem を検索するか、ポリマープリセットから選びます</p></li>
-<li><p><strong>ファイルをアップロードする</strong> — 手元の構造ファイルを読み込みます</p></li>
+<li><p>「Crystal DBで検索」で Materials Project から結晶を選びます。</p></li>
+<li><p>「Molecule DBで検索」で PubChem から分子を探すか、ポリマープリセットから選びます。</p></li>
+<li><p>「ファイルアップロード」で手元の構造ファイルを読み込みます。</p></li>
 </ol>
 <p>登録した Material をモデラーで加工して別の Material にすることもできます
 （<a class="reference internal" href="modeling.html"><span class="doc">モデリング</span></a> の章）。</p>
@@ -148,7 +148,8 @@
 <h2><span class="section-number">6.2. </span>前提<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>登録先のプロジェクトに参加していること</p></li>
-<li><p>テナントが利用制限中でないこと（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）</p></li>
+<li><p>テナントが利用制限中でないこと。画面上部に「このテナントは利用制限中です」と表示されたら、
+ポイント残高、ストレージの上限、契約期間を確認してください（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></li>
 </ul>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -339,10 +340,10 @@
 <p><span class="caption-number">図 6.6 </span><span class="caption-text">「ファイルをアップロード」ダイアログ</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>領域にファイルをドラッグ＆ドロップするか、領域を押してファイルを選び、
-「アップロード」を押します。複数のファイルをまとめて指定できます。</p>
 <p>CIF を登録する場合は、各サイトを 1 種類の元素が占有率 1 で占める構造を用意してください。
 占有率が 1 未満のサイトや、同じ位置を複数の元素が占めるサイトを含む CIF は登録できません。</p>
+<p>領域にファイルをドラッグ＆ドロップするか、領域を押してファイルを選びます。
+複数のファイルをまとめて指定できます。選び終えたら「アップロード」を押します。</p>
 <p>読み込める構造ファイルの形式は次のとおりです。</p>
 <table class="docutils align-default">
 <colgroup>
@@ -436,11 +437,10 @@
 <section id="id11">
 <h2><span class="section-number">6.7. </span>注意事項<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>同じ Material を複数のプロジェクトから使うことはできません。</strong> Material は
-1 つのプロジェクトに属します。別のプロジェクトで使いたい場合は、Material 詳細画面の
-「他のプロジェクトへ移動」で移します（<a class="reference internal" href="jobdetail.html"><span class="doc">Material 詳細画面</span></a> の章）。</p></li>
-<li><p>Material の削除は、その Material を使っている Job がある場合に制限されます
-（<a class="reference internal" href="jobdetail.html"><span class="doc">Material 詳細画面</span></a> の章）。</p></li>
+<li><p>同じ Material が複数のプロジェクトに関連付いている場合があります。「他のプロジェクトへ移動」を使うと、
+移動元と Material の関連付けが移動先に切り替わります（<a class="reference internal" href="jobdetail.html"><span class="doc">Material 詳細画面</span></a> の章）。</p></li>
+<li><p>Material を使っている Job がある場合は、削除ダイアログで対象の Job を確認し、一緒に削除することに同意してください。
+その Material を使う Job の中に、自分が参加しているどのプロジェクトからも閲覧できないものがあると、Material は削除できません（<a class="reference internal" href="jobdetail.html"><span class="doc">Material 詳細画面</span></a> の章）。</p></li>
 <li><p>外部データベースの検索は、Materials Project と PubChem に問い合わせます。
 応答が無い場合は時間をおいてやり直してください。</p></li>
 </ul>
@@ -459,7 +459,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 

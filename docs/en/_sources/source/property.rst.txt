@@ -15,10 +15,10 @@ Overview
 A Property is a Job result card you save with a Material. Use Properties to
 compare results from different Jobs on the same Material details screen.
 
-- Find the original result card on the details screen of the Job that
-  produced it. See :doc:`visualization`.
+- Result cards appear only on the details screen of the Job that produced them. See
+  :doc:`visualization`.
 - Save the card as a Property to display it in the Material's "Property" pane.
-- Choose a group for each Property. The group name becomes a heading above
+- Choose a **group** for each Property. The group name becomes a heading above
   its cards.
 
 .. note::
@@ -62,8 +62,8 @@ top right of the card and choose "Add to Property".
    * - "Group"
      - Select an existing group, or choose "+ Create a new group" and enter a name in "New Group Name".
 
-**Both a display name and a group are required.** Once both are set, click
-"Register".
+**Both a display name and a group are required.** If you create a new group, also
+enter its name in "New Group Name". Then click "Register".
 
 ###########################################
 2. Find the Property on the Material screen
@@ -116,8 +116,7 @@ Open the three-dot menu (⋮) at the top right of a Property card.
    Property card menu for a vibrational result
 
 Every card offers "Edit" and "Remove from Property". Final structure cards
-have additional actions. For a Psi4 final structure, the additional action
-is "Save as Material".
+offer the additional actions marked in the table.
 
 .. list-table::
    :header-rows: 1
@@ -130,11 +129,11 @@ is "Save as Material".
    * - "Remove from Property"
      - Remove this Property from the Material. The original result is still available in the Job.
    * - "Modeling"
-     - Open the final structure in the Modeler. See :doc:`modeling`.
+     - Final structure cards only, except Psi4. Open the final structure in the Modeler. See :doc:`modeling`.
    * - "Create Job"
-     - Open "Select Engine / Workflow". The Job uses the structure of the Material whose page you are viewing. See :doc:`calculation`.
+     - Final structure cards only, except Psi4. Open "Select Engine / Workflow" to create a Job on the original Material shown on this page. See :doc:`calculation`.
    * - "Save as Material"
-     - Register the final structure as a new Material.
+     - Final structure cards only. Register the final structure as a new Material.
 
 **To run the next Job on the calculated final structure, first choose
 "Save as Material".** Open the saved Material's details screen and click
@@ -166,7 +165,7 @@ Notes
 - Deleting one card from a Job's "Results" also removes the Properties
   registered from that card.
 - **Deleting a Material deletes all its Property groups and Properties.**
-- In Ver.7.0, use the group headings to browse results. "Select Property"
-  was part of Ver.6.1.2.
+- "Select Property" from Ver.6.1.2 is no longer available. Use the group headings to
+  browse results.
 - You can register Properties only for calculations that produce result
   cards. See :doc:`visualization`.

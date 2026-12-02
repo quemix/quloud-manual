@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
+    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>11. Property</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -128,7 +128,7 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 <ul class="simple">
 <li><p>結果のカードは、それを出した Job の詳細画面にしかありません（<a class="reference internal" href="visualization.html"><span class="doc">計算結果の可視化</span></a> の章）</p></li>
 <li><p>Property に登録すると、Material 詳細画面の「プロパティ」に並びます</p></li>
-<li><p>Property は**グループ**にまとめます。グループが画面上の見出しになります</p></li>
+<li><p>Property は<strong>グループ</strong>にまとめます。グループ名が画面上の見出しになります</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
@@ -188,7 +188,7 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 </tr>
 </tbody>
 </table>
-<p><strong>グループの指定は必須です。</strong> どちらも指定するまで「登録」は押せません。</p>
+<p><strong>表示名とグループはどちらも必須です。</strong> 新しくグループを作る場合は、グループ名も入力して「登録」を押します。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
@@ -198,7 +198,7 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 <p>Material 詳細画面の「プロパティ」（左のメニューの一番上）を開くと、初期構造の下に
 グループごとの見出しとカードが並びます。</p>
 <figure class="align-default" id="id10">
-<img alt="Material 詳細画面のプロパティ。上部に初期構造の 3D ビューアと化学式・全電子数・価電子数・原子情報の表があり、その下に「振動解析」というグループの見出しと、「振動モード」「振動モード（再解析）」の 2 枚のカードが並んでいる。各カードの下に、結果を出したジョブへのリンクがある。" src="../_images/property_material_pane.png" />
+<img alt="Material 詳細画面の「プロパティ」。左のメニューに「振動解析」があり、原子情報の表の下に同名のグループが表示されている。「振動モード」「振動モード（再解析）」「最終構造」の 3 枚のカードには、それぞれ結果を出した Job へのリンクがある。" src="../_images/property_material_pane.png" />
 <figcaption>
 <p><span class="caption-number">図 11.2 </span><span class="caption-text">Material 詳細画面のプロパティ</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
@@ -250,7 +250,7 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 <h2><span class="section-number">11.5. </span>Property カードの操作<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <p>各カードの右上の「⋮」からメニューが開きます。</p>
 <figure class="align-default" id="id11">
-<img alt="プロパティのカード「振動モード」の右上の「⋮」を押して開いたメニュー。「Propertyから削除」の 1 項目だけが表示されている。" src="../_images/property_card_menu.png" />
+<img alt="プロパティのカード「振動モード」の右上にある「⋮」を開いた状態。「編集」と「Propertyから削除」が並ぶ。" src="../_images/property_card_menu.png" />
 <figcaption>
 <p><span class="caption-number">図 11.3 </span><span class="caption-text">Property カードのメニュー</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
 </figcaption>
@@ -266,26 +266,28 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Propertyから削除</p></td>
+<tr class="row-even"><td><p>編集</p></td>
+<td><p>Property の名前と、結果を出した Job の名前を変更できます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Propertyから削除</p></td>
 <td><p>この Property を外します。計算結果そのものは残ります。</p></td>
 </tr>
-<tr class="row-odd"><td><p>モデリング</p></td>
-<td><p>最終構造の Property にだけ表示されます。その構造をモデラーで開きます
+<tr class="row-even"><td><p>モデリング</p></td>
+<td><p>Psi4 以外の最終構造の Property に表示されます。その構造をモデラーで開きます
 （<a class="reference internal" href="modeling.html"><span class="doc">モデリング</span></a> の章）。</p></td>
 </tr>
-<tr class="row-even"><td><p>ジョブ作成</p></td>
-<td><p>最終構造の Property にだけ表示されます。「計算ソフト／計算機能の選択」が開きます。
+<tr class="row-odd"><td><p>ジョブ作成</p></td>
+<td><p>Psi4 以外の最終構造の Property に表示されます。「計算ソフト／計算機能の選択」が開きます。
 作成する Job には、いま表示しているページの Material の構造を使います（<a class="reference internal" href="calculation.html"><span class="doc">計算 Job の登録</span></a> の章）。</p></td>
 </tr>
-<tr class="row-odd"><td><p>Materialとして保存</p></td>
+<tr class="row-even"><td><p>Materialとして保存</p></td>
 <td><p>最終構造の Property にだけ表示されます。その構造を新しい Material として
 登録します。</p></td>
 </tr>
 </tbody>
 </table>
 <p>計算後の最終構造で次の Job を作るには、先に「Materialとして保存」を選び、
-保存した Material の詳細画面で「ジョブ作成」を押してください。
-Psi4 の最終構造のカードには「モデリング」「ジョブ作成」は表示されません。</p>
+保存した Material の詳細画面で「ジョブ作成」を押してください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -336,7 +338,7 @@ Psi4 の最終構造のカードには「モデリング」「ジョブ作成」
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 01, 2026
+      <span class="lastupdated">最終更新: 12月 02, 2026
       </span></p>
   </div>
 
