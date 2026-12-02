@@ -4023,8 +4023,8 @@ The "Role" column identifies how each file is used.
 .. note::
 
    The tables omit files used only for internal transfers, such as ``parameters.json``
-   and ``sysinfo.json``. The role of ``rsdft.atom`` depends on the workflow. For RSDFT
-   it supplies the input structure described in the RSDFT section above.
+   and ``sysinfo.json``. The SPRKKR tables list ``rsdft.atom`` with the role "Structure".
+   RSDFT uses this file for its input structure, but the RSDFT tables omit it.
 
    A dash (``-``) under "Contents" means no description is available.
    Use the file name and role to identify the file.

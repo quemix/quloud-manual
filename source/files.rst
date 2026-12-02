@@ -983,7 +983,7 @@ X-Spectra の計算結果のデータが出力されます。
 ログ
 ############################
 
-Quantum ESPRESSO のログにはほとんど情報が出ません。進行状況は ``.out`` ファイルで確認してください。たとえば SCF 計算では ``QuloudJob.scf.out`` を開きます。
+Quantum ESPRESSO のログにはほとんど情報が出ません。進行状況は .out ファイルで確認してください。たとえば SCF 計算では QuloudJob.scf.out を開きます。
 
 |
 |
@@ -1795,7 +1795,7 @@ NEB（Nudged Elastic Band）では、以下の設定が追加されています�
 jx.config
 ++++++++++++++++++++++++++++
 
-交換結合パラメータで、交換結合パラメータを計算するための設定ファイルです。
+交換結合パラメータを計算するための設定ファイルです。
 
 ::
 
@@ -1955,7 +1955,7 @@ QuloudJob.vhart.cube
 QuloudJob.Band
 ++++++++++++++++++++++++++++
 
-電子バンド構造で ``scf.EigenvalueSolver=Band`` とし、``Band.dispersion`` を有効にして ``Band.Nkpath`` に 1 以上を指定すると、バンド分散のデータがこのファイルに出力されます。
+電子バンド構造で scf.EigenvalueSolver=Band とし、Band.dispersion を有効にして Band.Nkpath に 1 以上を指定すると、バンド分散のデータがこのファイルに出力されます。
 
 |
 |
@@ -1982,7 +1982,7 @@ QuloudJob.Dos.vec
 jx.log
 ++++++++++++++++++++++++++++
 
-交換結合パラメータで、交換結合パラメータの計算結果が保存されます。
+交換結合パラメータの計算結果が保存されます。
 
 |
 |
@@ -2901,9 +2901,9 @@ occupation.dat
 QuloudJob.pot
 ++++++++++++++++++++++++++++
 
-自己無撞着電子状態計算（SCF）では、Quloud が Material の構造から初期ポテンシャル ``QuloudJob.pot`` を生成します。
-交換結合パラメータの Job を作るときは、先行する SCF の Job を選びます。Quloud はその出力 ``QuloudJob.pot_new`` を、
-新しい Job の ``QuloudJob.pot`` としてコピーします。
+自己無撞着電子状態計算（SCF）では、Quloud が Material の構造から初期ポテンシャル QuloudJob.pot を生成します。
+交換結合パラメータの Job を作るときは、先行する SCF の Job を選びます。Quloud はその出力 QuloudJob.pot_new を、
+新しい Job の QuloudJob.pot としてコピーします。
 
 |
 
@@ -3911,7 +3911,7 @@ LLG ダイナミクス
 ログ
 ############################
 
-Quloud-Mag では、ログにはほぼ何も出力されませんので、動作状況の確認では出力ファイルをご覧ください。
+Quloud-Mag のログにはほとんど情報が出ません。進行状況は出力ファイルで確認してください。
 
 |
 |
@@ -3948,7 +3948,7 @@ Quloud が登録する入出力ファイル
 .. note::
 
    ``parameters.json`` や ``sysinfo.json`` など、内部の受け渡し専用のファイルは表から省いています。
-   ``rsdft.atom`` の役割は計算機能によって異なります。RSDFT では、この章の RSDFT の節で説明した入力構造ファイルです。
+   ``rsdft.atom`` は SPRKKR の表に「構造」として掲載しています。RSDFT では入力構造ファイルとして使いますが、RSDFT の表には掲載していません。
 
    「内容」が ``-`` の行は、マスタに説明が登録されていないものです。
    ファイル名と役割から判断してください。

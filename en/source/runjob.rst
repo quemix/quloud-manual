@@ -162,7 +162,7 @@ disabled, and a note below the table lists the available count.
 
 **Psi4 and LAMMPS with a SevenNet, FairChem UMA or CHGNet interatomic
 potential run as a single process.** A note at the top of the CPU and HPC
-tabs explains these restrictions.
+tabs explains this limit.
 
 - In the CPU and HPC categories, the MPI process count is fixed at 1. The
   thread count sets the degree of parallelism.
@@ -371,8 +371,7 @@ When you submit a Job, Quloud reserves the amount shown under "Estimated
 Points". These points are unavailable to other Jobs until this one ends.
 
 **To submit a Job, you need enough points to run it for the full time limit.**
-Subtract the points reserved for running Jobs from your balance. The remaining
-balance must cover the estimate.
+Your balance, minus the points reserved for running Jobs, must cover the estimate.
 
 ##############################
 Points charged at completion

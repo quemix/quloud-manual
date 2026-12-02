@@ -156,10 +156,13 @@ settings already use at least two. In advanced settings, keep "MPI processes" at
 Notes on RSDFT
 ++++++++++++++
 
-If a model is large or contains heavy elements, the calculation can run out
-of memory. Increase the thread count and run the calculation again. More
-threads can also increase calculation time. **Too many threads can cause an
-error, so choose a count appropriate for your calculation.**
+RSDFT reports "Too many threads" if the region assigned to an MPI process
+is outside the range of every nonlocal pseudopotential projector. In one example
+with a small molecule at the center of a large cell, 3 or 16 processes
+gave this error. The calculation ran with 4 processes (2×2×1) and with
+8 (2×2×2). Choose an MPI process count that lets every region overlap at
+least one projector. For more parallelism, keep that process count and increase
+the number of OpenMP threads.
 
 When creating an RSDFT Job from input files, you can upload the initial spin file ``fort.980`` along with ``rsdft.in`` and ``rsdft.atom``.
 
@@ -298,9 +301,10 @@ more nodes in the HPC category, it uses only the first.
 Notes on ASE
 ++++++++++++
 
-**If you select fairchem as the machine-learning potential provider, use at least two MPI processes.**
-The calculation gives an error with one process. The CPU and HPC cards in simple
-settings already use at least two. In advanced settings, keep "MPI processes" at 2 or more.
+ASE molecular dynamics and NEB calculations with fairchem run as a single
+process. In the CPU category, if you leave the thread count at its default
+of 1, the MPI process setting determines the number of OpenMP threads.
+The GPU category sets the MPI process count to 1.
 
 **For "NEB (Nudged Elastic Band)", choose initial and final structures with matching lattice vectors in the periodic directions.**
 
