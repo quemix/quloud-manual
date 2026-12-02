@@ -86,7 +86,11 @@ defineShots([
       await settle(page, 1500)
       // カードは result_type ごとに別コンポーネントで、共通の目印が無い。
       // カード内の Property 名で特定する（置換は撮影直前なのでここでは元の名前）。
-      await page.locator(`.v-card:has-text("${L('job.resultKeys.psi4_freq_modes.modes')}")`).first()
+      // カードの見出しは画面の文言ではなく DB の Property 名（日本語）なので、英語でも同じ。
+      // Ver.7.0.3 では ⋮ ボタンはカード（.v-card）の中ではなく、カードを包む
+      // div.position-relative の中にある。見出しから包む div へたどる。
+      await page.getByText('振動モード', { exact: true }).first()
+        .locator('xpath=ancestor::div[contains(@class,"position-relative")][.//button[.//*[contains(@class,"mdi-dots-vertical")]]][1]')
         .locator('button:has(.mdi-dots-vertical)').first().click()
       await settle(page, 600)
     },
@@ -98,8 +102,17 @@ defineShots([
     state: '初期表示',
     expectUrl: /\/dashboard/,
     prepare: async (page) => {
-      await page.goto('/dashboard?tab=properties')
+      // ?tab= は Ver.7.0.3 では読まれないので、タブをクリックする
+      await page.goto('/dashboard')
       await settle(page, 2000)
+      await page.getByRole('tab', { name: L('dashboard.tabs.properties') }).click()
+      await settle(page, 1500)
+      // 一覧には内部のテスト名のグループ・Material も並ぶ。置換表では
+      // 追い切れないので、water で絞り込んで写さない。
+      await page.locator('button:has(.mdi-magnify)').first().click()
+      await settle(page, 500)
+      await page.getByRole('textbox').first().fill('water')
+      await settle(page, 1200)
     },
   },
 ])

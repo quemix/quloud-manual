@@ -31,7 +31,13 @@ defineShots([
     // （issue 番号を含むもの）がそのまま出ており、置換表では追い切れない。
     clip: `.v-col:has(button:has-text("${L('material.create.trigger')}"))`,
     prepare: async (page) => {
-      await page.goto(`/projects/${PROJECT}`)
+      // サンプルプロジェクトのマテリアル一覧は、内部のテスト名（issue 番号を含む
+      // ものがある）が更新日時の順で先頭に並ぶ。置換表では追い切れないので、
+      // 一覧の題材はハンズオンセミナーのプロジェクト（名前が題材そのもの）にする。
+      await page.goto('/dashboard')
+      await settle(page, 2000)
+      await page.getByRole('link', { name: 'ハンズオンセミナー', exact: true }).click()
+      await page.waitForURL(/\/projects\//)
       await settle(page, 2000)
     },
   },

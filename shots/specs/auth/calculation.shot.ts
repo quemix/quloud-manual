@@ -28,7 +28,7 @@ const openForm = async (page: Page) => {
   await settle(page, 400)
   await page.getByText(L('master.capability.bands'), { exact: true }).first().click()
   await settle(page, 400)
-  await page.getByRole('button', { name: L('job.create.selection.open') }).click()
+  await page.getByRole('button', { name: L('job.create.selection.open'), exact: true }).click()
   await settle(page, 1500)
 }
 
@@ -103,7 +103,7 @@ defineShots([
       await settle(page, 400)
       await page.getByText(L('master.capability.effective_mass'), { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByRole('button', { name: L('job.create.selection.open') }).click()
+      await page.getByRole('button', { name: L('job.create.selection.open'), exact: true }).click()
       await settle(page, 2000)
     },
   },
@@ -119,7 +119,7 @@ defineShots([
       await settle(page, 400)
       await page.getByText(L('master.capability.electrostatic_potential'), { exact: true }).first().click()
       await settle(page, 400)
-      await page.getByRole('button', { name: L('job.create.selection.open') }).click()
+      await page.getByRole('button', { name: L('job.create.selection.open'), exact: true }).click()
       await settle(page, 2000)
     },
   },

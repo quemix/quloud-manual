@@ -1,6 +1,7 @@
 // 5 章「ホーム画面」。
 //
-// タブは URL のクエリで指定できる（/dashboard?tab=projects|materials|jobs|properties）。
+// タブはクリックで切り替える。URL のクエリ（?tab=）は Ver.7.0.3 のアプリでは読まれず、常にプロジェクトのタブで開く（クエリで開くと別のタブを撮ったつもりで
+// プロジェクトのタブが写る）。
 //
 // **ジョブのタブは絞り込んでから撮る。** テナントには 109 件のジョブがあり、
 // 名前は内部のテスト名のまま。置換表では追い切れないので、検索で 1 件に絞る。
@@ -9,9 +10,11 @@ import { defineShots, settle } from '../../lib/shot'
 import { L } from '../../lib/labels'
 import type { Page } from '@playwright/test'
 
-const openTab = async (page: Page, tab: string) => {
-  await page.goto(`/dashboard?tab=${tab}`)
+const openTab = async (page: Page, tab: 'projects' | 'materials' | 'jobs' | 'properties') => {
+  await page.goto('/dashboard')
   await settle(page, 2000)
+  await page.getByRole('tab', { name: L(`dashboard.tabs.${tab}`) }).click()
+  await settle(page, 1500)
 }
 
 /** 検索ボックスを開いて語を入れる。虫眼鏡でフィルターの行が出る。 */
