@@ -113,8 +113,14 @@ uses their average.
 For metallic materials, the reported valence band maximum may lie above the
 conduction band minimum. Quloud determines these band edges from the band
 occupations and displays them in the same format as for semiconductors and
-insulators. If the band gap is 0.1 eV or less, Quloud shows "-".
+insulators. If the band gap is 0.1 eV or less, Quloud shows a dash (``-``).
 Check the band structure plot to see whether the material is metallic.
+
+From Ver.7.0.3 onward, Quloud passes face-centered cubic primitive cells (such
+as Si) to Quantum ESPRESSO with ``ibrav = 2`` and body-centered cubic primitive
+cells with ``ibrav = -3``. Compared with Ver.7.0.2, horizontal distances between
+the same k points on the band structure plot increase by a factor of √2 for
+face-centered cubic cells and 2/√3 for body-centered cubic cells.
 
 When you upload a file such as a pseudopotential, its name can contain
 letters and digits, Japanese characters (such as kanji and kana), periods
@@ -135,17 +141,18 @@ For X-ray Absorption Spectrum (XSpectra), the following restrictions apply.
   the default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.
 - The Cartesian axes follow the standard Quantum ESPRESSO orientation, which
   can differ from the model view for some crystal systems. From Ver.7.0.3
-  onward, Quloud uses ``ibrav = 2`` for face-centered cubic primitive cells
-  (such as Si) and ``ibrav = -3`` for body-centered cubic primitive cells.
-  The x, y and z axes now follow the cubic crystal axes. In Ver.7.0.1 and
+  onward, the x, y and z axes follow the cubic crystal axes for face-centered
+  and body-centered cubic primitive cells. In Ver.7.0.1 and
   Ver.7.0.2 the z axis lay along the cubic [111] direction, so the same
   entries can now point in different crystal directions.
 - For a quadrupole calculation, the two vectors must be perpendicular.
   Otherwise, an error appears when you create the Job or save it in "Edit Job".
-  For example, in the Si primitive cell, "X-ray k vector" (1 0 0) and
-  "X-ray epsilon" (1 -1 -1) are perpendicular when entered as lattice-vector
-  coefficients. From Ver.7.0.1 onward, this pair triggers an error because
-  the vectors are not perpendicular in Cartesian coordinates.
+  For example, in Ver.7.0.0 and earlier, a calculation on a Si primitive
+  cell could run with (1 0 0) for "X-ray k vector" and (1 -1 -1) for
+  "X-ray epsilon". As coefficients of the lattice vectors, these values gave
+  perpendicular vectors. From Ver.7.0.1 onward, XSpectra reads the same values
+  as Cartesian components. The resulting vectors are not perpendicular, so
+  this pair triggers an error.
 - For Li, B, C, N, O and F as the absorbing atom, only the K edge is available
   under "X-ray Absorption Edge". There are no L-edge core-hole pseudopotentials
   for these elements.

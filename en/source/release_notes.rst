@@ -4,7 +4,7 @@ Release notes
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
    The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
    The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
    preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.

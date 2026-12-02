@@ -1,6 +1,7 @@
 {#- 言語の切り替え。日本語版の source/x.html と英語版の en/source/x.html を相互に結ぶ。
     リンクは相対パスで組むので、ローカルのビルドでも公開サイトでも同じように動く。
-    lang_switch は conf.py / en/conf.py の html_context で渡す。 -#}
+    lang_switch は conf.py / en/conf.py の html_context で渡す。
+    どの章を開いてもブラウザのタブでマニュアルを識別できるように、タブの題は共通の書名（project）に固定する。 -#}
 {% extends "!layout.html" %}
 {%- block htmltitle %}<title>{{ project|e }}</title>{%- endblock %}
 {%- block menu %}
