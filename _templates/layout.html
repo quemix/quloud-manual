@@ -2,6 +2,7 @@
     リンクは相対パスで組むので、ローカルのビルドでも公開サイトでも同じように動く。
     lang_switch は conf.py / en/conf.py の html_context で渡す。 -#}
 {% extends "!layout.html" %}
+{%- block htmltitle %}<title>{{ project|e }}</title>{%- endblock %}
 {%- block menu %}
   {{ super() }}
   {%- if lang_switch %}

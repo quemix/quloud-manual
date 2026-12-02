@@ -4,7 +4,7 @@ Specifications
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
 
 ---------------------
 Engines and workflows
@@ -110,11 +110,11 @@ magnetism under "Spin". Under "Pseudopotential", set "Initial Magnetic Moment
 or earlier specifies different values for atoms of the same element, Quloud
 uses their average.
 
-For metallic materials, check the band structure plot when interpreting the
-valence band maximum, conduction band minimum and band gap. Quloud does not
-test whether a material is metallic. It displays these values in the same
-format as for semiconductors and insulators. For example, the reported
-valence band maximum may lie above the conduction band minimum.
+For metallic materials, the reported valence band maximum may lie above the
+conduction band minimum. Quloud determines these band edges from the band
+occupations and displays them in the same format as for semiconductors and
+insulators. If the band gap is 0.1 eV or less, Quloud shows "-".
+Check the band structure plot to see whether the material is metallic.
 
 When you upload a file such as a pseudopotential, its name can contain
 letters and digits, Japanese characters (such as kanji and kana), periods
@@ -128,14 +128,24 @@ For X-ray Absorption Spectrum (XSpectra), the following restrictions apply.
   calculation does not support it.
 - **Input files from Ver.6.1.1 or earlier do not load the absorbing site
   correctly. To run the calculation, create a new Job in Ver.6.1.2 or later.**
-- "X-ray k vector" and "X-ray epsilon" (the polarization vector) use
-  Cartesian components. Before Ver.7.0.1, the components were coefficients
-  of the lattice vectors, so the same values can give different directions.
-  The default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.
-  The Cartesian axes follow the standard Quantum ESPRESSO orientation. For
-  some crystal systems, this can differ from the orientation in the model view.
+- From Ver.7.0.1 onward, enter "X-ray k vector" and "X-ray epsilon" (the
+  polarization vector) as Cartesian components. Earlier versions used
+  coefficients of the lattice vectors, so **the same values can point in
+  different crystal directions than before.** In Cartesian coordinates,
+  the default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.
+- The Cartesian axes follow the standard Quantum ESPRESSO orientation, which
+  can differ from the model view for some crystal systems. From Ver.7.0.3
+  onward, Quloud uses ``ibrav = 2`` for face-centered cubic primitive cells
+  (such as Si) and ``ibrav = -3`` for body-centered cubic primitive cells.
+  The x, y and z axes now follow the cubic crystal axes. In Ver.7.0.1 and
+  Ver.7.0.2 the z axis lay along the cubic [111] direction, so the same
+  entries can now point in different crystal directions.
 - For a quadrupole calculation, the two vectors must be perpendicular.
   Otherwise, an error appears when you create the Job or save it in "Edit Job".
+  For example, in the Si primitive cell, "X-ray k vector" (1 0 0) and
+  "X-ray epsilon" (1 -1 -1) are perpendicular when entered as lattice-vector
+  coefficients. From Ver.7.0.1 onward, this pair triggers an error because
+  the vectors are not perpendicular in Cartesian coordinates.
 - For Li, B, C, N, O and F as the absorbing atom, only the K edge is available
   under "X-ray Absorption Edge". There are no L-edge core-hole pseudopotentials
   for these elements.
@@ -312,6 +322,17 @@ The GPU category sets the MPI process count to 1.
 
 **For "NEB (Nudged Elastic Band)", choose initial and final structures with matching lattice vectors in the periodic directions.**
 
+ASE reads the structure file ``rsdft.atom`` as a CIF file. If it lists
+symmetry operations (``_symmetry_equiv_pos_as_xyz``) but gives neither the
+space group name (``_symmetry_space_group_name_H-M``) nor its number
+(``_symmetry_Int_Tables_number``), ASE cannot read the structure. The Job
+fails at run time and the log shows ``SpacegroupValueError``.
+
+This can happen if you edited atoms in the Modeler and used "Overwrite"
+in Ver.6.1.2 or earlier, or if you edited ``rsdft.atom`` yourself. Open the
+Material in the Modeler, save it as a new Material and create the Job from
+that new Material.
+
 ++++++++++++++
 Notes on FLARE
 ++++++++++++++
@@ -330,6 +351,10 @@ Specify the Quantum ESPRESSO settings for the reference calculation in the
 new Job.
 
 **Per-atom constraints and initial spin are unavailable for "On-the-fly Machine-Learning Potential Generation".**
+
+FLARE also uses ASE to read ``rsdft.atom``. If the log shows
+``SpacegroupValueError`` because space group information is missing,
+follow the steps in `Notes on ASE`_ to save the Material again.
 
 ++++++++++++++
 Notes on HybMD

@@ -6,7 +6,7 @@ Modeling
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
 
 ------------------------------
 Overview
@@ -82,6 +82,13 @@ If "Interface", "Surface" or "Cell Transform" cannot generate the structure,
 the Modeler displays the reason. If "Interface" finds no matching lattices,
 increase the maximum size or tolerance, or change the Miller indices, then
 try again.
+
+When you build an "Interface" with a crystal from "Add Crystal", the
+"Substrate" is **the structure as it was when you opened the Modeler**.
+Edits such as adding, moving, removing or substituting atoms, or building
+a supercell, do not carry over to the interface. To use the edited structure
+as the substrate, first save it as a new Material (see `4. Save the Material`_).
+Then open that Material in the Modeler and select "Add Crystal".
 
 ++++++++++++++++++++++++++++++
 Build a supercell
