@@ -6,7 +6,7 @@ Signing in and out
 
    This chapter covers Quloud Ver.7.0 (checked on September 8, 2026).
 
-Open the `Quloud sign-in page <https://2g.quloud-platform.com/sign_in>`_.
+Open the Quloud sign-in page at https://2g.quloud-platform.com/sign_in.
 
 .. figure:: images/v70/signin_form_initial.png
    :alt: The sign-in page has Email and Password fields above the Sign In button, with Forgot password? and Contact us links below.
@@ -40,7 +40,7 @@ a **new tab**. Both the request form and its confirmation screen are in Japanese
 
    Request a password reset email
 
-Enter your registered email address in the field and click the button below it.
+Enter your registered email address in the field and click the button below it (Submit).
 Quloud sends a reset link to that address.
 
 .. figure:: images/v70/signin_reset_password_sent.png
@@ -54,8 +54,8 @@ Open the link in the email and set a new password.
 Contact support
 ------------------------------
 
-On the sign-in page, click "Contact us" to open the contact page on the Quemix
-website in a new tab. You can use this page before signing in.
+On the sign-in page, click "Contact us" to open **the contact page on the Quemix
+website in a new tab**. You can use this page before signing in.
 
 After you sign in, you can also use the "Inquiry" form in the application.
 Select a category, enter a title and message, then review and submit your

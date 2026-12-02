@@ -164,7 +164,7 @@ Notes
 ------------------------------
 
 - To see the latest Job status or other changes, click the refresh icon to
-  the right of the tabs or reload the page. The lists do not refresh automatically.
+  the right of the tabs or reload the page. **The lists do not refresh automatically.**
 - If you see "The lists could not be loaded", a count of zero may indicate a
   connection problem. Check your connection, then click "Reload" in the message.
 - If your tenant is restricted, a warning appears at the top of the screen

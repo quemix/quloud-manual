@@ -32,7 +32,7 @@ delete users.
    * - Button
      - Action
    * - "Show User"
-     - View the user's name, its kana spelling, email address and role.
+     - View the user's name and its kana reading, along with their email address and role.
    * - "Edit User"
      - Change the user's role to Owner or Member.
    * - "Delete User"
@@ -115,8 +115,8 @@ Complete the following fields in order. All are required.
 #. Enter your last and first names again in katakana or Latin letters.
 #. Enter a new password, then enter it again to confirm.
 
-Click the registration button at the bottom of the form. On the sign-in
-page, enter the invited email address and the password you just set.
+Click the button at the bottom of the form (Register) to open the sign-in
+page. Enter the invited email address and the password you just set.
 See :doc:`signin`.
 
 After registration, the invitation status changes to "Invited" and your

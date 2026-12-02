@@ -49,10 +49,11 @@ a window width of 1440 px. At narrower widths, lists may show fewer columns.
 Display language
 ##############################
 
-Quloud supports Japanese and English. Japanese is the default before sign-in, but the
-sign-in page can also appear in English. Some forms, including the service application,
-always appear in Japanese. After you sign in, Quloud uses your account's
-display language. New accounts default to English.
+Quloud supports Japanese and English. Before you sign in, Quloud uses your
+browser's language preference and falls back to Japanese if it finds no match.
+Some pages, including the service application form, always appear in Japanese.
+After you sign in, Quloud uses your account's display language. New accounts
+default to English.
 
 To change the language, open the "Account" menu in the header and choose
 "Profile". Click the pencil icon ("Edit profile") and select a display
@@ -65,7 +66,7 @@ the instructions explain the controls in English.
 Conventions
 ------------------------------
 
-- Double quotation marks identify buttons, menu items and tabs, such as "Create Job".
+- Double quotation marks identify button labels, field names, menu items and tabs, such as "Create Job".
 - Monospace type identifies file names, internal keys and code values, such as ``QuloudJob.scf.in`` and ``scf``.
 - **Bold** marks details that need particular attention.
 - Screenshots show examples. Tenant names, user names, point balances and dates will differ on your screen.
@@ -97,10 +98,10 @@ Terms
        The field in "Create Job" is labeled "Engine".
    * - Workflow
      - The sequence of steps a Job runs for a given engine and calculation type.
-       In "Create Job", select the engine under "Engine" and the calculation type
-       under "Workflow". The Ver.7.0.1 overview describes 26 calculation types,
-       including single-point self-consistent field (SCF) calculations, geometry
-       optimization and electronic band structure. A single Job runs all steps in sequence.
+       In "Create Job", select the engine under "Engine". Under "Workflow", choose
+       a calculation type such as Single-Point SCF (self-consistent field),
+       geometry optimization or electronic band structure. A single Job runs all
+       steps in sequence.
    * - Property
      - A Job result you choose to save with a Material. You can organize Properties into groups for each Material.
    * - Points
@@ -115,9 +116,8 @@ The table lists the calculation capabilities that each engine supports.
 .. include:: _generated/engine_matrix.rst
 
 When you create a calculation Job, the fields are labeled "Engine" and
-"Workflow". Only combinations with a predefined workflow are available in
-"Create Job". The Ver.7.0.1 overview gives a count of **48 combinations**.
-See :doc:`specifications` for the current list.
+"Workflow". **Only combinations with a predefined workflow are available.**
+See :doc:`specifications` for the list.
 
 A workflow can run several steps in one Job. For example, the Quantum ESPRESSO
 "Electronic Band Structure" workflow runs "Single-Point SCF", then
@@ -127,8 +127,8 @@ for instructions.
 
 .. note::
 
-   **You can select HybMD only if it is assigned to your tenant.** All tenants
-   can select the other engines listed above.
+   The available engines vary by tenant. **You can select HybMD only if it is
+   assigned to your tenant.** All tenants can select the other engines listed above.
 
 .. note::
 

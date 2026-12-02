@@ -230,7 +230,7 @@ to make changes.
      - Change your password.
 
 To change your tenant, email address or role, contact a tenant Owner or
-Quloud support. These fields are read-only in your profile.
+Quloud support. **These fields are read-only in your profile.**
 
 You can choose "Japanese" or "English" as your display language.
 

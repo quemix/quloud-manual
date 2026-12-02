@@ -6,8 +6,8 @@ Sign-up
 
    This chapter covers Quloud Ver.7.0 (checked on September 8, 2026).
 
-To apply for a new Quloud tenant, open the
-`service application form <https://2g.quloud-platform.com/applicant>`_.
+To apply for a new Quloud tenant, open the service application form at
+https://2g.quloud-platform.com/applicant.
 If you are joining an existing tenant, ask an Owner of that tenant to invite
 you. See :doc:`invitation`.
 
