@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8. Modeling</title>
+    <meta property="article:modified_time" content="2026-12-02T17:11:26+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -119,7 +118,7 @@
 <span id="modeling-section"></span><h1><span class="section-number">8. </span>Modeling<a class="headerlink" href="#modeling" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).</p>
 </div>
 <section id="overview">
 <h2><span class="section-number">8.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
@@ -200,6 +199,12 @@ depend on the structure you opened and what you have added.</p>
 the Modeler displays the reason. If “Interface” finds no matching lattices,
 increase the maximum size or tolerance, or change the Miller indices, then
 try again.</p>
+<p>When you build an “Interface” with a crystal from “Add Crystal”, the
+“Substrate” is <strong>the structure as it was when you opened the Modeler</strong>.
+Edits such as adding, moving, removing or substituting atoms, or building
+a supercell, do not carry over to the interface. To use the edited structure
+as the substrate, first save it as a new Material (see <a class="reference internal" href="#save-the-material">4. Save the Material</a>).
+Then open that Material in the Modeler and select “Add Crystal”.</p>
 <section id="build-a-supercell">
 <h4><span class="section-number">8.3.2.1. </span>Build a supercell<a class="headerlink" href="#build-a-supercell" title="Link to this heading"></a></h4>
 <figure class="align-default" id="id2">

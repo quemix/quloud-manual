@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T15:06:38+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>15. Specifications</title>
+    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -125,7 +124,7 @@
 <h1><span class="section-number">15. </span>Specifications<a class="headerlink" href="#specifications" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).</p>
 </div>
 <section id="engines-and-workflows">
 <h2><span class="section-number">15.1. </span>Engines and workflows<a class="headerlink" href="#engines-and-workflows" title="Link to this heading"></a></h2>
@@ -482,11 +481,16 @@ magnetism under “Spin”. Under “Pseudopotential”, set “Initial Magnetic
 (starting_magnetization)” for each element. If a Job created in Ver.6.1.2
 or earlier specifies different values for atoms of the same element, Quloud
 uses their average.</p>
-<p>For metallic materials, check the band structure plot when interpreting the
-valence band maximum, conduction band minimum and band gap. Quloud does not
-test whether a material is metallic. It displays these values in the same
-format as for semiconductors and insulators. For example, the reported
-valence band maximum may lie above the conduction band minimum.</p>
+<p>For metallic materials, the reported valence band maximum may lie above the
+conduction band minimum. Quloud determines these band edges from the band
+occupations and displays them in the same format as for semiconductors and
+insulators. If the band gap is 0.1 eV or less, Quloud shows a dash (<code class="docutils literal notranslate"><span class="pre">-</span></code>).
+Check the band structure plot to see whether the material is metallic.</p>
+<p>From Ver.7.0.3 onward, Quloud passes face-centered cubic primitive cells (such
+as Si) to Quantum ESPRESSO with <code class="docutils literal notranslate"><span class="pre">ibrav</span> <span class="pre">=</span> <span class="pre">2</span></code> and body-centered cubic primitive
+cells with <code class="docutils literal notranslate"><span class="pre">ibrav</span> <span class="pre">=</span> <span class="pre">-3</span></code>. Compared with Ver.7.0.2, horizontal distances between
+the same k points on the band structure plot increase by a factor of √2 for
+face-centered cubic cells and 2/√3 for body-centered cubic cells.</p>
 <p>When you upload a file such as a pseudopotential, its name can contain
 letters and digits, Japanese characters (such as kanji and kana), periods
 (<code class="docutils literal notranslate"><span class="pre">.</span></code>), hyphens (<code class="docutils literal notranslate"><span class="pre">-</span></code>), plus signs (<code class="docutils literal notranslate"><span class="pre">+</span></code>) and underscores (<code class="docutils literal notranslate"><span class="pre">_</span></code>).
@@ -498,14 +502,25 @@ Quloud replaces other symbols, including spaces and parentheses, with
 calculation does not support it.</p></li>
 <li><p><strong>Input files from Ver.6.1.1 or earlier do not load the absorbing site
 correctly. To run the calculation, create a new Job in Ver.6.1.2 or later.</strong></p></li>
-<li><p>“X-ray k vector” and “X-ray epsilon” (the polarization vector) use
-Cartesian components. Before Ver.7.0.1, the components were coefficients
-of the lattice vectors, so the same values can give different directions.
-The default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.
-The Cartesian axes follow the standard Quantum ESPRESSO orientation. For
-some crystal systems, this can differ from the orientation in the model view.</p></li>
+<li><p>From Ver.7.0.1 onward, enter “X-ray k vector” and “X-ray epsilon” (the
+polarization vector) as Cartesian components. Earlier versions used
+coefficients of the lattice vectors, so <strong>the same values can point in
+different crystal directions than before.</strong> In Cartesian coordinates,
+the default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.</p></li>
+<li><p>The Cartesian axes follow the standard Quantum ESPRESSO orientation, which
+can differ from the model view for some crystal systems. From Ver.7.0.3
+onward, the x, y and z axes follow the cubic crystal axes for face-centered
+and body-centered cubic primitive cells. In Ver.7.0.1 and
+Ver.7.0.2 the z axis lay along the cubic [111] direction, so the same
+entries can now point in different crystal directions.</p></li>
 <li><p>For a quadrupole calculation, the two vectors must be perpendicular.
-Otherwise, an error appears when you create the Job or save it in “Edit Job”.</p></li>
+Otherwise, an error appears when you create the Job or save it in “Edit Job”.
+For example, in Ver.7.0.0 and earlier, a calculation on a Si primitive
+cell could run with (1 0 0) for “X-ray k vector” and (1 -1 -1) for
+“X-ray epsilon”. As coefficients of the lattice vectors, these values gave
+perpendicular vectors. From Ver.7.0.1 onward, XSpectra reads the same values
+as Cartesian components. The resulting vectors are not perpendicular, so
+this pair triggers an error.</p></li>
 <li><p>For Li, B, C, N, O and F as the absorbing atom, only the K edge is available
 under “X-ray Absorption Edge”. There are no L-edge core-hole pseudopotentials
 for these elements.</p></li>
@@ -649,6 +664,15 @@ process. In the CPU category, if you leave the thread count at its default
 of 1, the MPI process setting determines the number of OpenMP threads.
 The GPU category sets the MPI process count to 1.</p>
 <p><strong>For “NEB (Nudged Elastic Band)”, choose initial and final structures with matching lattice vectors in the periodic directions.</strong></p>
+<p>ASE reads the structure file <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> as a CIF file. If it lists
+symmetry operations (<code class="docutils literal notranslate"><span class="pre">_symmetry_equiv_pos_as_xyz</span></code>) but gives neither the
+space group name (<code class="docutils literal notranslate"><span class="pre">_symmetry_space_group_name_H-M</span></code>) nor its number
+(<code class="docutils literal notranslate"><span class="pre">_symmetry_Int_Tables_number</span></code>), ASE cannot read the structure. The Job
+fails at run time and the log shows <code class="docutils literal notranslate"><span class="pre">SpacegroupValueError</span></code>.</p>
+<p>This can happen if you edited atoms in the Modeler and used “Overwrite”
+in Ver.6.1.2 or earlier, or if you edited <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> yourself. Open the
+Material in the Modeler, save it as a new Material and create the Job from
+that new Material.</p>
 </section>
 <section id="notes-on-flare">
 <h4><span class="section-number">15.3.3.8. </span>Notes on FLARE<a class="headerlink" href="#notes-on-flare" title="Link to this heading"></a></h4>
@@ -664,6 +688,9 @@ disabled. The calculation uses the values from the previous Job’s checkpoint.
 Specify the Quantum ESPRESSO settings for the reference calculation in the
 new Job.</p>
 <p><strong>Per-atom constraints and initial spin are unavailable for “On-the-fly Machine-Learning Potential Generation”.</strong></p>
+<p>FLARE also uses ASE to read <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code>. If the log shows
+<code class="docutils literal notranslate"><span class="pre">SpacegroupValueError</span></code> because space group information is missing,
+follow the steps in <a class="reference internal" href="#notes-on-ase">Notes on ASE</a> to save the Material again.</p>
 </section>
 <section id="notes-on-hybmd">
 <h4><span class="section-number">15.3.3.9. </span>Notes on HybMD<a class="headerlink" href="#notes-on-hybmd" title="Link to this heading"></a></h4>

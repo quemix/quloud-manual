@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7. Material 詳細画面</title>
+    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -354,9 +353,9 @@ Job を切り替えます</p></li>
 <p>ファイルの内容と、ダウンロードが混み合っている場合の対処は <a class="reference internal" href="files.html"><span class="doc">入出力ファイルとログ</span></a> の章をご参照ください。</p>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p><strong>ファイルを編集できるのは、Status が「Registered」の Job の入力ファイルだけです。</strong>
-実行前の Job の入力ファイルを直接書き換えれば、画面に用意されていない設定でも計算できます。
-Psi4 では「Run Job」でスレッド数とメモリを指定する行だけが書き換えられます。
+<p><strong>入力ファイルを編集できるのは、Status が「Registered」の Job だけです。</strong>
+実行前に入力ファイルを直接編集すると、画面にない設定も変更できます。
+ただし Psi4 では、「Run Job」で設定したスレッド数とメモリで、入力ファイルの対応する行だけが上書きされます。
 Ver.7.0 では Material 自身のファイルは読み取り専用です。</p>
 </div>
 <div class="line-block">

@@ -49,8 +49,8 @@
    Psi4 の入力を直接編集した場合、「Run Job」では ``set_num_threads(...)`` と ``set_memory(...)`` の行だけが、
    実行時のスレッド数とメモリに合わせて書き換えられます。ほかの編集内容は残ります。
 
-   **「ジョブを編集」でパラメータを保存すると、入力ファイルが作り直され、手作業での変更が失われます。**
-   入力ファイルを直接編集するときは、先にパラメータを保存してください。
+   **「ジョブを編集」でパラメータを保存すると、入力ファイルが再生成され、手作業で加えた変更は失われます。**
+   先にパラメータの編集と保存を済ませてから、入力ファイルを直接編集してください。
 
 .. note::
 
@@ -1018,7 +1018,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1080,7 +1080,7 @@ openmx.in
 
 -	File Name
 
-    -	System.CurrentDirectory：出力先のディレクトリを指定します。Ver.7.0.3 が書き出す System.CurrrentDirectory は OpenMX に読み取られず、既定の ./ が使われます。別の出力先を指定するときは、キーワードを System.CurrentDirectory に直してください。
+    -	System.CurrrentDirectory：出力ファイルの保存先を指定します。既定値は ./ です。
     -	System.Name：出力ファイルのファイル名を指定します。デフォルトでは QuloudJob となっています。
     -	DATA.PATH：VPS および PAO ディレクトリへのパスを指定します。デフォルトでは /usr/local/rsdft/DFT_DATA19 となっています。
 
@@ -1156,7 +1156,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1242,7 +1242,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1338,7 +1338,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1447,7 +1447,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1529,7 +1529,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1627,7 +1627,7 @@ NEB（Nudged Elastic Band）では、以下の設定が追加されています�
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1723,7 +1723,7 @@ NEB（Nudged Elastic Band）では、以下の設定が追加されています�
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -2492,7 +2492,7 @@ in.QuloudJob
 -   pair_style：原子間ポテンシャルを指定します。デフォルトでは CHGNET となっています。
 -   pair_coeff：pair_style で CHGNET を選択した場合、事前学習モデルのバージョンを指定します。デフォルトでは 0.3.0 となっています。
 -   thermo_style：出力する熱力学的データの内容と形式を指定します。上の例では時間ステップ、全エネルギー（ポテンシャルエネルギー + 運動エネルギー）、温度、質量密度、体積、圧力が出力されます。
--   thermo：熱力学的データを出力する頻度を指定します。上の例では 10 ステップごとに出力されます。
+-   thermo：熱力学的データの出力間隔をステップ数で指定します（上の例では 10 ステップごとに出力）。
 -   dump：スナップショットに関する設定を行います。上の例では 50 ステップごとに "QuloudJob.lammpstrj" ファイルに出力されます。
 -   fix：構造最適化計算での拘束条件を指定します。上の例ではセルの形状やサイズも最適化します。モデルに加える外圧は異方的で、最適化での目標値は 0.0 です。また、１回の最適化で許容される最大の体積変化率は 0.001 です。
 -   minimize：構造最適化計算の収束判定条件を指定します。上の例では、次のいずれかの条件が満たされれば、構造最適化計算は終了します。

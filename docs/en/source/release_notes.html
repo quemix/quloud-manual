@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>16. Release notes</title>
+    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -100,7 +99,7 @@
 <h1><span class="section-number">16. </span>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
 The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
 The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
 preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.
@@ -225,6 +224,7 @@ end of this page.</p>
 <ul class="simple">
 <li><p>Added the “Effective Mass” workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. The calculation usually takes a few seconds to just over ten seconds on the Quloud server. It uses no compute node and consumes no points.</p></li>
 <li><p>Added the “Electrostatic Potential” workflow. Select a successful Single-Point SCF, Geometry Optimization or Lattice Optimization Job for the same Material. The calculation outputs the sum of the local ionic and Hartree potentials. The result card plots averages over planes perpendicular to each lattice axis. The three-dimensional values are available in a cube file.</p></li>
+<li><p>Changed the lattice setting for Quantum ESPRESSO calculations to ibrav = 2 for face-centered cubic primitive cells (such as Si) and ibrav = -3 for body-centered cubic primitive cells. The XSpectra axes now follow the cubic crystal axes, so the same entries for “X-ray k vector” and “X-ray epsilon” can point in different crystal directions than in Ver.7.0.2. Compared with Ver.7.0.2, horizontal distances between the same k points on the band structure plot increase by a factor of √2 for face-centered cubic cells and 2/√3 for body-centered cubic cells.</p></li>
 <li><p>Fixed an issue where “Input” on the Job details screen showed the default NSCF k-grid for Jobs such as DOS and PDOS using “Hybrid (HSE06)”. These calculations used the SCF k-grid.</p></li>
 <li><p>Fixed an issue where Electronic Band Structure results had no band plot if the input specified tot_magnetization or if SCF used fixed occupations without smearing.</p></li>
 <li><p>Fixed an issue where the high-symmetry point labels on the horizontal axis of the band plot were shifted by one position. This fix applies only to Jobs run in Ver.7.0.3 or later.</p></li>

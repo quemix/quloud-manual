@@ -50,8 +50,9 @@ For the calculation log, open "Log" on the Job details screen. See :doc:`runjob`
    and ``set_memory(...)`` lines
    to match the threads and memory for the run. Your other edits remain in the file.
 
-   **Saving parameters in "Edit Job" regenerates the input file, and your manual edits
-   are lost.** Make your file edits after you save the parameters.
+   **Saving parameters in "Edit Job" regenerates the input file and overwrites
+   manual edits.** Finish editing and saving the parameters before you edit the
+   input file directly.
 
 .. note::
 
@@ -990,7 +991,7 @@ The following example shows a file created for a Job with BaTiO3 as its Material
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1052,9 +1053,7 @@ The input parameters have the following meanings.
 
 -   File Name
 
-    -   ``System.CurrentDirectory`` sets the output directory. Quloud Ver.7.0.3 writes
-        ``System.CurrrentDirectory``, which OpenMX ignores. The default ``./`` is used.
-        To specify a different directory, correct the keyword to ``System.CurrentDirectory``.
+    -   ``System.CurrrentDirectory`` specifies the output directory. The default is ``./``.
     -   ``System.Name`` specifies the output file name. The default is ``QuloudJob``.
     -   ``DATA.PATH`` specifies the path to the VPS and PAO directories. The default is
         ``/usr/local/rsdft/DFT_DATA19``.
@@ -1183,7 +1182,7 @@ The input parameters have the following meanings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1276,7 +1275,7 @@ Geometry optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1382,7 +1381,7 @@ Lattice optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1494,7 +1493,7 @@ An electronic band structure calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1577,7 +1576,7 @@ An electronic density of states calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1682,7 +1681,7 @@ An NEB energy barrier calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1785,7 +1784,7 @@ First-principles MD adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -2784,8 +2783,8 @@ The input parameters have the following meanings.
         ``dft_xyz`` entries.
         Copy these from the previous Job's output. The DFT calculation uses the Quantum
         ESPRESSO settings for the current Job.
-    -   ``number_of_steps`` sets the cumulative MD step count. For a restart, enter a value
-        greater than the step reached by the previous Job.
+    -   ``number_of_steps`` sets the cumulative MD step count. When restarting, enter a
+        value greater than the number of steps completed by the previous Job.
     -   ``output_name`` sets the output file name.
     -   ``std_tolerance_factor`` determines when FLARE calls DFT. A call is triggered if the force uncertainty for any atom exceeds the threshold. A negative value sets the threshold to its absolute value.
     -   ``store_dft_output`` specifies the parameters for saving DFT output.

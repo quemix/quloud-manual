@@ -223,6 +223,6 @@ Choose "Delete" at the bottom of the left menu or from the three-dot menu
    lists Jobs, review the list and select the confirmation checkbox before you
    click "Delete".
 
-If you cannot view one of the Jobs that use the Material from any Project
-you belong to, Quloud blocks deletion. Ask a member of a Project that
-contains that Job to handle the deletion.
+If any Job that uses the Material is not visible to you in any Project you
+belong to, Quloud blocks deletion of the Material. Ask a member of a Project
+that contains the Job to handle the deletion.

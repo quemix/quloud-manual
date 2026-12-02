@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>13. 入出力ファイルとログ</title>
+    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -384,8 +383,8 @@
 設定でも計算できます。Material 自身のファイルは Ver.7.0 では編集できません。</p>
 <p>Psi4 の入力を直接編集した場合、「Run Job」では <code class="docutils literal notranslate"><span class="pre">set_num_threads(...)</span></code> と <code class="docutils literal notranslate"><span class="pre">set_memory(...)</span></code> の行だけが、
 実行時のスレッド数とメモリに合わせて書き換えられます。ほかの編集内容は残ります。</p>
-<p><strong>「ジョブを編集」でパラメータを保存すると、入力ファイルが作り直され、手作業での変更が失われます。</strong>
-入力ファイルを直接編集するときは、先にパラメータを保存してください。</p>
+<p><strong>「ジョブを編集」でパラメータを保存すると、入力ファイルが再生成され、手作業で加えた変更は失われます。</strong>
+先にパラメータの編集と保存を済ませてから、入力ファイルを直接編集してください。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
@@ -1365,7 +1364,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1430,7 +1429,7 @@ K_POINTS {crystal_b}
 </ul>
 <blockquote>
 <div><ul class="simple">
-<li><p>System.CurrentDirectory：出力先のディレクトリを指定します。Ver.7.0.3 が書き出す System.CurrrentDirectory は OpenMX に読み取られず、既定の ./ が使われます。別の出力先を指定するときは、キーワードを System.CurrentDirectory に直してください。</p></li>
+<li><p>System.CurrrentDirectory：出力ファイルの保存先を指定します。既定値は ./ です。</p></li>
 <li><p>System.Name：出力ファイルのファイル名を指定します。デフォルトでは QuloudJob となっています。</p></li>
 <li><p>DATA.PATH：VPS および PAO ディレクトリへのパスを指定します。デフォルトでは /usr/local/rsdft/DFT_DATA19 となっています。</p></li>
 </ul>
@@ -1505,7 +1504,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1592,7 +1591,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1691,7 +1690,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1798,7 +1797,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1881,7 +1880,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1981,7 +1980,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -2075,7 +2074,7 @@ K_POINTS {crystal_b}
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -2810,7 +2809,7 @@ ijpairs.cellid&gt;
 <li><p>pair_style：原子間ポテンシャルを指定します。デフォルトでは CHGNET となっています。</p></li>
 <li><p>pair_coeff：pair_style で CHGNET を選択した場合、事前学習モデルのバージョンを指定します。デフォルトでは 0.3.0 となっています。</p></li>
 <li><p>thermo_style：出力する熱力学的データの内容と形式を指定します。上の例では時間ステップ、全エネルギー（ポテンシャルエネルギー + 運動エネルギー）、温度、質量密度、体積、圧力が出力されます。</p></li>
-<li><p>thermo：熱力学的データを出力する頻度を指定します。上の例では 10 ステップごとに出力されます。</p></li>
+<li><p>thermo：熱力学的データの出力間隔をステップ数で指定します（上の例では 10 ステップごとに出力）。</p></li>
 <li><p>dump：スナップショットに関する設定を行います。上の例では 50 ステップごとに &quot;QuloudJob.lammpstrj&quot; ファイルに出力されます。</p></li>
 <li><p>fix：構造最適化計算での拘束条件を指定します。上の例ではセルの形状やサイズも最適化します。モデルに加える外圧は異方的で、最適化での目標値は 0.0 です。また、１回の最適化で許容される最大の体積変化率は 0.001 です。</p></li>
 <li><p>minimize：構造最適化計算の収束判定条件を指定します。上の例では、次のいずれかの条件が満たされれば、構造最適化計算は終了します。</p>

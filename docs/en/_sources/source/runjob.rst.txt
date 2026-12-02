@@ -207,9 +207,9 @@ time, so actual point consumption can exceed this estimate.
 4. Submit the Job
 ##############################
 
-Click "Run". Quloud displays "Submit succeeded." and the status changes to
-"Submitted". If your balance is below the estimated points, Quloud displays
-"Insufficient points for execution." and does not submit the Job.
+Click "Run". On success, Quloud displays "Submit succeeded." and changes the
+status to "Submitted". If your balance is below the estimated points, Quloud
+does not submit the Job and displays "Insufficient points for execution."
 
 ------------------------------
 Advanced settings

@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>13. Input/output files and logs</title>
+    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -382,8 +381,9 @@ In Ver.7.0, the Material’s own files are read-only.</p>
 <p>For a manually edited Psi4 input file, “Run Job” updates only the <code class="docutils literal notranslate"><span class="pre">set_num_threads(...)</span></code>
 and <code class="docutils literal notranslate"><span class="pre">set_memory(...)</span></code> lines
 to match the threads and memory for the run. Your other edits remain in the file.</p>
-<p><strong>Saving parameters in “Edit Job” regenerates the input file, and your manual edits
-are lost.</strong> Make your file edits after you save the parameters.</p>
+<p><strong>Saving parameters in “Edit Job” regenerates the input file and overwrites
+manual edits.</strong> Finish editing and saving the parameters before you edit the
+input file directly.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1222,7 +1222,7 @@ optimization step, with their variation as the calculation converges.</p></li>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1285,9 +1285,7 @@ optimization step, with their variation as the calculation converges.</p></li>
 <ul>
 <li><p>File Name</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">System.CurrentDirectory</span></code> sets the output directory. Quloud Ver.7.0.3 writes
-<code class="docutils literal notranslate"><span class="pre">System.CurrrentDirectory</span></code>, which OpenMX ignores. The default <code class="docutils literal notranslate"><span class="pre">./</span></code> is used.
-To specify a different directory, correct the keyword to <code class="docutils literal notranslate"><span class="pre">System.CurrentDirectory</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">System.CurrrentDirectory</span></code> specifies the output directory. The default is <code class="docutils literal notranslate"><span class="pre">./</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">System.Name</span></code> specifies the output file name. The default is <code class="docutils literal notranslate"><span class="pre">QuloudJob</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> specifies the path to the VPS and PAO directories. The default is
 <code class="docutils literal notranslate"><span class="pre">/usr/local/rsdft/DFT_DATA19</span></code>.</p></li>
@@ -1404,7 +1402,7 @@ profile. The following setting applies 1.0 GV/m (10⁹ V/m) along the a axis.</p
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1496,7 +1494,7 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1603,7 +1601,7 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1711,7 +1709,7 @@ lattice vectors computed from <code class="docutils literal notranslate"><span c
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1793,7 +1791,7 @@ zone in the density of states calculation.</p></li>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1898,7 +1896,7 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -1997,7 +1995,7 @@ Quloud leaves initial velocities unspecified by default.</p></li>
 <span class="c1">#    File Name</span>
 <span class="c1">#</span>
 
-<span class="n">System</span><span class="o">.</span><span class="n">CurrentDirectory</span> <span class="o">./</span>
+<span class="n">System</span><span class="o">.</span><span class="n">CurrrentDirectory</span> <span class="o">./</span>
 <span class="n">System</span><span class="o">.</span><span class="n">Name</span> <span class="n">QuloudJob</span>
 <span class="n">DATA</span><span class="o">.</span><span class="n">PATH</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">rsdft</span><span class="o">/</span><span class="n">DFT_DATA19</span>
 
@@ -2862,8 +2860,8 @@ input directory must contain
 <code class="docutils literal notranslate"><span class="pre">dft_xyz</span></code> entries.
 Copy these from the previous Job’s output. The DFT calculation uses the Quantum
 ESPRESSO settings for the current Job.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">number_of_steps</span></code> sets the cumulative MD step count. For a restart, enter a value
-greater than the step reached by the previous Job.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">number_of_steps</span></code> sets the cumulative MD step count. When restarting, enter a
+value greater than the number of steps completed by the previous Job.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">output_name</span></code> sets the output file name.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">std_tolerance_factor</span></code> determines when FLARE calls DFT. A call is triggered if the force uncertainty for any atom exceeds the threshold. A negative value sets the threshold to its absolute value.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">store_dft_output</span></code> specifies the parameters for saving DFT output.</p></li>

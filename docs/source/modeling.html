@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8. モデリング</title>
+    <meta property="article:modified_time" content="2026-12-02T17:11:26+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
 
@@ -120,7 +119,7 @@
 <span id="id1"></span><h1><span class="section-number">8. </span>モデリング<a class="headerlink" href="#modeling-section" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 2 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -215,6 +214,10 @@
 </table>
 <p>「界面」「表面」「セル変換」で構造を作れなかった場合は、画面に理由が表示されます。
 たとえば「界面」で格子の合う組み合わせが見つからないときは、最大サイズや許容差を大きくするか、ミラー指数を変えてから生成し直してください。</p>
+<p>「結晶を追加」で選んだ結晶と「界面」を作るとき、基板には<strong>モデラーを開いたときの構造</strong>が使われます。
+原子の追加・移動・削除・置換やスーパーセルの作成など、モデラーで加えた変更は界面に反映されません。
+編集した構造を基板にするには、まず「<a class="reference internal" href="#id11">4. 保存する</a>」の手順で新しい Material として保存してください。
+次に、その Material のモデラーを開いて「結晶を追加」を選びます。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>

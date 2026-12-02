@@ -135,9 +135,9 @@ offer the additional actions marked in the table.
    * - "Save as Material"
      - Final structure cards only. Register the final structure as a new Material.
 
-**To run the next Job on the calculated final structure, first choose
-"Save as Material".** Open the saved Material's details screen and click
-"Create Job".
+**To create the next Job on the calculated final structure, first choose
+"Save as Material".** Then open the new Material's details screen and click
+"Create Job". The "Create Job" option on the card uses the original Material.
 
 ------------------------------
 Find Property groups
