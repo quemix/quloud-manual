@@ -990,7 +990,7 @@ The following example shows a file created for a Job with BaTiO3 as its Material
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1052,9 +1052,7 @@ The input parameters have the following meanings.
 
 -   File Name
 
-    -   ``System.CurrentDirectory`` sets the output directory. Quloud Ver.7.0.3 writes
-        ``System.CurrrentDirectory``, which OpenMX ignores. The default ``./`` is used.
-        To specify a different directory, correct the keyword to ``System.CurrentDirectory``.
+    -   ``System.CurrrentDirectory`` specifies the output directory. The default is ``./``.
     -   ``System.Name`` specifies the output file name. The default is ``QuloudJob``.
     -   ``DATA.PATH`` specifies the path to the VPS and PAO directories. The default is
         ``/usr/local/rsdft/DFT_DATA19``.
@@ -1183,7 +1181,7 @@ The input parameters have the following meanings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1276,7 +1274,7 @@ Geometry optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1382,7 +1380,7 @@ Lattice optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1494,7 +1492,7 @@ An electronic band structure calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1577,7 +1575,7 @@ An electronic density of states calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1682,7 +1680,7 @@ An NEB energy barrier calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1785,7 +1783,7 @@ First-principles MD adds the following settings.
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 

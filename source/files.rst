@@ -1018,7 +1018,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1080,7 +1080,7 @@ openmx.in
 
 -	File Name
 
-    -	System.CurrentDirectory：出力先のディレクトリを指定します。Ver.7.0.3 が書き出す System.CurrrentDirectory は OpenMX に読み取られず、既定の ./ が使われます。別の出力先を指定するときは、キーワードを System.CurrentDirectory に直してください。
+    -	System.CurrrentDirectory：出力ファイルの保存先を指定します。既定値は ./ です。
     -	System.Name：出力ファイルのファイル名を指定します。デフォルトでは QuloudJob となっています。
     -	DATA.PATH：VPS および PAO ディレクトリへのパスを指定します。デフォルトでは /usr/local/rsdft/DFT_DATA19 となっています。
 
@@ -1156,7 +1156,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1242,7 +1242,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1338,7 +1338,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1447,7 +1447,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1529,7 +1529,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1627,7 +1627,7 @@ NEB（Nudged Elastic Band）では、以下の設定が追加されています�
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1723,7 +1723,7 @@ NEB（Nudged Elastic Band）では、以下の設定が追加されています�
     #    File Name
     #
 
-    System.CurrentDirectory ./
+    System.CurrrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
