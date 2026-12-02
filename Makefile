@@ -87,6 +87,7 @@ release-notes:
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.1
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.2
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.3
+	$(MAKE) release-notes-en
 
 # Ver.7.0 以降の英語版。載せる行の 掲載文_en が空なら生成を止める。
 release-notes-en:
@@ -146,7 +147,7 @@ help:
 	@echo "check-en      : 日英の原稿の同期とビルド済みの英語版 HTML を検査する"
 	@echo 'en-mark       : CH="<章> ..." の翻訳時点の日本語版のハッシュを台帳に記録する'
 	@echo "test          : tools/ のテストを走らせる"
-	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst / v701.rst を生成する"
+	@echo "release-notes : 判定済みの候補一覧から日本語版・英語版の変更履歴を生成する"
 	@echo "release-notes-en : 判定済みの候補一覧から英語版の変更履歴を生成する"
 	@echo "shots         : 画面キャプチャを撮り直し、台帳を更新して検査する"
 	@echo "shots-ledger  : 撮影記録を指定言語の画像台帳に取り込む（SHOTS_LANG=ja または en）"
