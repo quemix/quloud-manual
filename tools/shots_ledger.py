@@ -10,8 +10,8 @@
                          自動生成しない。build は触らない。
 
 使い方:
-    python tools/shots_ledger.py build   # shots/.out/*.json を assets に取り込む
-    python tools/shots_ledger.py check   # 画像・assets・placements の整合を検査する
+    python tools/shots_ledger.py build [--lang ja|en]   # 撮影記録を assets に取り込む
+    python tools/shots_ledger.py check [--lang ja|en]   # 画像・assets・placements の整合を検査する
 
 CSV は必ず csv モジュールで読み書きする。sed や手編集はフィールド内のカンマ・
 引用符・日本語約物で行を壊す（CLAUDE.md §5 と同じ理由）。
@@ -42,6 +42,29 @@ ASSET_FIELDS = [
     "ビューポート",
 ]
 PLACEMENT_FIELDS = ["placement_id", "asset_id", "章", "節", "alt", "caption"]
+
+
+def paths(lang: str) -> dict[str, Path]:
+    """言語ごとの撮影記録・画像・台帳・原稿の場所。
+
+    本番と stg が共有する日本語の台帳は従来の形式で使い、英語の台帳は別に持つ。
+    """
+    if lang == "ja":
+        return {
+            "out": OUT_DIR,
+            "images": IMAGE_DIR,
+            "assets": ASSETS_CSV,
+            "placements": PLACEMENTS_CSV,
+            "chapters": REPO / "source",
+        }
+    chapters = REPO / "en" / "source"
+    return {
+        "out": REPO / "shots" / ".out" / "en",
+        "images": chapters / "images" / "v70",
+        "assets": REPO / "meta" / "images_assets_en.csv",
+        "placements": REPO / "meta" / "images_placements_en.csv",
+        "chapters": chapters,
+    }
 
 
 def code_commit(code_dir: Path) -> str:
@@ -75,8 +98,8 @@ def write_csv(path: Path, fields: list[str], rows: list[dict[str, str]]) -> None
         writer.writerows(rows)
 
 
-def build(commit: str) -> int:
-    """shots/.out/*.json を images_assets.csv に取り込む。
+def build(commit: str, lang: str = "ja") -> int:
+    """指定した言語の撮影記録を画像台帳に取り込む。
 
     再撮影した画像は行を差し替える。撮り直していない行はそのまま残す
     （撮影ハーネスを部分的に走らせても台帳が消えないようにする）。
@@ -87,14 +110,16 @@ def build(commit: str) -> int:
     （実際に 18 件が別のコミットに書き換わった）。記録に無い古い撮影は、
     台帳に既にある値を残す。
     """
-    sidecars = sorted(OUT_DIR.glob("*.json"))
+    p = paths(lang)
+    sidecars = sorted(p["out"].glob("*.json"))
     if not sidecars:
-        print(f"取り込む撮影記録が無い: {OUT_DIR}", file=sys.stderr)
-        print("先に make shots を実行してください。", file=sys.stderr)
+        print(f"取り込む撮影記録が無い: {p['out']}", file=sys.stderr)
+        print(f"先に make shots SHOTS_LANG={lang} を実行してください。", file=sys.stderr)
         return 1
 
-    rows = {row["asset_id"]: row for row in read_csv(ASSETS_CSV, ASSET_FIELDS)}
+    rows = {row["asset_id"]: row for row in read_csv(p["assets"], ASSET_FIELDS)}
     added, updated = 0, 0
+    remaining: list[tuple[str, list[str]]] = []
     for path in sidecars:
         rec = json.loads(path.read_text(encoding="utf-8"))
         asset_id = rec["asset_id"]
@@ -116,32 +141,39 @@ def build(commit: str) -> int:
                         or commit),
             "ビューポート": rec.get("viewport", ""),
         }
+        if rec.get("japanese_remaining"):
+            remaining.append((asset_id, rec["japanese_remaining"]))
 
     ordered = sorted(rows.values(), key=lambda r: (r["章"], r["asset_id"]))
-    write_csv(ASSETS_CSV, ASSET_FIELDS, ordered)
-    print(f"{ASSETS_CSV.relative_to(REPO)}: 新規 {added} 件 / 更新 {updated} 件 / 合計 {len(ordered)} 件")
+    write_csv(p["assets"], ASSET_FIELDS, ordered)
+    print(f"{p['assets'].relative_to(REPO)}: 新規 {added} 件 / 更新 {updated} 件 / 合計 {len(ordered)} 件")
     if commit:
         print(f"  参照コミット={commit[:8]}")
     else:
         print("  参照コミットは取得できなかった（アプリのリポジトリが見つからない）")
+    if remaining:
+        print(f"  英語画面に日本語が残っている画像: {len(remaining)} 件（掲載の可否をユーザーに確かめる）")
+        for asset_id, texts in remaining:
+            print(f"    - {asset_id}: {' / '.join(texts[:5])}")
     return 0
 
 
-def check() -> int:
+def check(lang: str = "ja") -> int:
     """画像・assets・placements の食い違いを列挙する。"""
+    p = paths(lang)
     problems: list[str] = []
 
-    assets = read_csv(ASSETS_CSV, ASSET_FIELDS)
+    assets = read_csv(p["assets"], ASSET_FIELDS)
     asset_ids = {row["asset_id"] for row in assets}
-    placements = read_csv(PLACEMENTS_CSV, PLACEMENT_FIELDS)
+    placements = read_csv(p["placements"], PLACEMENT_FIELDS)
 
-    on_disk = {p.stem for p in IMAGE_DIR.glob("*.png")} if IMAGE_DIR.exists() else set()
+    on_disk = {image.stem for image in p["images"].glob("*.png")}
 
     for row in assets:
         if not (REPO / row["file"]).exists():
             problems.append(f"台帳にあるが画像が無い: {row['asset_id']} -> {row['file']}")
     for stem in sorted(on_disk - asset_ids):
-        problems.append(f"画像はあるが台帳に無い: {stem}.png（make shots-ledger を実行）")
+        problems.append(f"画像はあるが台帳に無い: {stem}.png（make shots-ledger SHOTS_LANG={lang} を実行）")
 
     seen: set[str] = set()
     for row in placements:
@@ -162,32 +194,33 @@ def check() -> int:
     # 台帳が監査の役に立たなくなるので、実ファイルに当たって確かめる。
     for row in placements:
         pid, chapter = row["placement_id"], row["章"]
-        rst = REPO / "source" / f"{chapter}.rst"
+        rst = p["chapters"] / f"{chapter}.rst"
+        relative_rst = f"{p['chapters'].relative_to(REPO)}/{chapter}.rst"
         if not rst.exists():
-            problems.append(f"章の原稿が無い: {pid} -> source/{chapter}.rst")
+            problems.append(f"章の原稿が無い: {pid} -> {relative_rst}")
             continue
         body = rst.read_text(encoding="utf-8")
         ref = f"images/v70/{row['asset_id']}.png"
         if ref not in body:
-            problems.append(f"原稿がこの画像を参照していない: {pid} -> {ref}（source/{chapter}.rst）")
+            problems.append(f"原稿がこの画像を参照していない: {pid} -> {ref}（{relative_rst}）")
         # RST は行を折り返すことがあり、折り返し位置に空白が入る。日本語では
         # 空白に意味が無いので、両側から空白をすべて落として比較する。
         flat = "".join(body.split())
         for field in ("alt", "caption"):
             value = "".join(row[field].split())
             if value and value not in flat:
-                problems.append(f"原稿の{field}が台帳と違う: {pid}（source/{chapter}.rst）")
+                problems.append(f"原稿の{field}が台帳と違う: {pid}（{relative_rst}）")
 
     placed = {row["asset_id"] for row in placements}
     unplaced = sorted(asset_ids - placed)
 
     if problems:
         print("台帳に問題がある:", file=sys.stderr)
-        for p in problems:
-            print(f"  - {p}", file=sys.stderr)
+        for problem in problems:
+            print(f"  - {problem}", file=sys.stderr)
         return 1
 
-    print(f"shots-check: OK（画像 {len(asset_ids)} 件 / 掲載箇所 {len(placements)} 件）")
+    print(f"shots-check（{lang}）: OK（画像 {len(asset_ids)} 件 / 掲載箇所 {len(placements)} 件）")
     if unplaced:
         # まだ章に貼っていない画像。撮影が章より先に進むのは正常なので、
         # 失敗にはせず数だけ知らせる。
@@ -201,6 +234,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["build", "check"])
+    parser.add_argument("--lang", choices=["ja", "en"], default="ja")
     parser.add_argument("--code-dir", type=Path, default=None,
                         help="参照コミットを取るアプリのリポジトリ（既定 $QULOUD_CODE_DIR か ~/v6.0）")
     args = parser.parse_args()
@@ -208,8 +242,8 @@ def main() -> int:
     if args.command == "build":
         import os
         code_dir = args.code_dir or Path(os.environ.get("QULOUD_CODE_DIR", Path.home() / "v6.0"))
-        return build(code_commit(code_dir))
-    return check()
+        return build(code_commit(code_dir), args.lang)
+    return check(args.lang)
 
 
 if __name__ == "__main__":

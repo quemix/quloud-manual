@@ -13,6 +13,8 @@ BUILDDIR    = _build/html
 PUBLISHDIR  = docs
 EN_SOURCEDIR = en
 EN_BUILDDIR  = $(BUILDDIR)/en
+# 撮影する画面の言語（ja / en）。英語は en/source/images/v70/ と meta/images_*_en.csv。
+SHOTS_LANG ?= ja
 
 .PHONY: venv html strict dump generate checkgen check-en en-mark test release-notes release-notes-en \
         shots-install shots shots-ledger shots-check publish clean help claude-link
@@ -104,17 +106,18 @@ shots-install:
 	cd shots && npm install
 
 shots: shots-install
-	cd shots && npx playwright test $(SHOTSOPTS)
-	$(MAKE) shots-ledger
+	cd shots && QULOUD_SHOTS_LANG=$(SHOTS_LANG) npx playwright test $(SHOTSOPTS)
+	$(MAKE) shots-ledger SHOTS_LANG=$(SHOTS_LANG)
 	$(MAKE) shots-check
 
-# 撮影記録（shots/.out/*.json）を meta/images_assets.csv に取り込む。
+# 撮影記録を指定言語の画像台帳に取り込む（既定は shots/.out/*.json → meta/images_assets.csv）。
 shots-ledger:
-	$(PYTHON) tools/shots_ledger.py build
+	$(PYTHON) tools/shots_ledger.py build --lang $(SHOTS_LANG)
 
-# 画像・画像台帳・掲載箇所台帳の整合を検査する。
+# 画像・画像台帳・掲載箇所台帳の整合を、日本語版と英語版の両方で検査する。
 shots-check:
-	$(PYTHON) tools/shots_ledger.py check
+	$(PYTHON) tools/shots_ledger.py check --lang ja
+	$(PYTHON) tools/shots_ledger.py check --lang en
 
 # 公開物を更新する。
 #
@@ -146,7 +149,7 @@ help:
 	@echo "release-notes : 判定済みの候補一覧から source/_generated/release_notes_v70.rst / v701.rst を生成する"
 	@echo "release-notes-en : 判定済みの候補一覧から英語版の変更履歴を生成する"
 	@echo "shots         : 画面キャプチャを撮り直し、台帳を更新して検査する"
-	@echo "shots-ledger  : 撮影記録を meta/images_assets.csv に取り込む"
+	@echo "shots-ledger  : 撮影記録を指定言語の画像台帳に取り込む（SHOTS_LANG=ja または en）"
 	@echo "shots-check   : 画像と台帳の整合を検査する"
 	@echo "publish       : clean してから strict ビルドし、結果を docs/ に反映する"
 	@echo "clean         : _build/html を消す"

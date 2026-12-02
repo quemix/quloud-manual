@@ -287,3 +287,61 @@ class TestCheckAgainstManuscript(LedgerTestBase):
     def test_detects_missing_chapter_file(self):
         self.write_placements([self.placement(章="no_such_chapter")])
         self.assertEqual(L.check(), 1)
+
+
+class TestEnglishLedger(LedgerTestBase):
+    def add_en_sidecar(self, asset_id, chapter="signin", japanese=()):
+        rel = f"en/source/images/v70/{asset_id}.png"
+        (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / rel).write_bytes(b"png")
+        out = self.out / "en"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{asset_id}.json").write_text(json.dumps({
+            "asset_id": asset_id, "file": rel, "chapter": chapter, "feature": "f",
+            "state": "s", "captured_on": "2026-12-03", "code_commit": "c" * 40,
+            "viewport": "1440x900", "lang": "en", "japanese_remaining": list(japanese),
+        }), encoding="utf-8")
+
+    def test_build_en_writes_english_ledger_only(self):
+        self.add_en_sidecar("signin_form_initial")
+        self.assertEqual(L.build("", lang="en"), 0)
+        en_assets = self.repo / "meta" / "images_assets_en.csv"
+        with en_assets.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r["asset_id"] for r in rows], ["signin_form_initial"])
+        self.assertEqual(rows[0]["file"], "en/source/images/v70/signin_form_initial.png")
+        self.assertFalse(self.assets.exists())
+
+    def test_build_ja_ignores_english_sidecars(self):
+        self.add_en_sidecar("signin_form_initial")
+        self.assertEqual(L.build("", lang="ja"), 1)   # 日本語の撮影記録が無い
+
+    def test_build_en_reports_remaining_japanese(self):
+        self.add_en_sidecar("signup_form", chapter="signup", japanese=["利用申込"])
+        with mock.patch("sys.stdout") as out:
+            L.build("", lang="en")
+        printed = "".join(str(c.args[0]) for c in out.write.call_args_list)
+        self.assertIn("signup_form", printed)
+        self.assertIn("利用申込", printed)
+
+    def test_check_en_uses_english_chapters(self):
+        self.add_en_sidecar("signin_form_initial")
+        L.build("", lang="en")
+        chapter = self.repo / "en" / "source" / "signin.rst"
+        chapter.parent.mkdir(parents=True, exist_ok=True)
+        chapter.write_text(".. figure:: images/v70/signin_form_initial.png\n   :alt: Sign-in form\n\n"
+                           "   The sign-in screen\n", encoding="utf-8")
+        placements = self.repo / "meta" / "images_placements_en.csv"
+        with placements.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=L.PLACEMENT_FIELDS)
+            w.writeheader()
+            w.writerow({"placement_id": "signin-1", "asset_id": "signin_form_initial",
+                        "章": "signin", "節": "Signing in", "alt": "Sign-in form",
+                        "caption": "The sign-in screen"})
+        self.assertEqual(L.check(lang="en"), 0)
+        chapter.write_text(".. figure:: images/v70/signin_form_initial.png\n   :alt: Other\n",
+                           encoding="utf-8")
+        self.assertEqual(L.check(lang="en"), 1)
+
+    def test_check_en_with_nothing_is_ok(self):
+        self.assertEqual(L.check(lang="en"), 0)
