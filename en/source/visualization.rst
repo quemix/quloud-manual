@@ -66,8 +66,8 @@ you do this, the screen displays the following message.
 
    Run "Parse Results" to see the results here.
 
-**Parsing again does not create duplicate cards.** Quloud recreates the card
-for each group of results, including any cards you deleted.
+**Clicking "Parse Results" again does not create duplicate cards.** Quloud
+recreates the card for each group of results, including any cards you deleted.
 
 ##############################
 2. Switch between steps

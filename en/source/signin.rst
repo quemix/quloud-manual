@@ -17,9 +17,9 @@ Open the Quloud sign-in page at https://2g.quloud-platform.com/sign_in.
 Sign in
 ------------------------------
 
-Enter your registered email address and password. To see what you have typed,
-click the eye icon at the right of the password field. Click "Sign In" to open
-the home screen.
+Enter your registered email address and password. If you want to check your
+password before signing in, click the eye icon at the right of the password
+field. Click "Sign In" to open the home screen.
 
 .. figure:: images/v70/signin_dashboard_after_signin.png
    :alt: The home screen opens with Projects selected and a list of Projects below the Projects, Materials, Jobs and Properties tabs.

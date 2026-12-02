@@ -204,8 +204,8 @@ several files at once. Click "Upload".
    * - Engine input
      - Quantum ESPRESSO, OpenMX or RSDFT input files
 
-Other formats may work if Quloud can read the structure. If it cannot, you
-will see an error when you register the Material.
+Other formats may work if Quloud can read the structure. If it cannot read
+the structure, Material registration fails with an error.
 
 ######################################################
 Create a Job together with a Material from input files
