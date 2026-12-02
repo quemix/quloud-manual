@@ -5,7 +5,7 @@ gen_master_tables.py の表の見出し・型名・表示条件の言い回し�
 （make generate の後に git diff --exit-code source/_generated が通ること）。
 
 英語版（EnTexts）はマスタの *_en を使う。英語が無い項目は missing に記録し、
-生成器が書き出す前にまとめて止める。画面（useLocalizedText）は英語が無ければ
+生成器が書き出す前にまとめて止める。画面は英語が無ければ
 日本語を出すが、英語版の表に日本語を静かに混ぜないため、それには倣わない。
 英語を与えるときは、日本語の文をキーにした上書き（EN_OVERRIDES）に書く。
 

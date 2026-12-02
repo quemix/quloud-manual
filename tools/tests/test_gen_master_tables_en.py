@@ -155,7 +155,7 @@ class TestEnPick(unittest.TestCase):
         self.assertIn("label: カットオフ", t.missing)
 
     def test_english_field_holding_japanese_counts_as_missing(self):
-        # resolved_label_en は英語が無いと日本語にフォールバックする（アプリ側の実装）。
+        # 画面に出る英語ラベルは、英語が無いと日本語にフォールバックする。
         t = tt.EnTexts({})
         t.pick({"label_ja": "結果", "label_en": "結果"}, "label")
         self.assertIn("label: 結果", t.missing)

@@ -79,8 +79,9 @@ test:
 	$(PYTHON) -m unittest discover -s tools/tests -t . -v
 
 # 判定済みの候補一覧（meta/changelog_candidates.csv, meta/changelog_manual_entries.csv）
-# から source/_generated/release_notes_v70.rst（Ver.7.0）と release_notes_v701.rst（Ver.7.0.1）を
-# 生成する。どちらの版に載せるかは CSV の `版` 列（空欄は 7.0）。
+# から source/_generated/release_notes_v70*.rst（日本語版。Ver.7.0・7.0.1・7.0.2・7.0.3）を
+# 生成し、続けて release-notes-en で英語版（en/source/_generated/）も生成する。
+# どの版に載せるかは CSV の `版` 列（空欄は 7.0）。
 # generate とは入力が違う（master_dump.json ではなく triage の CSV）ので分けている。
 release-notes:
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0
@@ -142,8 +143,8 @@ help:
 	@echo "html          : _build/html（日本語版）と _build/html/en（英語版）にビルドする"
 	@echo "strict        : 日本語版と英語版（en/）を警告エラーでビルドする"
 	@echo "dump          : ~/v6.0 のマスタデータを meta/master_dump.json に落とす"
-	@echo "generate      : dump から source/_generated/**.rst を生成する"
-	@echo "checkgen      : source/_generated/ 配下の全ファイルが RST として読めるか検査する"
+	@echo "generate      : dump から source/_generated/**.rst と en/source/_generated/*.rst を生成する"
+	@echo "checkgen      : source/_generated/ と en/source/_generated/ 配下の全ファイルが RST として読めるか検査する"
 	@echo "check-en      : 日英の原稿の同期とビルド済みの英語版 HTML を検査する"
 	@echo 'en-mark       : CH="<章> ..." の翻訳時点の日本語版のハッシュを台帳に記録する'
 	@echo "test          : tools/ のテストを走らせる"
