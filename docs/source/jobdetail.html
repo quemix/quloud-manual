@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7. Material 詳細画面</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -86,6 +87,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/jobdetail.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -114,7 +119,7 @@
 <span id="jobdetail-section"></span><h1><span class="section-number">7. </span>Material 詳細画面<a class="headerlink" href="#material" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -254,7 +259,10 @@ Enter で確定、Esc で取り消しです。</p>
 </tr>
 </tbody>
 </table>
-<p>各行の右端の「⋮」から、その Job に対する操作ができます。</p>
+<p>Job 詳細画面の「入力」では、先行 Job を選ぶステップを開くと、作成時に選んだ Job を確認できます。
+たとえば「有効質量」では、Step 1 にバンド計算の Job へのリンクが表示されます。
+その Job が削除済みの場合や閲覧権限がない場合は、リンクの代わりに理由が表示されます。</p>
+<p>ジョブ一覧では、各行の右端の「⋮」から、その Job に対する操作ができます。</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20.0%" />
@@ -315,10 +323,10 @@ Enter で確定、Esc で取り消しです。</p>
 <tbody>
 <tr class="row-even"><td><p>作成元マテリアル</p></td>
 <td><p>この Material のもとになった Material です。モデリングで作った場合は
-もとの Material が、計算結果から保存した場合はその Job と結果も並びます。</p></td>
+もとの Material が、計算結果から保存した場合はその Job と結果も並びます。閲覧権限のない Material・Job・解析結果の欄は「-」になります。</p></td>
 </tr>
 <tr class="row-odd"><td><p>派生マテリアル</p></td>
-<td><p>この Material から作られた Material です。</p></td>
+<td><p>この Material から作られた Material のうち、自分が参加しているプロジェクトで閲覧できるものだけが表示されます。</p></td>
 </tr>
 </tbody>
 </table>
@@ -341,16 +349,16 @@ Enter で確定、Esc で取り消しです。</p>
 <li><p>上部の「ジョブを選択」で、Material 自身（<code class="docutils literal notranslate"><span class="pre">initial</span></code>）とこの Material の
 Job を切り替えます</p></li>
 <li><p>Job を選ぶと「入力ファイル」「出力ファイル」の切り替えが現れます</p></li>
-<li><p>「表示」でファイルの中身を確認できます。「ダウンロード」で 1 件ずつ、
-「一括ダウンロード」で ZIP にまとめて取得できます</p></li>
+<li><p>「表示」でテキストを確認できます。2 MB を超える出力テキストは先頭と末尾だけが表示されます。
+「ダウンロード」で 1 件ずつ、「一括ダウンロード」で ZIP にまとめてブラウザで保存できます</p></li>
 </ul>
-<p>ファイルの中身については <a class="reference internal" href="files.html"><span class="doc">入出力ファイルとログ</span></a> の章で説明します。</p>
+<p>ファイルの内容と、ダウンロードが混み合っている場合の対処は <a class="reference internal" href="files.html"><span class="doc">入出力ファイルとログ</span></a> の章をご参照ください。</p>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p><strong>ファイルを編集できるのは、Status が「Registered」の Job の入力ファイルだけです。</strong>
 Material 自身のファイルは Ver.7.0 では編集できません（閲覧のみ）。
 実行前の Job の入力ファイルを直接書き換えれば、画面に用意されていない
-細かい設定でも計算できます。</p>
+細かい設定でも計算できます。Psi4 では「Run Job」でスレッド数とメモリを指定する行だけが書き換えられます。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -399,7 +407,7 @@ Material 自身のファイルは Ver.7.0 では編集できません（閲覧�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

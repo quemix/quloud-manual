@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T12:03:28+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Running calculation Jobs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="11. Property" href="property.html" />
+    <link rel="prev" title="9. Creating calculation Jobs" href="calculation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobs_and_models_atom.html">6. Registering a Material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobdetail.html">7. Material details screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Running calculation Jobs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">10.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">10.2. Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#procedure">10.3. Procedure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#open-the-job-you-want-to-run">10.3.1. 1. Open the Job you want to run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-compute-resources">10.3.2. 2. Select compute resources</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cpu-category">10.3.2.1. CPU category</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hpc-category">10.3.2.2. HPC category</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gpu-category">10.3.2.3. GPU category</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#set-the-execution-time-limit">10.3.3. 3. Set the execution time limit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#submit-the-job">10.3.4. 4. Submit the Job</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-settings">10.4. Advanced settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">10.5. Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cancel-a-job">10.6. Cancel a Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#continue-a-job">10.7. Continue a Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#point-consumption">10.8. Point consumption</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#points-reserved-at-submission">10.8.1. Points reserved at submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#points-charged-at-completion">10.8.2. Points charged at completion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">10.9. Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">12. Visualizing calculation results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specifications.html">15. Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/runjob.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>Running calculation Jobs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/runjob.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-calculation-jobs">
+<span id="runjob-section"></span><h1><span class="section-number">10. </span>Running calculation Jobs<a class="headerlink" href="#running-calculation-jobs" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+</div>
+<section id="overview">
+<h2><span class="section-number">10.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>For a Job that uses compute nodes, submit the Job in two steps.</p>
+<ol class="arabic simple">
+<li><p>Click “Run Job” and select compute resources (CPU, HPC or GPU) and an execution time limit.</p></li>
+<li><p>Check the estimated points in the dialog, then click “Run” to submit the Job.</p></li>
+</ol>
+<p>“Effective Mass” runs on the Quloud server. It requires no resource selection
+and consumes no points.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Ver.6.1.2, you entered the MPI process count, thread count, node count
+and time limit as numbers. In Ver.7.0, select a configuration from the
+cards or tables. The dialog displays the hourly point rate and the estimated
+points for your time limit. To enter values directly, click “Open Advanced Settings”.</p>
+</div>
+</section>
+<section id="prerequisites">
+<h2><span class="section-number">10.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The Job must have the status “Registered”. To register one, see <a class="reference internal" href="calculation.html"><span class="doc">Creating calculation Jobs</span></a>.</p></li>
+<li><p>Your tenant must be able to run Jobs. If it has no points left, has exceeded
+its storage limit or is outside its contract period, “This tenant is restricted”
+appears at the top of the screen and you cannot run Jobs.</p></li>
+<li><p>You must have enough points for the run. See “Point consumption” below.</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2><span class="section-number">10.3. </span>Procedure<a class="headerlink" href="#procedure" title="Link to this heading"></a></h2>
+<section id="open-the-job-you-want-to-run">
+<h3><span class="section-number">10.3.1. </span>1. Open the Job you want to run<a class="headerlink" href="#open-the-job-you-want-to-run" title="Link to this heading"></a></h3>
+<p>On the Material details screen, select “Job” from the left menu and click
+the Job name in the list. If its status is “Registered”, “Run Job” appears
+at the top right of the Job details screen.</p>
+<figure class="align-default" id="id1">
+<img alt="Edit Job, Copy Job, Delete Job and Run Job appear at the top right. Job summary shows Registered, with dashes for Started, Finished and Elapsed. Results reads &quot;The job has not been run yet.&quot;" src="../_images/runjob_detail_registered.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.1 </span><span class="caption-text">Job details before a run</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>You can also open the run dialog by selecting “Run” from the three-dot menu
+(⋮) at the right end of the Job’s row.</p>
+</section>
+<section id="select-compute-resources">
+<h3><span class="section-number">10.3.2. </span>2. Select compute resources<a class="headerlink" href="#select-compute-resources" title="Link to this heading"></a></h3>
+<p>For an “Effective Mass” Job, “Run Job” opens the “Submit Job” card. Click
+“Run”. The calculation usually takes a few seconds to a little over ten seconds.</p>
+<figure class="align-default" id="id2">
+<img alt="The Submit Job card explains that effective mass runs on the Quloud server in seconds and consumes no points. It has Cancel and Run buttons and no resource settings." src="../_images/runjob_dialog_inprocess.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.2 </span><span class="caption-text">Submit Job card for a Job that does not use compute nodes (Effective Mass)</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This screenshot shows the Japanese interface.</p>
+</div>
+<p>For Jobs that use compute nodes, such as “Electrostatic Potential”, “Run
+Job” opens the “Submit Job — Select Instance” dialog. Select “CPU”, “HPC”
+or “GPU” at the top, then choose one configuration in that category.</p>
+<figure class="align-default" id="id3">
+<img alt="The CPU tab shows six cards with vCPU counts from 2 to 64, memory and point rates per minute. Minute-based and the 2 vCPU card are selected. The execution time limit and estimated points appear below." src="../_images/runjob_dialog_cpu.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.3 </span><span class="caption-text">CPU category in the Submit Job — Select Instance dialog</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Each card or table cell shows the hourly point rate in “Hour-based” mode.
+Switch between “Hour-based” and “Minute-based” at the top right to change
+the units for both the rate and the execution time limit.</p>
+<section id="cpu-category">
+<h4><span class="section-number">10.3.2.1. </span>CPU category<a class="headerlink" href="#cpu-category" title="Link to this heading"></a></h4>
+<p>For calculations on a single node, choose 2, 4, 8, 16, 32 or 64 vCPUs.
+Memory depends on the vCPU count, from 4 GiB for 2 vCPUs to 128 GiB for 64.</p>
+</section>
+<section id="hpc-category">
+<h4><span class="section-number">10.3.2.2. </span>HPC category<a class="headerlink" href="#hpc-category" title="Link to this heading"></a></h4>
+<p>Use this category for calculations that span nodes. Choose 1, 2 or 4 nodes
+for “Standard” (64 vCPUs, 128 GiB and 200 Gbps per node) or for either of
+the two “High-end” configurations.</p>
+<figure class="align-default" id="id4">
+<img alt="The HPC tab shows Standard cards for 1, 2 and 4 nodes, with 2 nodes selected. A High-end table lists the High and Extra High rates for each node count. Cluster and Spread placement options appear below." src="../_images/runjob_dialog_hpc.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.4 </span><span class="caption-text">HPC category with two nodes selected</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>High-end model</p></th>
+<th class="head"><p>Resources per node</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>High</p></td>
+<td><p>96 vCPUs / 192 GiB / 300 Gbps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Extra High</p></td>
+<td><p>192 vCPUs / 384 GiB / 600 Gbps</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selecting two or more nodes displays the placement options.</strong> “Cluster
+(fastest)” places the nodes close together for faster communication.
+“Spread (availability priority)” prioritizes finding available nodes.</p>
+</section>
+<section id="gpu-category">
+<h4><span class="section-number">10.3.2.3. </span>GPU category<a class="headerlink" href="#gpu-category" title="Link to this heading"></a></h4>
+<p>For calculations that use GPUs, select a table cell for the model (GPU
+memory) and number of GPUs you need.</p>
+<figure class="align-default" id="id5">
+<img alt="The GPU tab shows point rates for 1, 4 or 8 GPUs for each model, Middle High (24 GB, A10G), High (48 GB, L40S) and Extra High (96 GB, RTX 6000). One Middle High GPU is selected." src="../_images/runjob_dialog_gpu.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.5 </span><span class="caption-text">GPU category</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This screenshot shows the Japanese interface.</p>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 26.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>GPU memory</p></th>
+<th class="head"><p>GPU counts</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Middle High</p></td>
+<td><p>24 GB (A10G)</p></td>
+<td><p>1 / 4 / 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>High</p></td>
+<td><p>48 GB (L40S)</p></td>
+<td><p>1 / 4 / 8</p></td>
+</tr>
+<tr class="row-even"><td><p>Extra High</p></td>
+<td><p>96 GB (RTX 6000)</p></td>
+<td><p>1 / 4 / 8</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>GPU availability depends on the engine.</strong> If the GPU tab is disabled,
+hover over it to see “This software does not support the GPU tier.”</p>
+<p>Some engines support only one GPU. The columns for other counts are
+disabled, and a note below the table lists the available count.</p>
+<p><strong>Psi4 and LAMMPS with a SevenNet, FairChem UMA or CHGNet interatomic
+potential run as a single process.</strong> In the CPU and HPC categories, the MPI
+process count is fixed at 1. The thread count sets the degree of parallelism.
+In simple settings, selecting a card sets the thread count to the vCPU
+count. If you change the thread count in advanced settings for a CPU Job,
+Quloud uses the instance with the fewest vCPUs that can supply both the
+threads and the memory requested. In the HPC category, you can select only
+one node. A note at the top of the CPU and HPC tabs explains these restrictions.</p>
+</section>
+</section>
+<section id="set-the-execution-time-limit">
+<h3><span class="section-number">10.3.3. </span>3. Set the execution time limit<a class="headerlink" href="#set-the-execution-time-limit" title="Link to this heading"></a></h3>
+<p>At the bottom of the dialog, enter the time allowed for the calculation in
+“Execution Time Limit (–time)”. The maximum depends on the category and unit.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Maximum execution time limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>71 hours in hour-based mode or 4315 minutes in minute-based mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>HPC</p></td>
+<td><p>47 hours in hour-based mode or 2875 minutes in minute-based mode</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td><p>47 hours in hour-based mode or 2875 minutes in minute-based mode</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>At the limit, Quloud stops the calculation and transfers the available
+output before ending the Job.</strong> The calculation is incomplete. The transfer
+can take up to 5 minutes. “Estimated Points (computation stops at the
+specified time)” shows the selected rate multiplied by the time limit. If
+the Job reaches the limit, the transfer time also counts toward the run
+time, so actual point consumption can exceed this estimate.</p>
+</section>
+<section id="submit-the-job">
+<h3><span class="section-number">10.3.4. </span>4. Submit the Job<a class="headerlink" href="#submit-the-job" title="Link to this heading"></a></h3>
+<p>Click “Run”. Quloud displays “Submit succeeded.” and the status changes to
+“Submitted”. If your balance is below the estimated points, Quloud displays
+“Insufficient points for execution.” and does not submit the Job.</p>
+</section>
+</section>
+<section id="advanced-settings">
+<h2><span class="section-number">10.4. </span>Advanced settings<a class="headerlink" href="#advanced-settings" title="Link to this heading"></a></h2>
+<p>To enter the MPI process count, thread count and memory directly, click
+“Open Advanced Settings” at the top right of the dialog.</p>
+<figure class="align-default" id="id6">
+<img alt="Computer Setting &amp; Run shows a CPU badge and a link back to simple settings. The parallelism limit is MPI × Threads = 64. The form lists MPI, threads, nodes, required vCPUs, memory and a time limit set to 60 minutes (3600 seconds). Nodes and required vCPUs are read-only." src="../_images/runjob_dialog_advanced.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.6 </span><span class="caption-text">Advanced compute resource settings</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>The form starts with values from the category you just selected. The
+badge identifies the category.</p></li>
+<li><p>Quloud calculates “Required VCPUs” from the MPI process count, threads
+and memory. You cannot enter it directly.</p></li>
+<li><p>Set the time limit in hours or minutes. The maxima are the same as in
+simple settings. See “3. Set the execution time limit”.</p></li>
+<li><p>For Psi4 and for LAMMPS with SevenNet, FairChem UMA or CHGNet, the MPI
+process count is fixed at 1.</p></li>
+<li><p>Click “Back to Simple Settings” to return to the cards and tables.</p></li>
+</ul>
+</section>
+<section id="results">
+<h2><span class="section-number">10.5. </span>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<p>Track the Job’s progress by its status.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Registered</p></td>
+<td><p>The Job is registered and has not run. Only Jobs with this status can be submitted.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Submitted</p></td>
+<td><p>The compute server has received the Job and it is waiting to run.</p></td>
+</tr>
+<tr class="row-even"><td><p>Prepared</p></td>
+<td><p>A compute node failed and the Job is waiting to resume. After three node
+failures, or if the Job has not resumed 30 minutes after the last failure,
+Quloud stops the Job and changes its status to “Failed”. In this case
+the Job consumes no points.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Running</p></td>
+<td><p>The calculation is in progress.</p></td>
+</tr>
+<tr class="row-even"><td><p>Succeeded</p></td>
+<td><p>The calculation finished successfully.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failed</p></td>
+<td><p>The calculation ended abnormally.</p></td>
+</tr>
+<tr class="row-even"><td><p>Timeout</p></td>
+<td><p>The calculation reached its time limit and stopped.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cancelled</p></td>
+<td><p>The Job was cancelled.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Check the status and times in “Job summary” on the Job details screen.</p>
+<figure class="align-default" id="id7">
+<img alt="Job summary shows Succeeded, the start and finish times, 10.387 seconds elapsed, software, workflow, and creation and update dates. Below it, the green Calculation Result card shows OK and code QE_SUCCESS. Results has three step tabs and a Parse Results button." src="../_images/runjob_summary_succeeded.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.7 </span><span class="caption-text">Job summary after a successful run</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>“Elapsed” is the number of seconds between the start and finish times.
+The interval from submission to completion also includes the handoff to
+the compute server and retrieval of results, so the two times differ.</p>
+<p>Select “Compute” in the left menu to see the resources used for the Job.</p>
+<figure class="align-default" id="id8">
+<img alt="The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours (86400 seconds). The Log section appears below." src="../_images/runjob_compute_resource.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 10.8 </span><span class="caption-text">Compute resources used for the Job</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>For instructions on viewing results, see <a class="reference internal" href="visualization.html"><span class="doc">Visualizing calculation results</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>The Job details screen refreshes about every 20 seconds while the status
+is “Submitted”, “Prepared” or “Running”.</strong> The status in “Job summary”,
+the log and the file list all update. Updates pause while you are viewing
+another browser tab.</p>
+<p><strong>List screens, including the Job lists on the Project details screen
+and the home screen, do not refresh automatically.</strong> Reload the page to
+see status changes there.</p>
+</div>
+<p>Select “Log” on the Job details screen to see the calculation log. <strong>During a
+run, the end of the log updates about every 20 seconds while you are viewing
+the screen.</strong> For help interpreting the log, see <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a>.</p>
+</section>
+<section id="cancel-a-job">
+<h2><span class="section-number">10.6. </span>Cancel a Job<a class="headerlink" href="#cancel-a-job" title="Link to this heading"></a></h2>
+<p>For a “Submitted”, “Prepared” or “Running” Job, click “Cancel Job” at the
+top right. The confirmation asks whether to cancel the execution of the
+named Job. Click “Cancel Job” to stop the calculation on the compute server.
+Quloud displays “Cancellation requested.” and the status changes to
+“Cancelled” shortly afterward. Click “Back” to close the dialog and let the
+Job continue. Selecting “Cancel” from the Job’s three-dot menu (⋮) opens
+the same confirmation.</p>
+<p>When you cancel a running Job, Quloud retrieves the output files written so
+far. Open “Files” on the Job details screen to see what it retrieved. The
+“Calculation Result” card displays an interruption warning. If the output
+is large and the node stops before the transfer finishes, only part of the
+output may be available.</p>
+<p>A cancelled Job consumes points for the time it ran.</p>
+</section>
+<section id="continue-a-job">
+<h2><span class="section-number">10.7. </span>Continue a Job<a class="headerlink" href="#continue-a-job" title="Link to this heading"></a></h2>
+<p>OpenMX and HybMD Jobs can resume from the end of a previous run. The status
+of the original Job determines whether it can be continued.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Engine</p></th>
+<th class="head"><p>Eligible status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>Failed / Timeout / Cancelled</p></td>
+</tr>
+<tr class="row-odd"><td><p>HybMD</p></td>
+<td><p>Succeeded / Failed / Timeout / Cancelled</p></td>
+</tr>
+</tbody>
+</table>
+<p>For an eligible Job, click “Continue Job” at the top right.</p>
+<ul class="simple">
+<li><p>The same dialog as “Run Job” opens. Select the resources and time limit for the new run.</p></li>
+<li><p><strong>You cannot change the inputs.</strong> The new run uses the original Job’s results.</p></li>
+<li><p>The continuation is a separate Job. “Continuation history” on the Job
+details screen shows its relationship to the original.</p></li>
+</ul>
+<p>HybMD can also extend a successful MD run. The new Job receives a copy of
+the restart trajectory, including the recorded positions and velocities.
+A positive random seed normally increases by 1. A zero or blank seed stays
+as it was. See “Notes on HybMD” in <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p>
+<p>“Continue Job” appears only for eligible Jobs.</p>
+</section>
+<section id="point-consumption">
+<h2><span class="section-number">10.8. </span>Point consumption<a class="headerlink" href="#point-consumption" title="Link to this heading"></a></h2>
+<p>“Effective Mass” consumes no points. The following rules apply to Jobs that
+use compute nodes, including “Electrostatic Potential”. Check your balance
+under “Usage information” (ⓘ) in the header or on the “Usage Status” screen.
+See <a class="reference internal" href="header.html"><span class="doc">Header menu</span></a>.</p>
+<section id="points-reserved-at-submission">
+<h3><span class="section-number">10.8.1. </span>Points reserved at submission<a class="headerlink" href="#points-reserved-at-submission" title="Link to this heading"></a></h3>
+<p>When you submit a Job, Quloud reserves the amount shown under “Estimated
+Points”. These points are unavailable to other Jobs until this one ends.</p>
+<p><strong>Quloud uses the estimate at the time limit to decide whether you can
+submit the Job.</strong> Your balance, after subtracting the points reserved for
+running Jobs, must cover this estimate.</p>
+</section>
+<section id="points-charged-at-completion">
+<h3><span class="section-number">10.8.2. </span>Points charged at completion<a class="headerlink" href="#points-charged-at-completion" title="Link to this heading"></a></h3>
+<p>When the Job ends, Quloud charges for the time it actually ran. If it ends
+early, the unused part of the reservation returns to your balance.</p>
+<ul class="simple">
+<li><p>Runs under 60 seconds are charged as 60 seconds.</p></li>
+<li><p>Disk usage also consumes points.</p></li>
+</ul>
+</section>
+</section>
+<section id="notes">
+<h2><span class="section-number">10.9. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>A calculation stops when it reaches the time limit.</strong> Allow enough time
+when you run a large system.</p></li>
+<li><p><strong>You cannot edit a submitted Job.</strong> “Edit Job” appears only for a
+“Registered” Job. To rerun a Job with different inputs, select “Copy Job”
+and edit the copy.</p></li>
+<li><p><strong>You cannot delete a Job while it is active.</strong> “Delete Job” is hidden for
+“Submitted”, “Prepared” and “Running” Jobs. You can delete a Job after it ends.</p></li>
+<li><p>If you select “Output files” as the source in “Copy Job”, wait for the
+input files to finish copying before running the new Job. The Job details
+screen shows the copy in progress and disables “Run Job”. Large outputs
+can take tens of minutes to copy. Deleting the new Job during the copy
+displays “Copy cancelled.” To start again, select “Copy Job” on the original.</p></li>
+<li><p>If your tenant has disabled the engine, “Run Job” is disabled and the
+screen shows “The selected engine has been disabled.”</p></li>
+<li><p>See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a> for restrictions and known issues by engine.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="calculation.html" class="btn btn-neutral float-left" title="9. Creating calculation Jobs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="property.html" class="btn btn-neutral float-right" title="11. Property" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

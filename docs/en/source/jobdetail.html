@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T11:14:35+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Material details screen</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8. Modeling" href="modeling.html" />
+    <link rel="prev" title="6. Registering a Material" href="jobs_and_models_atom.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobs_and_models_atom.html">6. Registering a Material</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Material details screen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">7.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#property">7.2. Property</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#edit-the-name-or-description">7.2.1. Edit the name or description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#view-the-initial-structure">7.2.2. View the initial structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#view-saved-properties">7.2.3. View saved Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#job">7.3. Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#material">7.4. Material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#file">7.5. File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#move-or-delete-a-material">7.6. Move or delete a Material</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#move-to-another-project">7.6.1. Move to another Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-a-material">7.6.2. Delete a Material</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runjob.html">10. Running calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">12. Visualizing calculation results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specifications.html">15. Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/jobdetail.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>Material details screen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/jobdetail.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="material-details-screen">
+<span id="jobdetail-section"></span><h1><span class="section-number">7. </span>Material details screen<a class="headerlink" href="#material-details-screen" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+</div>
+<section id="overview">
+<h2><span class="section-number">7.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>To open the details for one Material, click its name in your Project’s
+“Materials” list or on the “Materials” tab of the home screen. Use the menu
+on the left to switch between four panes.</p>
+<figure class="align-default" id="id1">
+<img alt="The expanded menu shows Property selected, followed by Job, Material and File. Delete appears separately at the bottom." src="../_images/jobdetail_rail_expanded.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7.1 </span><span class="caption-text">Left menu with item names visible</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu item</p></th>
+<th class="head"><p>What it opens</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Property”</p></td>
+<td><p>The initial structure and the Properties saved with this Material. This pane opens by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Job”</p></td>
+<td><p>The list of Jobs created from this Material, with links to their details.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Material”</p></td>
+<td><p>The source of this Material and other Materials derived from it.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“File”</p></td>
+<td><p>Input and output files.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Delete”</p></td>
+<td><p>The confirmation dialog for deleting the Material.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Hover over the icons in the left menu to see their names.</strong></p>
+</div>
+</section>
+<section id="property">
+<h2><span class="section-number">7.2. </span>Property<a class="headerlink" href="#property" title="Link to this heading"></a></h2>
+<p>The “Property” pane shows the Material’s name, description and initial structure.</p>
+<figure class="align-default" id="id2">
+<img alt="The Property pane for Si2 shows its name and description above Initial Structure. Modeling and Create Job appear above the 3D viewer and the Crystal Structure table." src="../_images/jobdetail_property_pane.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7.2 </span><span class="caption-text">Property pane for a crystal</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="edit-the-name-or-description">
+<h3><span class="section-number">7.2.1. </span>Edit the name or description<a class="headerlink" href="#edit-the-name-or-description" title="Link to this heading"></a></h3>
+<p>Click the pencil on the “Material Name” row to rename the Material. Press
+Enter to save or Esc to cancel. To edit the description, click the pencil in
+“Description”. Click the check mark to save or the × to cancel.</p>
+</section>
+<section id="view-the-initial-structure">
+<h3><span class="section-number">7.2.2. </span>View the initial structure<a class="headerlink" href="#view-the-initial-structure" title="Link to this heading"></a></h3>
+<p>“Initial Structure” shows the registered atomic structure in 3D. Click in the
+viewer to activate it, then drag to rotate or use the mouse wheel to zoom.</p>
+<p>The tables on the right show information calculated from the structure.
+“Crystal Structure” lists lattice constants, the space group and other
+crystal data. For a molecule, look under “Molecule Structure”. Both types
+also have “Chemical Information” and “Atomic Information” tables.</p>
+<p>Two buttons appear to the right of “Initial Structure”.</p>
+<ul class="simple">
+<li><p>Click “Modeling” to edit the structure and create another Material. See <a class="reference internal" href="modeling.html"><span class="doc">Modeling</span></a>.</p></li>
+<li><p>Click “Create Job” to register a calculation Job that uses this structure. See <a class="reference internal" href="calculation.html"><span class="doc">Creating calculation Jobs</span></a>.</p></li>
+</ul>
+</section>
+<section id="view-saved-properties">
+<h3><span class="section-number">7.2.3. </span>View saved Properties<a class="headerlink" href="#view-saved-properties" title="Link to this heading"></a></h3>
+<p>Results saved as Properties appear below the initial structure, organized by
+group. See <a class="reference internal" href="property.html"><span class="doc">Property</span></a> to add and manage them.</p>
+</section>
+</section>
+<section id="job">
+<h2><span class="section-number">7.3. </span>Job<a class="headerlink" href="#job" title="Link to this heading"></a></h2>
+<p>The “Job” pane lists the Jobs created from this Material.</p>
+<figure class="align-default" id="id3">
+<img alt="The Job list for Al-fcc shows one HybMD Job with the status Succeeded. The Job name is a link, and its three-dot menu is at the right end of the row." src="../_images/jobdetail_job_pane.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7.3 </span><span class="caption-text">Job list in the Job pane</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Click a Job name to open its details. The table links each section of that
+screen to the chapter that explains it.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Chapter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Job summary”, “Compute”</p></td>
+<td><p><a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>“Results”</p></td>
+<td><p><a class="reference internal" href="visualization.html"><span class="doc">Visualizing calculation results</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>“Input”</p></td>
+<td><p><a class="reference internal" href="calculation.html"><span class="doc">Creating calculation Jobs</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>“Log”, “Files”</p></td>
+<td><p><a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>To see which preceding Job you selected when you created a Job, open “Input”
+and expand the step that uses the preceding Job. For example, Step 1 of
+“Effective Mass” links to the band structure Job. If that Job has been deleted
+or you lack permission to view it, the step displays the reason in place of
+the link.</p>
+<p>In the Job list, open the three-dot menu (⋮) at the end of a row to act on
+that Job.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu item</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Run”</p></td>
+<td><p>Start the Job. Available only when its status is “Registered”. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Cancel”</p></td>
+<td><p>Open the cancellation dialog. Available only for Jobs with the status “Submitted”, “Prepared” or “Running”. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Description”</p></td>
+<td><p>Read the Job description.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Edit”</p></td>
+<td><p>Edit the Job name or description.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Delete”</p></td>
+<td><p>Delete the Job.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The “Input” section differs between Jobs created in Ver.6.1.2 or earlier
+and Jobs created in Ver.7.0. See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p>
+</div>
+</section>
+<section id="material">
+<h2><span class="section-number">7.4. </span>Material<a class="headerlink" href="#material" title="Link to this heading"></a></h2>
+<p>Open “Material” to trace where the current structure came from or find other
+Materials created from it.</p>
+<figure class="align-default" id="id4">
+<img alt="For Si-8x8x8, the Source Materials table links to Si2. The Source Job and ParsedResult columns show dashes." src="../_images/jobdetail_material_relations.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7.4 </span><span class="caption-text">Source Materials in the Material pane</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>What it shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Source Materials”</p></td>
+<td><p>For a modeled structure, this table lists the original Material. For a structure saved from a calculation result, it also lists the Job and the result. A dash appears in place of any Material, Job or result you lack permission to view.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Derived Materials”</p></td>
+<td><p>Materials created from the current one that you can view in Projects you belong to.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The pane hides sections with no entries.</p>
+</section>
+<section id="file">
+<h2><span class="section-number">7.5. </span>File<a class="headerlink" href="#file" title="Link to this heading"></a></h2>
+<p>Open “File” to view or download files for this Material or one of its Jobs.</p>
+<figure class="align-default" id="id5">
+<img alt="Select Job is set to initial. The Files table lists four input files with Show and Download icons in each row and Batch Download above the table." src="../_images/jobdetail_file_pane.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7.5 </span><span class="caption-text">File pane showing the Material’s own files</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>Under “Select Job”, choose <code class="docutils literal notranslate"><span class="pre">initial</span></code> for the Material’s own files, or
+select a Job to see its files.</p></li>
+<li><p>For a Job, switch between “Input Files” and “Output Files”.</p></li>
+<li><p>Click “Show” to preview a text file. For output text larger than 2 MB, the
+preview shows only the beginning and end. Click “Download” to save one
+file or “Batch Download” to save a ZIP archive in your browser.</p></li>
+</ul>
+<p>See <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a> for file contents and what to do when downloads are busy.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>You can edit input files only for a Job with the status “Registered”.</strong>
+In Ver.7.0 the Material’s own files are read-only. Before running a Job,
+you can edit its input files directly to specify settings the form does
+not offer. For Psi4, “Run Job” rewrites only the lines that set the
+thread count and memory.</p>
+</div>
+</section>
+<section id="move-or-delete-a-material">
+<h2><span class="section-number">7.6. </span>Move or delete a Material<a class="headerlink" href="#move-or-delete-a-material" title="Link to this heading"></a></h2>
+<section id="move-to-another-project">
+<h3><span class="section-number">7.6.1. </span>Move to another Project<a class="headerlink" href="#move-to-another-project" title="Link to this heading"></a></h3>
+<p>Open the three-dot menu (⋮) at the right of “Material Name”. Choose
+“Move to another Project” and select the destination Project. <strong>All Jobs
+that use the Material move with it.</strong></p>
+</section>
+<section id="delete-a-material">
+<h3><span class="section-number">7.6.2. </span>Delete a Material<a class="headerlink" href="#delete-a-material" title="Link to this heading"></a></h3>
+<p>Choose “Delete” at the bottom of the left menu or from the three-dot menu
+(⋮) on the “Material Name” row.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Deleting a Material also deletes every Job that uses it.</strong> If the dialog
+lists Jobs, review the list and select the confirmation checkbox before you
+click “Delete”.</p>
+</div>
+<p>If a Job in a Project you do not belong to uses the Material, Quloud blocks
+deletion. Ask a member of that Project to handle the deletion.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="jobs_and_models_atom.html" class="btn btn-neutral float-left" title="6. Registering a Material" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="modeling.html" class="btn btn-neutral float-right" title="8. Modeling" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

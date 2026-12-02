@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5. ホーム画面</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -80,6 +81,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/dashboard.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -108,7 +113,7 @@
 <h1><span class="section-number">5. </span>ホーム画面<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -200,12 +205,18 @@
 <td><p>名前・説明・共有するメンバーを変更します。共有するメンバーを変更できるのは管理ユーザー（Owner）だけです。</p></td>
 </tr>
 <tr class="row-even"><td><p>削除</p></td>
-<td><p>プロジェクトを削除します。Status が Submitted・Prepared・Running の Job を含むプロジェクトは削除できません。</p></td>
+<td><p>プロジェクトと、このプロジェクトだけに属する Job・Material を削除します。ほかのプロジェクトにも属する Job・Material は残ります。</p></td>
 </tr>
 </tbody>
 </table>
 <p><strong>「編集」「削除」が出るのは、自分が作成したプロジェクトか、管理ユーザー（Owner）の
-場合だけです。</strong></p>
+場合だけです。</strong> プロジェクト詳細画面の右上にある「⋮」も同じ条件で表示されます。</p>
+<p>次のいずれかに当てはまると、削除できない理由と「プロジェクトとそのジョブ・マテリアルは削除していません。」が表示されます。</p>
+<ul class="simple">
+<li><p>削除対象の Job の Status が Submitted・Prepared・Running のいずれかである</p></li>
+<li><p>削除対象の Job を、削除後も残る Job が先行 Job として参照している</p></li>
+<li><p>削除対象の Material を、削除後も残る Job が使っている</p></li>
+</ul>
 <p>名前を押すとプロジェクト詳細画面に移り、そのプロジェクトのマテリアル・ジョブ・
 プロパティが並びます（<a class="reference internal" href="jobs_and_models_atom.html"><span class="doc">Material の登録</span></a> の章）。</p>
 <div class="line-block">
@@ -309,6 +320,8 @@
 <ul class="simple">
 <li><p><strong>一覧は自動では更新されません。</strong> Job の状態などを見直すには、
 タブの右にある更新アイコンを押すか、画面を再読み込みしてください。</p></li>
+<li><p>「一覧を取得できませんでした」と表示された場合、件数が 0 でもデータがないとは限りません。
+通信状況を確認し、メッセージの「再読み込み」を押してください。</p></li>
 <li><p>テナントが利用制限中の場合は画面上部に警告が表示され、プロジェクト・
 マテリアル・ジョブの作成ができなくなります（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p></li>
 </ul>
@@ -327,7 +340,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 11月 04, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

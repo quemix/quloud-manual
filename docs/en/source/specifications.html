@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T11:55:37+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15. Specifications</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="16. Release notes" href="release_notes.html" />
+    <link rel="prev" title="14. Header menu" href="header.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobs_and_models_atom.html">6. Registering a Material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobdetail.html">7. Material details screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runjob.html">10. Running calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">12. Visualizing calculation results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">15. Specifications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#engines-and-workflows">15.1. Engines and workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflows-available-under-create-job">15.2. Workflows available under “Create Job”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">15.3. Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general-notes-on-running-jobs">15.3.1. General notes on running Jobs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes-in-ver-7-0">15.3.2. Changes in Ver.7.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#notes-by-software">15.3.3. Notes by software</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-quantum-espresso">15.3.3.1. Notes on Quantum ESPRESSO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-openmx">15.3.3.2. Notes on OpenMX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-rsdft">15.3.3.3. Notes on RSDFT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-lammps">15.3.3.4. Notes on LAMMPS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-gromacs">15.3.3.5. Notes on GROMACS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-radonpy">15.3.3.6. Notes on RadonPy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-ase">15.3.3.7. Notes on ASE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-flare">15.3.3.8. Notes on FLARE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-hybmd">15.3.3.9. Notes on HybMD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-psi4">15.3.3.10. Notes on Psi4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-sprkkr">15.3.3.11. Notes on SPRKKR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes-on-quloud-mag">15.3.3.12. Notes on Quloud-Mag</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/specifications.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">15. </span>Specifications</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/specifications.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="specifications">
+<h1><span class="section-number">15. </span>Specifications<a class="headerlink" href="#specifications" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+</div>
+<section id="engines-and-workflows">
+<h2><span class="section-number">15.1. </span>Engines and workflows<a class="headerlink" href="#engines-and-workflows" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="introduction.html"><span class="doc">Introduction</span></a> for the workflows available with each calculation engine.</p>
+</section>
+<section id="workflows-available-under-create-job">
+<h2><span class="section-number">15.2. </span>Workflows available under “Create Job”<a class="headerlink" href="#workflows-available-under-create-job" title="Link to this heading"></a></h2>
+<p>In “Create Job”, choose one item from “ENGINES” and one from “WORKFLOWS”.
+The table lists the 48 available combinations. “Steps run” shows the
+calculations in the order they run for each combination.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Software</p></th>
+<th class="head"><p>Calculation</p></th>
+<th class="head"><p>Capability code</p></th>
+<th class="head"><p>Steps run</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Single-Point SCF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
+<td><p>Single-Point SCF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Lattice Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
+<td><p>Lattice Optimization</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Fixed-Potential Electronic Structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nscf</span></code></p></td>
+<td><p>Single-Point SCF → Fixed-Potential Electronic Structure</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Electronic Band Structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_structure</span></code></p></td>
+<td><p>Single-Point SCF → Fixed-Potential Electronic Structure (Band) → Electronic Band Structure</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb</span></code></p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Density of States</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dos</span></code></p></td>
+<td><p>Single-Point SCF → Fixed-Potential Electronic Structure → Density of States</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Projected Density of States</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">projected_dos</span></code></p></td>
+<td><p>Single-Point SCF → Fixed-Potential Electronic Structure → Projected Density of States</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Effective Mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effective_mass</span></code></p></td>
+<td><p>Effective Mass</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Electrostatic Potential</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">electrostatic_potential</span></code></p></td>
+<td><p>Electrostatic Potential</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Phonon Band Dispersion (matdyn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matdyn_disp</span></code></p></td>
+<td><p>Geometry Optimization → Phonon → Force Constants (q2r) → Phonon Band Dispersion (matdyn)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>Phonon DOS (matdyn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matdyn_dos</span></code></p></td>
+<td><p>Geometry Optimization → Phonon → Force Constants (q2r) → Phonon DOS (matdyn)</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>X-ray Absorption Spectrum (XSpectra)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xspectra</span></code></p></td>
+<td><p>SCF for X-ray Absorption Spectrum → X-ray Absorption Spectrum (XSpectra)</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
+<td><p>Single-Point SCF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
+<td><p>Single-Point SCF</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
+<td><p>Lattice Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
+<td><p>Lattice Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>Electronic Band Structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_structure</span></code></p></td>
+<td><p>Electronic Band Structure</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
+<td><p>Density of States</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dos</span></code></p></td>
+<td><p>Density of States</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>Effective Mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effective_mass</span></code></p></td>
+<td><p>Effective Mass</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
+<td><p>First-Principles MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp_md</span></code></p></td>
+<td><p>Molecular Dynamics</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb</span></code></p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
+<td><p>Exchange Coupling Parameters</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exchange_coupling</span></code></p></td>
+<td><p>Single-Point SCF → Exchange Coupling Parameters</p></td>
+</tr>
+<tr class="row-even"><td><p>RSDFT</p></td>
+<td><p>Single-Point SCF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
+<td><p>Single-Point SCF</p></td>
+</tr>
+<tr class="row-odd"><td><p>RSDFT</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>RSDFT</p></td>
+<td><p>Lattice Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
+<td><p>Lattice Optimization</p></td>
+</tr>
+<tr class="row-odd"><td><p>RSDFT</p></td>
+<td><p>Electronic Band Structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_structure</span></code></p></td>
+<td><p>Electronic Band Structure</p></td>
+</tr>
+<tr class="row-even"><td><p>RSDFT</p></td>
+<td><p>Density of States</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dos</span></code></p></td>
+<td><p>Density of States</p></td>
+</tr>
+<tr class="row-odd"><td><p>RSDFT</p></td>
+<td><p>First-Principles MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp_md</span></code></p></td>
+<td><p>Molecular Dynamics</p></td>
+</tr>
+<tr class="row-even"><td><p>ASE-MD</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-odd"><td><p>ASE-MD</p></td>
+<td><p>Lattice Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
+<td><p>Lattice Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>ASE-MD</p></td>
+<td><p>Machine-Learning Potential MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ml_md</span></code></p></td>
+<td><p>Machine-Learning Potential MD</p></td>
+</tr>
+<tr class="row-odd"><td><p>ASE-MD</p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb</span></code></p></td>
+<td><p>NEB (Nudged Elastic Band)</p></td>
+</tr>
+<tr class="row-even"><td><p>LAMMPS</p></td>
+<td><p>Classical MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">classical_md</span></code></p></td>
+<td><p>Classical MD</p></td>
+</tr>
+<tr class="row-odd"><td><p>LAMMPS</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>FLARE + Quantum ESPRESSO</p></td>
+<td><p>On-the-fly Machine-Learning Potential Generation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ml_ff</span></code></p></td>
+<td><p>Machine-Learning Potential MD → Single-Point SCF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quloud-Mag</p></td>
+<td><p>LLG Dynamics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">llg_dynamics</span></code></p></td>
+<td><p>LLG Dynamics</p></td>
+</tr>
+<tr class="row-even"><td><p>Quloud-Mag</p></td>
+<td><p>Magnetic Monte Carlo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">monte_carlo_mag</span></code></p></td>
+<td><p>Magnetic Monte Carlo</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPRKKR</p></td>
+<td><p>Single-Point SCF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
+<td><p>Single-Point SCF</p></td>
+</tr>
+<tr class="row-even"><td><p>SPRKKR</p></td>
+<td><p>Exchange Coupling Parameters</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exchange_coupling</span></code></p></td>
+<td><p>Exchange Coupling Parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p>GROMACS</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>GROMACS</p></td>
+<td><p>Classical MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">classical_md</span></code></p></td>
+<td><p>Classical MD</p></td>
+</tr>
+<tr class="row-odd"><td><p>HybMD</p></td>
+<td><p>Machine-Learning Potential MD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ml_md</span></code></p></td>
+<td><p>Machine-Learning Potential MD → Single-Point SCF</p></td>
+</tr>
+<tr class="row-even"><td><p>RadonPy</p></td>
+<td><p>Polymer Density</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_density</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD</p></td>
+</tr>
+<tr class="row-odd"><td><p>RadonPy</p></td>
+<td><p>Solubility Parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_sp</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD → Solubility Parameter</p></td>
+</tr>
+<tr class="row-even"><td><p>RadonPy</p></td>
+<td><p>Glass Transition Temperature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_tg</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD → Glass Transition Temperature</p></td>
+</tr>
+<tr class="row-odd"><td><p>RadonPy</p></td>
+<td><p>Thermal Conductivity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_tc</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD → Thermal Conductivity</p></td>
+</tr>
+<tr class="row-even"><td><p>RadonPy</p></td>
+<td><p>Young’s Modulus (Mechanical Properties)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_elong</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD → Young’s Modulus (Mechanical Properties)</p></td>
+</tr>
+<tr class="row-odd"><td><p>RadonPy</p></td>
+<td><p>Complex Dielectric Constant</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">polymer_dielectric</span></code></p></td>
+<td><p>QM Geometry Optimization &amp; RESP Charges → Polymer Equilibration MD → Complex Dielectric Constant</p></td>
+</tr>
+<tr class="row-even"><td><p>Psi4</p></td>
+<td><p>Single-Point SCF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
+<td><p>Single-Point SCF</p></td>
+</tr>
+<tr class="row-odd"><td><p>Psi4</p></td>
+<td><p>Geometry Optimization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
+<td><p>Geometry Optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>Psi4</p></td>
+<td><p>Molecular Vibration Analysis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code></p></td>
+<td><p>Geometry Optimization → Molecular Vibration Analysis</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="notes">
+<h2><span class="section-number">15.3. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<section id="general-notes-on-running-jobs">
+<h3><span class="section-number">15.3.1. </span>General notes on running Jobs<a class="headerlink" href="#general-notes-on-running-jobs" title="Link to this heading"></a></h3>
+<p>If AWS runs out of compute resources, a Job may stay in the “Prepared” status
+for several hours after you click “Run”.</p>
+<p><strong>A Job may show “Succeeded” even if the calculation failed.</strong></p>
+</section>
+<section id="changes-in-ver-7-0">
+<h3><span class="section-number">15.3.2. </span>Changes in Ver.7.0<a class="headerlink" href="#changes-in-ver-7-0" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>While the Job details screen is open, the output file list, logs and status
+update automatically as the Job runs. Until Quloud transfers a file, you
+can see only its name, size and last modification time. You can view and
+download its contents after the calculation finishes. See <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a> and
+<a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></li>
+<li><p>If a Quantum ESPRESSO calculation fails to converge, the Job status changes
+to “Failed”. In a multistep workflow such as Electronic Band Structure or
+Density of States, the remaining steps do not run if the SCF calculation
+fails to converge.</p></li>
+<li><p>If any expected output files are missing, the Job receives a separate result
+code. Its status stays the same.</p></li>
+<li><p>The Job details screen and the “Edit Job” dialog show different information
+for Jobs created in Ver.6.1.2 or earlier and Jobs created in Ver.7.0.</p></li>
+<li><p>For some Jobs created before the migration, the “Material” column in the
+Job list is blank.</p></li>
+</ul>
+</section>
+<section id="notes-by-software">
+<h3><span class="section-number">15.3.3. </span>Notes by software<a class="headerlink" href="#notes-by-software" title="Link to this heading"></a></h3>
+<p>The following notes describe limitations and settings for each engine.</p>
+<section id="notes-on-quantum-espresso">
+<h4><span class="section-number">15.3.3.1. </span>Notes on Quantum ESPRESSO<a class="headerlink" href="#notes-on-quantum-espresso" title="Link to this heading"></a></h4>
+<p>For any Quantum ESPRESSO Job, increasing the thread count can make the
+calculation take longer.</p>
+<p><strong>“Hybrid (HSE06)” is available again as an exchange-correlation functional
+as of Ver.7.0.1.</strong> You can select it for Single-Point SCF, Geometry
+Optimization and Lattice Optimization. You can also use it for four workflows
+that start with SCF, namely Fixed-Potential Electronic Structure, Electronic Band
+Structure, Density of States (DOS) and Projected Density of States (PDOS).
+It is unavailable for phonon calculations, NEB, X-ray Absorption Spectrum
+(XSpectra), FLARE and calculations with noncollinear magnetism. Use only
+norm-conserving pseudopotentials. For Electronic Band Structure, enable
+“Using Symmetry” and leave spin polarization off. HSE06 substantially
+increases calculation time.</p>
+<p>Step 1 of “Effective Mass” excludes band structures obtained by HSE06
+interpolation. Even if you can select a Job, the effective mass calculation
+will end with the status “Failed” if a band crosses the Fermi level.</p>
+<p>After an SCF calculation with smearing converges, Quloud checks the
+occupation of the highest band at each k point. If any occupation exceeds
+0.001, Quloud multiplies the number of bands by 1.5, rounds the result up
+to a whole number and reruns the calculation. It retries at most twice. This can
+increase calculation time and change the result compared with earlier
+versions. The check excludes NEB calculations. If a retry has enough bands,
+the calculation result message shows the original and revised band counts.
+If the second increase still leaves too few bands, the calculation ends
+with an error.</p>
+<p>Jobs created with GGA-PBEsol before Ver.7.0.1 omit the PBEsol setting from
+the input file and run with GGA-PBE. Any results already obtained used
+GGA-PBE as well. To calculate with PBEsol, create a new Job.</p>
+<p><strong>For collinear and noncollinear magnetism in Quantum ESPRESSO, you can set
+the initial spin only by element.</strong> Choose collinear or noncollinear
+magnetism under “Spin”. Under “Pseudopotential”, set “Initial Magnetic Moment
+(starting_magnetization)” for each element. If a Job created in Ver.6.1.2
+or earlier specifies different values for atoms of the same element, Quloud
+uses their average.</p>
+<p>For metallic materials, check the band structure plot when interpreting the
+valence band maximum, conduction band minimum and band gap. Quloud does not
+test whether a material is metallic. It displays these values in the same
+format as for semiconductors and insulators. For example, the reported
+valence band maximum may lie above the conduction band minimum.</p>
+<p>When you upload a file such as a pseudopotential, its name can contain
+letters and digits, Japanese characters (such as kanji and kana), periods
+(<code class="docutils literal notranslate"><span class="pre">.</span></code>), hyphens (<code class="docutils literal notranslate"><span class="pre">-</span></code>), plus signs (<code class="docutils literal notranslate"><span class="pre">+</span></code>) and underscores (<code class="docutils literal notranslate"><span class="pre">_</span></code>).
+Quloud replaces other symbols, including spaces and parentheses, with
+<code class="docutils literal notranslate"><span class="pre">_</span></code>. Check the filename after uploading.</p>
+<p>For X-ray Absorption Spectrum (XSpectra), the following restrictions apply.</p>
+<ul class="simple">
+<li><p>You cannot select noncollinear magnetism under “Spin”. The X-ray absorption
+calculation does not support it.</p></li>
+<li><p><strong>Input files from Ver.6.1.1 or earlier do not load the absorbing site
+correctly. To run the calculation, create a new Job in Ver.6.1.2 or later.</strong></p></li>
+<li><p>“X-ray k vector” and “X-ray epsilon” (the polarization vector) use
+Cartesian components. Before Ver.7.0.1, the components were coefficients
+of the lattice vectors, so the same values can give different directions.
+The default vectors (0 0 1) and (1 0 0) are perpendicular for any lattice.
+The Cartesian axes follow the standard Quantum ESPRESSO orientation. For
+some crystal systems, this can differ from the orientation in the model view.</p></li>
+<li><p>For a quadrupole calculation, the two vectors must be perpendicular.
+Otherwise, an error appears when you create the Job or save it in “Edit Job”.</p></li>
+<li><p>For Li, B, C, N, O and F as the absorbing atom, only the K edge is available
+under “X-ray Absorption Edge”. There are no L-edge core-hole pseudopotentials
+for these elements.</p></li>
+</ul>
+</section>
+<section id="notes-on-openmx">
+<h4><span class="section-number">15.3.3.2. </span>Notes on OpenMX<a class="headerlink" href="#notes-on-openmx" title="Link to this heading"></a></h4>
+<p>OpenMX uses pseudoatomic basis functions and supports a limited set of
+elements. When creating or running a Job, check Tables 1 and 2 in the
+<a class="reference external" href="https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf">OpenMX Ver.3.9 User’s Manual (Japanese)</a>.</p>
+<p><strong>For Exchange Coupling Parameters, use more than one MPI process. The
+default of one MPI process gives an error.</strong></p>
+</section>
+<section id="notes-on-rsdft">
+<h4><span class="section-number">15.3.3.3. </span>Notes on RSDFT<a class="headerlink" href="#notes-on-rsdft" title="Link to this heading"></a></h4>
+<p>If a model is large or contains heavy elements, the calculation can run out
+of memory. Increase the thread count and run the calculation again. More
+threads can also increase calculation time. <strong>Too many threads can cause an
+error, so choose a count appropriate for your calculation.</strong></p>
+<p><strong>When running a Job by uploading the input files directly, you cannot
+upload the initial spin file</strong> <code class="docutils literal notranslate"><span class="pre">fort.980</span></code>.</p>
+</section>
+<section id="notes-on-lammps">
+<h4><span class="section-number">15.3.3.4. </span>Notes on LAMMPS<a class="headerlink" href="#notes-on-lammps" title="Link to this heading"></a></h4>
+<p>When creating a Job, you can upload an interatomic potential file only if it has one
+of these extensions.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.eam</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.meam</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.tersoff</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.tersoff.mod</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.tersoff.modc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.ann</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.flare</span></code></p></li>
+</ul>
+<p>To use your own FLARE potential for Geometry Optimization or Classical MD,
+select “FLARE (Self-Made Machine-Learning Potential)” under “Interatomic
+Potential”. “FLARE Job (Source of the Potential)” lists successful FLARE
+Jobs that produced <code class="docutils literal notranslate"><span class="pre">lmp.flare</span></code> and belong to one of your Projects. If the list is
+empty, check that a Job meets these conditions. If a previous selection
+disappears from the list, follow the message and select a Job again.</p>
+<p>Once you create a Job, you cannot replace an uploaded interatomic potential
+file in “Edit Job”. Create a new Job to use a different file.</p>
+<p>With SevenNet, FairChem UMA or CHGNet as the interatomic potential, the CPU
+and HPC categories use one MPI process. The HPC category uses one node.
+Set the number of threads to control parallelism. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
+<p>For other potentials in the CPU and HPC categories, setting two or more
+threads enables multithreaded force calculations only for potentials with
+an OpenMP implementation, such as EAM and Tersoff. Potentials without one,
+such as MEAM, BOP and SNAP, use one thread per MPI process to compute forces.</p>
+<p>“Supercell Replicate” allows up to 100,000 atoms after replication. Multiply
+the original atom count by the replication factors along a, b and c. If the
+result exceeds the limit, an error appears when you create the Job or save
+your edits.</p>
+<p>A calculation on a large model with the CHGNet potential can run out of
+memory. If this happens, increase the memory in the advanced settings in
+“Run Job” and rerun the calculation.</p>
+<p>For molecular dynamics, keep the following points in mind.</p>
+<ul class="simple">
+<li><p>Too many MD steps can exhaust memory and prevent the “Atomic Structure
+Trajectory” animation from appearing.</p></li>
+<li><p>The filename for mean-squared displacement (MSD) data changed in Ver.6.1.
+MSD data from Ver.6.0 or earlier no longer appear in the graph.</p></li>
+</ul>
+<p>Set the temperature and pressure for molecular dynamics under “Temperature
+Schedule”.</p>
+<p>With FairChem UMA, the schedule allows one row (one interval), so “Add row”
+is hidden. The available ensembles are NVE and NVT. If you switch to FairChem
+UMA in a Job with two or more rows or with the NPT ensemble, the form
+explains why you cannot click “Create” or, in “Edit Job”, “Save”.</p>
+<p>For Geometry Optimization, check convergence under “Calculation Result” on
+the Job details screen. A Job can end with the status “Succeeded” before
+it converges, for example when it reaches the maximum iteration count. In
+that case the result shows a warning. A warning also appears if optimization
+stops at the energy tolerance (<code class="docutils literal notranslate"><span class="pre">etol</span></code>) while the final force 2-norm
+exceeds the force tolerance (<code class="docutils literal notranslate"><span class="pre">ftol</span></code>).</p>
+</section>
+<section id="notes-on-gromacs">
+<h4><span class="section-number">15.3.3.5. </span>Notes on GROMACS<a class="headerlink" href="#notes-on-gromacs" title="Link to this heading"></a></h4>
+<p>GROMACS generates the topology file, which defines the force field and
+bonds, from the input structure. There is no field for uploading a topology.
+AmberTools parameterizes organic molecules using the GAFF2 force field and
+AM1-BCC charges. You cannot change the force field or charge calculation
+method. For water, choose a “Water model”. The default is TIP3P.</p>
+<p>GROMACS supports pure organic substances and mixtures of organic molecules. It does
+not support biomolecular force fields, metals or structures with periodic
+covalent networks. Water and monatomic ions such as Na⁺ and Cl⁻ have
+built-in models. Apart from species with a built-in model, molecules must
+contain hydrogen. Hydrogen-free polyatomic ions such as NO₃⁻ are unsupported.</p>
+<p><strong>If the system contains charged molecules, specify their charges under
+“Net Charge per Species” when creating the Job.</strong> In each row, enter a
+case-sensitive formula such as <code class="docutils literal notranslate"><span class="pre">NH4</span></code> or <code class="docutils literal notranslate"><span class="pre">CH3COO</span></code> and a nonzero integer
+charge from −4 to +4. Quloud treats unlisted species as neutral. Omit water
+and monatomic ions because their models define their charges. Include
+counterions so that the total charge is zero. The Job fails at run time if
+a specified formula matches no species in the structure or if the total
+charge is nonzero.</p>
+<p><strong>The shortest cell edge must be at least 11.2 Å to create a Job.</strong> A
+smaller cell cannot accommodate the electrostatic cutoff radius. Enlarge
+the cell using the lattice parameters in the Modeler. A small cell can
+also prevent the electrostatic energy from converging in a sparse system
+with few molecules. In “Add Cell”, you can set the padding around the
+molecule. The default is 35 Å. Materials created with “Add Cell” before
+Ver.7.0.2 have 10 Å of padding and may have a cell that is too small.</p>
+<p>If the structure contains an unsupported element, the error appears when
+you run the Job, after Job creation.</p>
+<p>Automatic topology generation can take up to about 10 minutes per molecular
+species. Wait for it to finish even if you see no progress indicator.</p>
+<p>If geometry optimization does not converge within the maximum number of
+steps, the Job status stays “Succeeded”. The calculation result on the Job
+details screen shows a warning that the calculation did not converge.
+Check it before using the results.</p>
+<p>If you created a Classical MD Job before Ver.7.0.1 and have yet to run it,
+check its ensemble and thermostat. If it uses NPT or the Berendsen thermostat,
+running it as saved gives an error. Create a new Job.</p>
+</section>
+<section id="notes-on-radonpy">
+<h4><span class="section-number">15.3.3.6. </span>Notes on RadonPy<a class="headerlink" href="#notes-on-radonpy" title="Link to this heading"></a></h4>
+<p>RadonPy Jobs require a Material with SMILES information. Only Materials
+registered from a polymer preset qualify. RadonPy is unavailable for
+Materials registered by other methods, including a PubChem search or a
+crystal structure file upload.</p>
+<p>For a solubility parameter calculation, set the number of polymer chains
+to an integer from 2 to 31. Values outside this range give an error in
+“Create Job” and prevent you from creating the Job.</p>
+<p>The resources you choose in “Run Job” determine the thread count, MPI
+process count and GPU use automatically. There are no separate fields for
+these settings. RadonPy runs on a single node. Even if you select two or
+more nodes in the HPC category, it uses only the first.</p>
+</section>
+<section id="notes-on-ase">
+<h4><span class="section-number">15.3.3.7. </span>Notes on ASE<a class="headerlink" href="#notes-on-ase" title="Link to this heading"></a></h4>
+<p><strong>If you select fairchem as the machine-learning potential provider, use
+more than one MPI process. The default of one MPI process gives an error.</strong></p>
+<p><strong>For Energy Barrier (NEB), the cell data for the initial and final
+structures must match exactly or the calculation fails.</strong></p>
+</section>
+<section id="notes-on-flare">
+<h4><span class="section-number">15.3.3.8. </span>Notes on FLARE<a class="headerlink" href="#notes-on-flare" title="Link to this heading"></a></h4>
+<p>To select “Restart”, open the previous FLARE Job with “Copy Job” and choose
+“Output files” as the copy source. If any required restart checkpoint files
+are missing from the inputs, the form explains why when you create or edit
+the Job.</p>
+<p>For “Number of Steps”, enter the total including steps already completed.
+It must exceed the step reached in the previous Job. Of the on-the-fly
+(OTF) settings, you can change the step count and “Write Model Verbosity”.
+Fields such as the time step, temperature and uncertainty threshold are
+disabled. The calculation uses the values from the previous Job’s checkpoint.
+Specify the Quantum ESPRESSO settings for the reference calculation in the
+new Job.</p>
+<p><strong>On-the-fly MD ignores the per-atom initial spins and constraints you set
+under “spin” and “constraints” in the site property settings.</strong></p>
+</section>
+<section id="notes-on-hybmd">
+<h4><span class="section-number">15.3.3.9. </span>Notes on HybMD<a class="headerlink" href="#notes-on-hybmd" title="Link to this heading"></a></h4>
+<p>Increasing the thread count does not shorten calculation time and can make
+the calculation take longer. To shorten the run, increase the MPI process
+count.</p>
+<p>The only supported choice under “MLIP Device” is the CPU. You cannot select a GPU.</p>
+<p>In “Edit Job”, if you replace just one of the continuation files (trajectory
+or density), the other field does not show which file is already attached.
+Check which file you intend to replace.</p>
+<p>To continue a calculation, either upload the files directly or select a
+completed Job and use “Continue Job”. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>. “Continue Job”
+carries over the original Job’s trajectory and pseudopotential files. A
+positive integer random seed normally increases by one, for example from
+111 to 112. The sequence wraps within the range 1 to 2,147,483,647. A seed
+of zero or a blank value stays as it is.</p>
+<p>The default “Core Width” is the recommended value for each element and
+pseudopotential family (BLPS or HQLPP). Before you select a file, or if
+Quloud cannot identify the family, it uses the BLPS recommendation.</p>
+<p>Quloud checks the element in an uploaded pseudopotential file against the
+element in the structure. A mismatch gives an error when you create the Job,
+save it in “Edit Job” or run it with “Continue Job”. Check the element
+yourself for formats that contain no element information. These include
+<code class="docutils literal notranslate"><span class="pre">.recpot</span></code> files for BLPS, goLPS and DFT-MUEC, and <code class="docutils literal notranslate"><span class="pre">.cpi</span></code> files for OEPP.</p>
+</section>
+<section id="notes-on-psi4">
+<h4><span class="section-number">15.3.3.10. </span>Notes on Psi4<a class="headerlink" href="#notes-on-psi4" title="Link to this heading"></a></h4>
+<p>Psi4 is available only for molecular Materials. You cannot select it for a
+crystal Material.</p>
+<p>If you select ROHF under “Reference”, choose HF or MP2 as the method.
+ROHF does not support DFT exchange-correlation functionals. The form still
+lists them, but if you select an unsupported combination, “Create” or
+“Save” in “Edit Job” gives an error and the Job is not created or saved.</p>
+<p>Some basis sets do not support all elements. If the basis set does not
+support an element in the structure, an error appears when you create the
+Job or save your edits.</p>
+<p>If the method is ωB97X-D3BJ, which includes a dispersion correction, or
+MP2, the form hides “van der Waals correction” and “Dispersion Correction
+Type”. For other methods, if you enable “van der Waals correction”, choose
+a type from the table. For an unsupported combination, clicking “Create”
+or “Save” in “Edit Job” gives an error and lists the supported types.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Supported dispersion corrections</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HF, CAM-B3LYP</p></td>
+<td><p>D3(BJ), D3(zero)</p></td>
+</tr>
+<tr class="row-odd"><td><p>B3LYP, PBE</p></td>
+<td><p>D3(BJ), D3(zero), D2, NL</p></td>
+</tr>
+<tr class="row-even"><td><p>M06-2X</p></td>
+<td><p>D3(zero)</p></td>
+</tr>
+</tbody>
+</table>
+<p>NL is unavailable for Geometry Optimization and Molecular Vibration Analysis
+because it lacks an analytic gradient.</p>
+</section>
+<section id="notes-on-sprkkr">
+<h4><span class="section-number">15.3.3.11. </span>Notes on SPRKKR<a class="headerlink" href="#notes-on-sprkkr" title="Link to this heading"></a></h4>
+<p><strong>Use a primitive cell in the Modeler whenever possible. SPRKKR does not
+expect a conventional cell and may fail to read its crystal symmetry
+information.</strong></p>
+<p>An SCF Job keeps the status “Succeeded” even if it reaches the iteration
+limit. Check the iteration count and the calculated values as well as the
+status to determine whether the calculation converged.</p>
+<p>For Exchange Coupling Parameters (JXC), Step 1, “Select SCF Result”, lists
+successful SPR-KKR SCF Jobs for the same Material that still have the
+required output. Enter a positive integer for both “Number of k points
+(NKTAB)” and “Number of Energy mesh (NE)”. In itinerant magnets such as
+Fe, Co and Ni, exchange coupling to distant atoms affects the Curie
+temperature. Increase “Maximum distance from atomic site (CLURAD)” and
+check whether the Curie temperature has converged.</p>
+<p>The JXC results appear on the Step 2 tab, “Exchange Coupling Parameters”.
+“Parse Results” selects the Step 1 tab, “Select SCF Result”. Select Step 2
+again to see the Curie temperature and other results.</p>
+</section>
+<section id="notes-on-quloud-mag">
+<h4><span class="section-number">15.3.3.12. </span>Notes on Quloud-Mag<a class="headerlink" href="#notes-on-quloud-mag" title="Link to this heading"></a></h4>
+<p>For Magnetic Monte Carlo, use “Select JXC Result” in Step 1 to select a
+successful SPR-KKR exchange coupling Job for the same Material. It supplies
+the exchange coupling constants.</p>
+<p>“Exchange coupling assignment” defaults to “Shell average (conventional)”.
+With the option beginning “Per bond”, each bond uses its own exchange
+coupling J and Dzyaloshinskii–Moriya interaction (DMI) from a fully
+relativistic (FREL) JXC calculation. This also enables “Simulation cell”,
+which defaults to “Same cell as JXC”. Select the option beginning
+“Conventional cell” to apply the supercell replication factors n1 through n3
+to the conventional cell.</p>
+<p>LLG Dynamics can run directly from the Material’s structure without a prior
+SPRKKR calculation. Set “Time Step” to at most the simulation time. Set
+“Thermalization Time” to zero to skip thermalization or to at least one
+time step to use it. For an alternating magnetic field, choose a time step
+that gives more than two steps per period.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="header.html" class="btn btn-neutral float-left" title="14. Header menu" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="release_notes.html" class="btn btn-neutral float-right" title="16. Release notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

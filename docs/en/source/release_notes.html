@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T11:55:37+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16. Release notes</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="15. Specifications" href="specifications.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobs_and_models_atom.html">6. Registering a Material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobdetail.html">7. Material details screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runjob.html">10. Running calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">12. Visualizing calculation results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specifications.html">15. Specifications</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/release_notes.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">16. </span>Release notes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/release_notes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="release-notes">
+<h1><span class="section-number">16. </span>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
+The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
+preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.</p>
+</div>
+<p><strong>Ver.7.0.3</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>Sign-up</p>
+<ul class="simple">
+<li><p>Changed the service application acknowledgment email to say that the start and end dates will be provided after review if they are still undecided. The provisional registration email now includes the recipient’s organization and department in the salutation.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Invitation screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Last sign in at” was blank for every user in the user list.</p></li>
+<li><p>Fixed an issue where saving a Member unchanged in “Edit User” on the user list produced the message “Failed to change roles” in a tenant with only one Owner.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Home screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where deleting a Project could remove some of its Jobs or Materials even if the Project could not be deleted, for example because it contained a running Job. If deletion is blocked, the Project and all its Jobs and Materials now stay intact.</p></li>
+<li><p>Fixed an issue where a failure to load the Project, Job or Material list on the home screen showed an empty list with a count of zero. A message now explains that the list could not be loaded and offers “Reload”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Registering a Material</p>
+<ul class="simple">
+<li><p>Fixed an issue where registering a Material from a CIF with partial occupancy, such as a site with occupancy below 1, could fail without explanation. The message now explains that structures with partial occupancy are unsupported.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Material details screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Derived Materials” and “Source Materials” in the Material pane on the Material details screen could show Materials or Jobs from Projects you did not belong to.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Modeling screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Interface”, “Surface” (slab generation) or “Cell Transform” could fail to generate a structure without explaining why. The message now gives the reason, such as no interface with matching lattices or a structure that could not be read as a crystal.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Creating calculation Jobs</p>
+<ul class="simple">
+<li><p>Fixed an issue where Job creation and editing rounded values entered with three or more significant digits to two significant digits in fields that use scientific notation, such as convergence thresholds. The fields still display two significant digits, but Quloud saves the value you entered.</p></li>
+<li><p>Fixed an issue where creating multiple Jobs in the same Project at nearly the same time could cause one of them to fail at creation.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Running calculation Jobs</p>
+<ul class="simple">
+<li><p>Changed Quloud to stop a Job stuck in “Prepared” after three compute node failures or if it has not resumed 30 minutes after the last failure. The status changes to “Failed” and the Job consumes no points. The result explains that Quloud could not secure a compute node and suggests trying again later or choosing different resources. Previously, the Job could stay in “Prepared” indefinitely.</p></li>
+<li><p>Fixed an issue where clicking “Run” in “Run Job” gave no feedback if submission failed, for example because the Job had already been submitted from another tab. The dialog now explains why.</p></li>
+<li><p>Fixed an issue where an invalid start time from the compute server, such as a time after the Job ended, could lead to incorrect start and run times on the Job details screen and an incorrect point charge.</p></li>
+<li><p>Fixed an issue where editing a Job’s name or description with the pencil icon on the Job details screen could leave the editor open without a message when saving failed, for example because another Job had the same name.</p></li>
+<li><p>Fixed an issue where cancelling a running Job left out files already written on the compute server. Quloud now collects those outputs in the Job’s files, and the calculation result shows a warning that the run was interrupted.</p></li>
+<li><p>Fixed an issue where deleting a Job while “Copy Job” was copying “Output files” displayed “Error occurred at JOB creation”. The message now reads “Copy cancelled.”</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Property</p>
+<ul class="simple">
+<li><p>Changed “Create Job” in the three-dot menu (⋮) on a Property’s final structure card to open the same “Select Engine / Workflow” dialog as “Create Job” on the Material details screen. The new Job uses the structure of the displayed Material. The previous form did not show or validate some fields correctly. For example, it showed an unused k-grid field for Quantum ESPRESSO DOS with “Hybrid (HSE06)”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Visualizing calculation results</p>
+<ul class="simple">
+<li><p>Added “Brillouin Zone” to the Electronic Band Structure result card to show the Brillouin zone and k-point path.</p></li>
+<li><p>Fixed an issue where choosing “Delete” for a result card registered as a Property gave an error and left the card in place. Deleting the card now also removes it from Property.</p></li>
+<li><p>Fixed an issue where hovering over a point at the end of a plot axis could show the rounded tick label instead of the actual value, for example 2 for a value of 2.48.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Files</p>
+<ul class="simple">
+<li><p>Fixed an issue where downloading large results with “Batch Download” or a directory’s “Download” action could fail after a long wait or without a message. ZIP files now use the browser’s download manager, where you can see progress.</p></li>
+<li><p>Fixed an issue where opening a large output file, such as a calculation log, with “Show” could take a long time and fail to display the file. For output files over 2 MB, the preview now shows the first and last 1 MB. Download the file for the full contents.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>General</p>
+<ul class="simple">
+<li><p>Changed storage usage to update when you delete a Job, Material or Project, and after a Job ends. Previously, usage updated only at the daily recalculation. If deletion brings usage below the limit, the restriction now clears without a page reload.</p></li>
+<li><p>Added access to SPR-KKR, Quloud-Mag and FLARE.</p></li>
+<li><p>Fixed an issue where repeated clicks during Job, Material or Project deletion could give an error. The delete button is now disabled while deletion is in progress. Trying to delete a Job or Material from a tab left open after the item was deleted now displays “Not found”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>Added the “Effective Mass” workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. It runs on the Quloud server and typically takes seconds, sometimes more than ten. It uses no compute node and consumes no points.</p></li>
+<li><p>Added the “Electrostatic Potential” workflow. Select a successful Single-Point SCF, Geometry Optimization or Lattice Optimization Job for the same Material. The calculation outputs the sum of the local ionic and Hartree potentials. The result card plots averages over planes perpendicular to each lattice axis. The three-dimensional values are available in a cube file.</p></li>
+<li><p>Fixed an issue where “Input” on the Job details screen showed the default NSCF k-grid for Jobs such as DOS and PDOS using “Hybrid (HSE06)”. These calculations used the SCF k-grid.</p></li>
+<li><p>Fixed an issue where Electronic Band Structure results had no band plot if the input specified tot_magnetization or if SCF used fixed occupations without smearing.</p></li>
+<li><p>Fixed an issue where the high-symmetry point labels on the horizontal axis of the band plot were shifted by one position. This fix applies only to Jobs run in Ver.7.0.3 or later.</p></li>
+<li><p>Fixed an issue where automatic retries also failed for SCF and similar calculations when the cell was small relative to the MPI process count. The retries had repeated the same calculation with the same settings.</p></li>
+<li><p>Fixed an issue where smearing calculations with too few bands by default could omit states that should be occupied and converge to an incorrect solution without a warning. If the highest band is occupied, Quloud now increases the band count and reruns SCF. Affected Jobs can take longer and give different results than in previous versions.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>Added “FLARE (Self-Made Machine-Learning Potential)” under “Interatomic Potential” for Geometry Optimization and Classical MD. Select a successful FLARE Job under “FLARE Job (Source of the Potential)” to use the potential it generated.</p></li>
+<li><p>Changed “Supercell Replicate” in Geometry Optimization and molecular dynamics to block Job creation if replication would produce more than 100,000 atoms, because the compute node would run out of memory.</p></li>
+<li><p>Changed Geometry Optimization results to show a warning for lack of convergence if optimization stops at the energy tolerance (etol) while the force still exceeds the force tolerance (ftol). Jobs with etol at its default of zero are unaffected.</p></li>
+<li><p>Fixed an issue where disabling and then re-enabling “Box Optimization (box/relax)” in Geometry Optimization hid “Pressure Anisotropy” and ran the calculation with the default “Anisotropic (aniso)” regardless of your selection.</p></li>
+<li><p>Fixed an issue where LAMMPS Jobs in the CPU and HPC categories ran slowly because all processes shared one CPU core when using potentials other than CHGNet, SevenNet and FairChem UMA. Also fixed failures to start on two or more HPC nodes and an issue where selecting two or more threads had no effect. Only potentials with an OpenMP implementation, such as EAM and Tersoff, use multiple threads.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quloud-Mag</p>
+<ul class="simple">
+<li><p>Added “Exchange coupling assignment” to Magnetic Monte Carlo. With “Per bond”, the calculation assigns the exchange coupling (J and DMI) from a fully relativistic (FREL) SPR-KKR calculation to each bond. The default is “Shell average (conventional)”, as in earlier versions.</p></li>
+<li><p>Changed Magnetic Monte Carlo to report magnetization M(T) in μB per site, consistent with the magnetic moment specified in the input. The reported values are half those in previous versions. LLG Dynamics now omits the final magnetization sample at the exact end of the simulation.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>RadonPy</p>
+<ul class="simple">
+<li><p>Changed Solubility Parameter calculations to require at least two polymer chains. With just one chain, the calculation could fail or return a meaningless value.</p></li>
+<li><p>Fixed an issue where step 1 continued to the next calculation even if DFT geometry optimization failed for every conformer. The Job now stops and explains the failure. A message also explains any failure to calculate RESP charges.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Run Job” discarded edits to input files such as psi4_input_step1.in made before the run. Only the thread count and memory are now updated to match the run settings.</p></li>
+<li><p>Fixed an issue where Psi4 Jobs in the CPU and HPC categories ran on one thread regardless of the allocated vCPUs. Psi4 now runs as one process, and the thread count controls parallelism. The HPC category allows one node.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>HybMD</p>
+<ul class="simple">
+<li><p>Changed the default core width from 1.88973 bohr (1 Å) for all elements to the recommended value for each element and pseudopotential family (BLPS or HQLPP). Selecting a pseudopotential file sets the default for that family. The old default could assign Bader charges to the wrong elements and produce incorrect force corrections in calculations with an electric field.</p></li>
+<li><p>Fixed an issue where “Continue Job” carried over atom positions but restarted the calculation with the original Job’s initial velocities. A continuation now also adds one to the original random seed unless it is zero or blank.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
+<p><strong>Ver.7.0.2</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>Home screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where saving an edited Material name or description did not update the Material list, and saving a second time gave an error.</p></li>
+<li><p>Fixed an issue where you could delete a Project containing a Job with the status “Submitted” or “Prepared”. Deletion is now blocked for those statuses as well as “Running”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Registering a Material</p>
+<ul class="simple">
+<li><p>Fixed an issue where registering a Material from an empty or invalid CIF or XYZ file showed a success message. Quloud now explains why registration failed.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Modeling screen</p>
+<ul class="simple">
+<li><p>Changed “Add Cell” to let you set the padding around the molecule. The default is 35 Å. Previously the padding was fixed at 10 Å.</p></li>
+<li><p>Fixed an issue where choosing “Overwrite” when saving a model could appear to succeed after structure file conversion failed. Previously, only the name and description changed. Quloud now shows an error and leaves the Material intact.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Creating calculation Jobs</p>
+<ul class="simple">
+<li><p>Changed workflow selection to exclude Quantum ESPRESSO for molecular Materials. Previously, the form showed an error only after you clicked “Create”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Running calculation Jobs</p>
+<ul class="simple">
+<li><p>Changed “Copy Job” so that when you choose “Output files” as the source, you can run the new Job only after its input files finish copying. The Job details screen shows when the copy is in progress.</p></li>
+<li><p>Fixed an issue where running several Jobs at nearly the same time could exceed the point balance or submit the same Job twice.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Visualizing calculation results</p>
+<ul class="simple">
+<li><p>Fixed an issue where the final structure card or viewer could show the source Job’s structure after you ran a Job created with “Copy Job” and “Output files”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Files</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Show” or “Download” could display [object Object] as the contents of a large file if retrieval failed. A message now explains that the file could not be retrieved.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>General</p>
+<ul class="simple">
+<li><p>Fixed an issue where opening the Job details screen could give an error for some Jobs migrated from Ver.5.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>Changed Electronic Band Structure to apply “Using Symmetry” to the band calculation (NSCF) step. Previously, this step ran without symmetry regardless of the setting.</p></li>
+<li><p>Fixed an issue where spin-polarized SCF results could give incorrect values for the valence band maximum, conduction band minimum and band gap.</p></li>
+<li><p>Fixed an issue where the calculation results omitted the electron count and Fermi energy when the input file specified tot_magnetization.</p></li>
+<li><p>Fixed an issue where a DOS plot labeled the horizontal axis “Energy - E_F (eV)” even though the plot showed energy without subtracting the Fermi energy. The axis now reads “Energy (eV)”, and the tooltip shows the energy and density of states with their units.</p></li>
+<li><p>Fixed an issue where unconverged bands in the NSCF step could cause calculations on complex structures to fail, including Electronic Band Structure, Density of States and Projected Density of States.</p></li>
+<li><p>Fixed an issue where enabling “Using Symmetry” could cause Projected Density of States (PDOS) calculations to fail. The NSCF step for PDOS now runs without symmetry.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>Changed “Energy Convergence Tolerance (etol)” in Geometry Optimization to accept zero and use it as the default. With machine-learning potentials, the calculation could previously report convergence while residual forces remained.</p></li>
+<li><p>Added the option to select eight GPUs in the GPU category for Jobs using the SevenNet interatomic potential.</p></li>
+<li><p>Fixed an issue where LAMMPS Jobs using CHGNet ran on one thread in the CPU and HPC categories regardless of the allocated vCPUs. Like SevenNet and FairChem UMA, CHGNet now uses one process, and the thread count controls parallelism. The HPC category allows one node.</p></li>
+<li><p>Fixed an issue where a molecular dynamics Job could not be created and the form gave no reason if the element pairs for the radial distribution function (RDF) or the elements for mean-squared displacement (MSD) used an invalid format or named an element absent from the structure. The form now lists the allowed pairs or elements.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>Added “Net Charge per Species” to Geometry Optimization and Classical MD. You can specify charges for systems containing molecular ions such as ammonium and acetate.</p></li>
+<li><p>Changed GROMACS to show an error when you create a Job if the shortest cell edge is less than 11.2 Å. Previously, the error appeared only when you ran the Job.</p></li>
+<li><p>Fixed an issue where Classical MD results for systems containing bonded molecules showed values from other quantities for total energy, potential energy, kinetic energy and temperature, and omitted values for the final step.</p></li>
+<li><p>Fixed an issue where Geometry Optimization always failed in the GPU category.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>RadonPy</p>
+<ul class="simple">
+<li><p>Added the option to select the “Solubility Parameter” workflow for up to 31 polymer chains.</p></li>
+<li><p>Fixed an issue where the Polymer Equilibration MD result card could show only the density or no values at all.</p></li>
+<li><p>Fixed an issue where the property calculation in step 3 could fail immediately in the CPU category for Jobs with a large target atom count and many polymer chains.</p></li>
+<li><p>Fixed an issue where a glass transition temperature calculation could report a value outside the cooling range. It now reports that the temperature could not be determined in that case. Also fixed an error that could occur during analysis after the calculation finished.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>Fixed an issue where the final structure in geometry optimization or vibrational analysis could omit chlorine atoms from molecules containing chlorine (Cl).</p></li>
+<li><p>Fixed an issue where a multistep Job that reached its time limit could fail to show results for a recalculated step and could stop before the next step after you reran it using “Copy Job” with “Output files”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
+<p><strong>Ver.7.0.1</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>Modeling screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where clearing “Show Axes” in the settings menu made the model disappear. Also fixed an issue where “Undo” could restore the wrong structure after you applied a supercell and then converted it to a primitive or conventional cell.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Creating calculation Jobs</p>
+<ul class="simple">
+<li><p>Fixed an issue where entering text in an optional numeric field in “Create Job” left “Create” enabled and allowed the Job to be created or saved with an invalid value.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Running calculation Jobs</p>
+<ul class="simple">
+<li><p>Changed the advanced settings in “Run Job” to accept the execution time limit in hours or minutes, as in the simple settings. The Job details screen also shows the limit in hours or minutes.</p></li>
+<li><p>Added a confirmation dialog when cancelling a Job.</p></li>
+<li><p>Changed Jobs that reach their time limit to stop the calculation, transfer the output produced so far, then end. Transfer time of up to five minutes counts toward the run time, so point charges can exceed the estimate. The dialog previously described the figure as the estimated maximum points if the Job was forcibly terminated at the time limit. The label now reads “Estimated Points (computation stops at the specified time)”.</p></li>
+<li><p>Fixed an issue where points due in the future, for example at contract renewal, could let you run a Job that exceeded your current balance and left it negative.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Property</p>
+<ul class="simple">
+<li><p>Fixed an issue where some Properties registered from calculation results displayed incorrectly under “Property” on the Material details screen. Examples included [object Object] for the composition in “Chemical Structure”, negative band gaps for metals and incorrect plots for DOS, phonons, X-ray absorption spectra and MD time series.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Files</p>
+<ul class="simple">
+<li><p>Fixed an issue where “Download” was missing for some log files (.log) in the Job file list.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>General</p>
+<ul class="simple">
+<li><p>Fixed an issue where the Job list showed a blank software name for GROMACS, HybMD, RadonPy and Psi4 Jobs. Sorting by that column could then prevent the list from displaying.</p></li>
+<li><p>Fixed an issue where parts of the English interface still appeared in Japanese, including structure information cards, Job step tabs and calculation result labels.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>Changed XSpectra to interpret the components of “X-ray k vector” and “X-ray epsilon” as Cartesian components. They were previously coefficients of the lattice vectors, so the same entries can now give different directions. This fixes a failure in quadrupole calculations using the default vectors for Materials whose lattice vectors are not perpendicular.</p></li>
+<li><p>Changed the exchange-correlation options to make “Hybrid (HSE06)” available again after it was unavailable in Ver.7.0.0. See the Specifications chapter for supported workflows and conditions. Also fixed an issue where selecting GGA-PBEsol ran the calculation with GGA-PBE.</p></li>
+<li><p>Changed the result code and message on the Job details screen to identify a failure to converge in NEB, the phonon step of Phonon Band Dispersion or Phonon DOS, and X-ray Absorption Spectrum (XSpectra). Previously, the results reported an abnormal termination without a reason. The Job status stays “Failed”.</p></li>
+<li><p>Fixed an issue where Phonon Band Dispersion and Phonon DOS results omitted the time for step 4 (matdyn), and Density of States results omitted the time for the DOS step.</p></li>
+<li><p>Fixed an issue where you could select a different Material with the same atomic positions as the initial structure and create a NEB Job. The Job then failed when run. The form now shows an error when you create the Job or save changes in “Edit Job”.</p></li>
+<li><p>Fixed an issue where creating a Quantum ESPRESSO Job failed without explanation if the structure file could not be read as a crystal, for example for a molecular Material. The form now explains why creation failed.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>Changed Classical MD with FairChem UMA to hide “Add row” in “Temperature Schedule” and the NPT ensemble option. FairChem UMA does not support either choice. Previously, selecting one caused an error at Job creation.</p></li>
+<li><p>Changed Geometry Optimization results to show a warning on the Job details screen if the calculation ends without converging, for example after reaching the iteration limit. The Job status stays “Succeeded”.</p></li>
+<li><p>Fixed an issue where LAMMPS Jobs using SevenNet or FairChem UMA always failed with the default CPU or HPC settings. Both potentials now use one MPI process, with the vCPUs used as threads. The HPC category allows one node.</p></li>
+<li><p>Fixed an issue where creating a Job failed without explanation if the uploaded interatomic potential did not define every element in the structure. The form now lists the missing elements.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>Changed geometry optimization results to show a warning on the Job details screen if the calculation reaches the maximum step count without converging. The Job status stays “Succeeded”. Also fixed an issue where “Converged” in the energy minimization results was blank when the calculation converged to machine precision.</p></li>
+<li><p>Fixed an issue where Classical MD Jobs always failed with the NPT ensemble or the Berendsen thermostat. NPT now uses C-rescale for pressure control, and Berendsen has been removed from the thermostat choices.</p></li>
+<li><p>Fixed an issue where Jobs always failed for molecules containing elements with two-letter symbols, such as chlorine (Cl) or bromine (Br).</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>Changed the Psi4 form to hide “van der Waals correction” and “Dispersion Correction Type” for ωB97X-D3BJ and MP2. The ωB97X-D3BJ functional already includes dispersion, so these fields had no effect. Specifying a correction for MP2 caused the calculation to fail.</p></li>
+<li><p>Fixed an issue where “Edit Job” let you save an incompatible combination of reference wavefunction, spin multiplicity, charge state, method and basis set. The Job then failed when run. Saving now displays an error, as it does when you create a Job.</p></li>
+<li><p>Fixed an issue where enabling “van der Waals correction” let you create a Psi4 Job with an unsupported method and correction, such as HF with D2 or M06-2X with D3(BJ). These Jobs failed when run. Creating a Job or saving changes in “Edit Job” now shows an error listing the supported corrections.</p></li>
+<li><p>Fixed an issue where selecting cc-pVDZ or cc-pVTZ for a molecule containing calcium (Ca) incorrectly flagged calcium as unsupported and prevented you from creating or saving the Job.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>HybMD</p>
+<ul class="simple">
+<li><p>Fixed an issue where you could create and run a Job with an uploaded pseudopotential for the wrong element. Quloud now reports a mismatch when you create the Job, save changes in “Edit Job” or run it with “Continue Job”. Formats without element information are exempt from the check.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
+<p><strong>Ver.7.0</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>Sign-in</p>
+<ul class="simple">
+<li><p>Changed Quloud to return signed-in users to the sign-in screen when their tenant is disabled.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Invitation screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where filtering by the status “Invited” could show accounts outside the tenant.</p></li>
+<li><p>Changed the Invitation screen to display an error if rejecting or approving a new user or resending an invitation email fails, for example after a permission change.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Home screen</p>
+<ul class="simple">
+<li><p>Changed the home screen to display high-priority notices in a dialog the first time you open it after signing in.</p></li>
+<li><p>Added a badge showing the number of unread notices and a checkbox to acknowledge important notices. Once acknowledged, a notice disappears from the important notices on the home screen.</p></li>
+<li><p>Changed the point history in “Usage Status” to include entries with no individual user, such as compensation credits.</p></li>
+<li><p>Added an itemized breakdown of storage charges to “Orders”.</p></li>
+<li><p>Changed Project permissions to allow tenant Owners as well as the creator to edit or delete a Project. Only Owners can change who shares it.</p></li>
+<li><p>Fixed an issue where the points reserved when running a calculation Job could fall short of the final charge.</p></li>
+<li><p>Fixed an issue where a private Project could appear as “Collabo” on the home screen or Material details screen.</p></li>
+<li><p>Fixed an issue where the point balance could take a long time to appear.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Registering a Material</p>
+<ul class="simple">
+<li><p>Fixed an issue where using “+ New Material” immediately after opening a Project could leave the loading indicator on screen without creating the Material.</p></li>
+<li><p>Fixed an issue where a PubChem molecule search returned no results if the 3D structure could not be retrieved for some matches. Quloud now shows an error message if the search fails.</p></li>
+<li><p>Fixed an issue where a Materials Project search in “Search in Crystal DB” could give an internal error for a query that did not match the “Search Type”, such as an element symbol under “Material ID”. The message now reads “Invalid search condition.”</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Material details screen</p>
+<ul class="simple">
+<li><p>Added an option to move a Material to another Project.</p></li>
+<li><p>Fixed an issue where an occasional error prevented input or output parameters from appearing on the Material details screen.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Modeling screen</p>
+<ul class="simple">
+<li><p>Changed “Add Molecule” to let you translate or rotate the molecule again after confirming its position with “Set Position”.</p></li>
+<li><p>Added a loading indicator to the Modeling screen while a model is being saved.</p></li>
+<li><p>Changed the Modeler for molecular Materials to hide “Add Crystal”, the button for building an interface model.</p></li>
+<li><p>Fixed an issue where using “Undo” after generating a slab could leave the supercell replication factors at their new values.</p></li>
+<li><p>Fixed an issue where clicking “Undo” after generating a slab could cause an error.</p></li>
+<li><p>Fixed an issue where overwriting a model could leave data out of the generated rsdft.atom file and cause ASE or FLARE Jobs to fail when run.</p></li>
+<li><p>Fixed an issue where overwriting a model could leave Material files out of date and cause subsequent Job creation to fail.</p></li>
+<li><p>Fixed an issue where the bulk structure could replicate incorrectly if you added an atom with “Add atom”, edited its coordinates in “Atomic Coordinates” and then changed the supercell settings.</p></li>
+<li><p>Fixed an issue where changing the supercell settings immediately after editing atomic coordinates discarded the coordinate changes.</p></li>
+<li><p>Fixed an issue where the model rotated with the cursor after you moved an atom or molecule with the arrows and released the mouse button.</p></li>
+<li><p>Fixed an issue where the “Move” arrows stayed visible if you moved an atom and then added a molecule with “Add Molecule”.</p></li>
+<li><p>Fixed an issue where the screen could go blank if you replaced or added an atom in an isolated molecule and then used “Add Cell” to create a supercell.</p></li>
+<li><p>Fixed an issue where “Redo” could replay molecular movements incorrectly. This could happen after adding a molecule with “Add Molecule”, translating or rotating it, using “Undo” to return to the state before the addition and then clicking “Redo” repeatedly.</p></li>
+<li><p>Fixed an issue where generating a slab after substituting an atom could also replace atoms you had left unchanged.</p></li>
+<li><p>Fixed an issue where generating a slab after moving an atom could put that atom in the wrong position.</p></li>
+<li><p>Fixed an issue where the “Move” arrows stayed visible after you moved an atom and then generated a slab.</p></li>
+<li><p>Fixed an issue where adding a molecule to an isolated molecule with “Add Molecule” could fail to work correctly.</p></li>
+<li><p>Fixed an issue where “Undo” or “Redo” could give the wrong atom count after you deleted an atom from an isolated molecule and used “Add Cell” to create a supercell.</p></li>
+<li><p>Fixed an issue where the “Move” arrows could stay visible after you moved an atom in an isolated molecule and used “Add Cell” to create a supercell.</p></li>
+<li><p>Fixed an issue where “Undo” could fail to restore the original structure after you added an atom to an isolated molecule and used “Add Cell” to create a supercell.</p></li>
+<li><p>Fixed an issue where generating a slab could reapply earlier atom additions or deletions. This could happen if you added or deleted atoms, generated a slab, used “Undo” to reverse the edits and then generated another slab without editing any atoms.</p></li>
+<li><p>Fixed an issue where generating a slab after adding or deleting atoms could give the wrong atom count.</p></li>
+<li><p>Fixed an issue where the model could keep its enlarged size after you increased the supercell replication factors and then reset them to 1×1×1.</p></li>
+<li><p>Fixed an issue where substituting, moving or deleting an atom at a cell corner left its translucent periodic images unchanged, and repeated clicks on “Undo” could not restore the original state.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Creating calculation Jobs</p>
+<ul class="simple">
+<li><p>Fixed an issue where the final structure choices for a NEB Job could include Materials unrelated to the initial structure.</p></li>
+<li><p>Changed “Create Job” to let you select a workflow template and use a common form that shows the input fields for the selected workflow.</p></li>
+<li><p>Fixed an issue where “Copy Job” copied input files instead of output files for a Job that ended with the status “Timeout”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Running calculation Jobs</p>
+<ul class="simple">
+<li><p>Added simple compute resource selection for each of the CPU, HPC and GPU categories when running a Job.</p></li>
+<li><p>Changed “Create Job” to hide engines outside your contract. For existing Jobs using those engines, “Edit Job”, “Copy Job” and “Run Job” are disabled.</p></li>
+<li><p>Changed Job results to show more detail about a run’s outcome in addition to success or failure.</p></li>
+<li><p>Changed Job charges to use the rate for the selected compute resource category (CPU, HPC or GPU) and configuration. Runs shorter than 60 seconds are billed as 60 seconds.</p></li>
+<li><p>Changed compute resource selection to offer the GPU category only for software that supports GPUs and to limit the GPU counts to those the software supports.</p></li>
+<li><p>Changed the Job details screen and “Edit Job” to display inputs differently for Jobs created in Ver.6.1.2 or earlier and those created in Ver.7.0.</p></li>
+<li><p>Fixed an issue where an internal error could leave the Job status unchanged after you cancelled a Job in AWS ParallelCluster.</p></li>
+<li><p>Fixed an issue where compute resource settings silently rounded out-of-range values, including thread and node counts.</p></li>
+<li><p>Fixed an issue where a Job always failed if it restarted automatically after an AWS node replacement, Spot Instance interruption or similar event.</p></li>
+<li><p>Fixed an issue where the Job details screen could show information from a Project you did not belong to.</p></li>
+<li><p>Fixed an issue where you could sometimes run a Job with an insufficient point balance.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Property</p>
+<ul class="simple">
+<li><p>Changed “Add to Property” on the Job details screen to show a notification when registration succeeds or fails.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Visualizing calculation results</p>
+<ul class="simple">
+<li><p>Fixed an issue where viewing calculation results or Properties could give an error for Jobs that finished normally but did not produce all their output files.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Files</p>
+<ul class="simple">
+<li><p>Changed “File” on the Material details screen to make the Material’s own files read-only, whether or not it has Jobs.</p></li>
+<li><p>Fixed an issue where directly editing and saving rsdft.atom left the structure metadata in sysinfo.json out of date and could cause subsequent Job creation to fail.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Header menu</p>
+<ul class="simple">
+<li><p>Added an unread count badge to the “Notices” icon in the header.</p></li>
+<li><p>Changed the header menu to group the “Manual” link under “Help” and remove duplicate links.</p></li>
+<li><p>Changed the Users screen to keep you signed in and show an error if changing another user’s role or deleting the user fails.</p></li>
+<li><p>Fixed an issue where a tenant’s only Owner could change their own role and leave the tenant without an Owner.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>General</p>
+<ul class="simple">
+<li><p>Added an English interface and a display language setting in “Profile” to switch between Japanese and English.</p></li>
+<li><p>Changed the site to use consistent font sizes.</p></li>
+<li><p>Fixed an issue where some file requests could retrieve a file from an unintended path.</p></li>
+<li><p>Fixed an issue where you could inadvertently add a user from another group to a Project.</p></li>
+<li><p>Fixed an issue where deleting a Project could leave its Jobs or Materials outside any Project.</p></li>
+<li><p>Fixed an issue where deleting a user who had sent an invitation could appear to succeed even though an internal error left the account in place.</p></li>
+<li><p>Fixed an issue where some screens could retrieve data, including structures and calculation results, from Projects you did not belong to.</p></li>
+<li><p>Fixed an issue where you could use Jobs or Materials from a Project you did not belong to as a reference when creating or copying a Job.</p></li>
+<li><p>Fixed an issue where other users in the same group could access or act on Job information in Projects they did not belong to.</p></li>
+<li><p>Fixed an issue where a security flaw in internal processing could allow unauthorized actions from outside Quloud.</p></li>
+<li><p>Fixed an issue where opening an uploaded file could load a different file.</p></li>
+<li><p>Fixed an issue where accessing structure data owned by another member of the same Project could give a file-not-found error.</p></li>
+<li><p>Fixed an issue where members of a shared Project could get a permission error when editing a Job or Material.</p></li>
+<li><p>Fixed an issue where each contract renewal automatically increased the storage limit.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>Added Projected Density of States (PDOS) calculations.</p></li>
+<li><p>Fixed an issue where a Quantum ESPRESSO Job that ended without converging could show “Succeeded”. Its status now changes to “Failed”. In multistep workflows such as Electronic Band Structure and Density of States, the remaining steps do not run if SCF fails to converge.</p></li>
+<li><p>Changed the “Spin” choices for X-ray Absorption Spectrum (XSpectra) to exclude noncollinear magnetism. The form explains that XSpectra does not support it. Only the SCF step could succeed, and the next step would always fail.</p></li>
+<li><p>Changed “X-ray Absorption Edge” in XSpectra to offer only the K edge for Li, B, C, N, O and F as the absorbing atom. These elements have no L-edge core-hole pseudopotentials.</p></li>
+<li><p>Fixed an issue where you could create a NEB Job without a prompt or warning even when the initial and final structures differed in atom count or elements.</p></li>
+<li><p>Fixed an issue where you could create a Job without a warning when the charge density cutoff (ecutrho) was lower than the wavefunction cutoff (ecutwfc).</p></li>
+<li><p>Fixed an issue where some eigenvalues could cause Electronic Band Structure results to display incorrectly.</p></li>
+<li><p>Fixed an issue where the way lattice vectors were specified with CELL_PARAMETERS could change the band plot and effective mass in Electronic Band Structure results.</p></li>
+<li><p>Fixed an issue where XSpectra could fail to read the Core.wfc file.</p></li>
+<li><p>Fixed an issue where the NEB input file neb.in omitted constraints set in the site property settings.</p></li>
+<li><p>Fixed an issue where increasing the MPI process count could cause Electronic Band Structure or Density of States Jobs to fail.</p></li>
+<li><p>Changed Electronic Band Structure and Density of States results to show the time for each step (SCF, NSCF, Bands or DOS, as applicable). Previously, only the SCF time appeared.</p></li>
+<li><p>Fixed an issue where NEB input files could use the unoptimized structure even when you selected an optimized structure as the initial or final structure. To use an optimized structure, first use “Save as Material” in the calculation results, then select the new Material.</p></li>
+<li><p>Fixed an issue where a Job created by uploading input files directly could ignore pseudopotential files uploaded with them if Quloud did not supply those pseudopotentials.</p></li>
+<li><p>Fixed an issue where you could create an XSpectra Job with “XANES Quadrupole” and all components of the X-ray k vector set to zero. The form now shows an error at creation time, before the Job can fail at run time.</p></li>
+<li><p>Added a note explaining that the valence band maximum, conduction band minimum and band gap shown in band structure results for metals can be misleading.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>RSDFT</p>
+<ul class="simple">
+<li><p>Fixed an issue where you could not upload the RSDFT initial spin file fort.980.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>LAMMPS</p>
+<ul class="simple">
+<li><p>Added enthalpy to LAMMPS calculation results.</p></li>
+<li><p>Changed temperature and pressure settings for NVT and NPT Classical MD to use “Temperature Schedule”. Each interval sets a temperature and step count, plus pressure for NPT. The final interval runs production MD and collects measurements. Earlier intervals are transitions for equilibration.</p></li>
+<li><p>Fixed an issue where the final structure in LAMMPS geometry optimization results appeared as a rectangular box even when the cell was tilted.</p></li>
+<li><p>Fixed an issue where LAMMPS accepted a time step of zero for molecular dynamics, creating a Job that always failed when run.</p></li>
+<li><p>Fixed an issue where a calculation ran without warning even when the elements defined in an uploaded interatomic potential file did not match the structure.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>Added geometry optimization and classical molecular dynamics calculations.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>ASE</p>
+<ul class="simple">
+<li><p>Fixed an issue where an ASE-MD Job could run with the wrong software in some computing environments.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>SPRKKR</p>
+<ul class="simple">
+<li><p>Fixed an issue where a parsing error could prevent Quloud from retrieving property data for SPRKKR Alpha or Sigma Jobs in the legacy format.</p></li>
+<li><p>Fixed an issue where creating an SPRKKR Exchange Coupling Parameters Job from another Project member’s Job could fail to copy the input files.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>RadonPy</p>
+<ul class="simple">
+<li><p>Added QM geometry optimization and RESP charge calculations for polymers, polymer equilibration MD, and calculations of solubility parameter, glass transition temperature, thermal conductivity, Young’s modulus and complex dielectric constant.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Psi4</p>
+<ul class="simple">
+<li><p>Added quantum chemistry calculations for SCF, geometry optimization and molecular vibration analysis.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>HybMD</p>
+<ul class="simple">
+<li><p>Added SCF and machine-learning potential MD calculations.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
+<p>For release notes for Ver.6.1.2 and earlier, see the
+<a class="reference external" href="../../source/release_notes.html">Japanese edition</a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="specifications.html" class="btn btn-neutral float-left" title="15. Specifications" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

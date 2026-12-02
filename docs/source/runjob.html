@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10. 計算 Job の実行</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -95,6 +96,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/runjob.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -123,7 +128,7 @@
 <span id="runjob-section"></span><h1><span class="section-number">10. </span>計算 Job の実行<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -131,12 +136,13 @@
 </div>
 <section id="id1">
 <h2><span class="section-number">10.1. </span>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>登録した計算 Job を実行します。手順は 2 段階です。</p>
+<p>計算ノードを使う Job は、次の 2 段階で実行します。</p>
 <ol class="arabic simple">
 <li><p>「Run Job」で計算リソース（CPU / HPC / GPU）と実行時間の上限を選ぶ</p></li>
 <li><p>「実行」で Job を投入する</p></li>
 </ol>
-<p>実行するとポイントを消費します。消費量の見積もりは投入前のダイアログに表示されます。</p>
+<p>計算ノードを使う場合は、投入前のダイアログで消費ポイントの目安を確認できます。
+「有効質量」は Quloud のサーバーで計算するため、リソースの選択は不要で、ポイントも消費しません。</p>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
 <p>Ver.6.1.2 では、MPI 数・スレッド数・ノード数・計算時間の上限を数値で入力する
@@ -187,12 +193,20 @@
 </section>
 <section id="id5">
 <h3><span class="section-number">10.3.2. </span>2. 計算リソースを選ぶ<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>「Run Job」を押すと「ジョブ投入 — インスタンス選択」ダイアログが開きます。
-上部の「CPU」「HPC」「GPU」で区分を切り替え、その中から構成を 1 つ選びます。</p>
+<p>「有効質量」の Job で「Run Job」を押すと、「ジョブ投入」カードが開きます。
+「実行」を押してください。計算時間の目安は数秒〜十数秒です。</p>
 <figure class="align-default" id="id17">
-<img alt="「ジョブ投入 — インスタンス選択」ダイアログの CPU タブ。2・4・8・16・32・64 vCPU の 6 枚のカードが並び、それぞれにメモリ容量と 1 時間あたりのポイント単価が表示されている。2 vCPU のカードが選択されている。下部に「実行時間上限（--time）」の入力欄と「上限消費ポイント目安（指定時間で強制終了）」が並ぶ。" src="../_images/runjob_dialog_cpu.png" />
+<img alt="有効質量の Job で「Run Job」を押したときの「ジョブ投入」カード。「このジョブは計算ノードを使わず、Quloud のサーバーで計算します（数秒〜十数秒）。ポイントは消費しません。」と表示され、「キャンセル」と「実行」のボタンだけがある。計算資源を選ぶ欄は無い。" src="../_images/runjob_dialog_inprocess.png" />
 <figcaption>
-<p><span class="caption-number">図 10.2 </span><span class="caption-text">「ジョブ投入 — インスタンス選択」ダイアログ（CPU 区分）</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.2 </span><span class="caption-text">計算ノードを使わない Job の「ジョブ投入」カード（有効質量）</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>「静電ポテンシャル」など、計算ノードを使う Job では、「ジョブ投入 — インスタンス選択」ダイアログが開きます。
+上部の「CPU」「HPC」「GPU」で区分を切り替え、その中から構成を 1 つ選びます。</p>
+<figure class="align-default" id="id18">
+<img alt="「ジョブ投入 — インスタンス選択」ダイアログの CPU タブ。右上で「分ベース」が選ばれ、2・4・8・16・32・64 vCPU の 6 枚のカードに、それぞれメモリ容量と 1 分あたりのポイント単価が表示されている。2 vCPU のカードが選択されている。下部に「実行時間上限（--time）」の入力欄と「消費ポイント目安（指定時間で計算を停止）」が並ぶ。" src="../_images/runjob_dialog_cpu.png" />
+<figcaption>
+<p><span class="caption-number">図 10.3 </span><span class="caption-text">「ジョブ投入 — インスタンス選択」ダイアログ（CPU 区分）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>各カード・各セルには <strong>1 時間あたりの消費ポイント</strong>が表示されます。右上の
@@ -214,10 +228,10 @@
 <p>複数ノードを使う計算に使います。「標準」（1 ノードあたり 64 vCPU / 128 GiB /
 200 Gbps）を 1・2・4 ノード、または「ハイエンド」の 2 種類を 1・2・4 ノードから
 選びます。</p>
-<figure class="align-default" id="id18">
+<figure class="align-default" id="id19">
 <img alt="ジョブ投入ダイアログの HPC タブ。「標準・64 vCPU / 128 GiB / 200 Gbps」の 1 ノード・2 ノード・4 ノードのカードが並び、2 ノードが選択されている。その下に「ハイエンド」の表があり、High（96 vCPU / 192 GiB / 300 Gbps）と Extra High（192 vCPU / 384 GiB / 600 Gbps）の行に対してノード数 1・2・4 の列のポイント単価が並ぶ。さらに下に「配置（2 ノード以上）」の「近接（高速）」「分散（確保優先）」の選択が表示されている。" src="../_images/runjob_dialog_hpc.png" />
 <figcaption>
-<p><span class="caption-number">図 10.3 </span><span class="caption-text">HPC 区分（2 ノードを選んだ状態）</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.4 </span><span class="caption-text">HPC 区分（2 ノードを選んだ状態）</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>ハイエンドは次の 2 種類です。</p>
@@ -250,10 +264,10 @@
 <section id="gpu">
 <h4><span class="section-number">10.3.2.3. </span>GPU 区分<a class="headerlink" href="#gpu" title="Link to this heading"></a></h4>
 <p>GPU を使う計算に使います。機種（GPU メモリ）と GPU 数の組み合わせを表から選びます。</p>
-<figure class="align-default" id="id19">
+<figure class="align-default" id="id20">
 <img alt="ジョブ投入ダイアログの GPU タブ。「機種 ＼ GPU 数」の表があり、Middle High（24GB・A10G）、High（48GB・L40S）、Extra High（96GB・RTX 6000）の 3 行に対して 1 GPU・4 GPU・8 GPU の 3 列のポイント単価が並ぶ。Middle High の 1 GPU のセルが選択されている。" src="../_images/runjob_dialog_gpu.png" />
 <figcaption>
-<p><span class="caption-number">図 10.4 </span><span class="caption-text">GPU 区分</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.5 </span><span class="caption-text">GPU 区分</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">
@@ -289,8 +303,8 @@
 <p>対応している場合も、選べる GPU 数はソフトウェアによって 1 基だけに絞られることが
 あります。選べない枚数の列は押せない状態になり、絞られている場合は表の下に選べる
 枚数が注記されます。</p>
-<p><strong>LAMMPS で原子間ポテンシャルに SevenNet・FairChem UMA・CHGNet のいずれかを指定した
-Job は、1 プロセスで実行されます。</strong> CPU 区分・HPC 区分では MPI プロセス数が 1 に固定され、
+<p><strong>Psi4 と、原子間ポテンシャルに SevenNet・FairChem UMA・CHGNet のいずれかを指定した LAMMPS は、
+1 プロセスで実行されます。</strong> CPU 区分・HPC 区分では MPI プロセス数が 1 に固定され、
 並列数はスレッド数で指定します。簡易設定でカードを選んだ場合は、vCPU 数がそのまま
 スレッド数になります。詳細設定でスレッド数を変えた場合、CPU 区分では、そのスレッド数と
 メモリ量をまかなえる最小の vCPU のインスタンスが使われます。HPC 区分では 1 ノードだけを
@@ -351,10 +365,10 @@ Status が「Submitted」に変わります。</p>
 <h2><span class="section-number">10.4. </span>詳細設定<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <p>MPI プロセス数・スレッド数・メモリを直接指定する場合は、
 ダイアログ右上の「詳細設定を開く」を押します。</p>
-<figure class="align-default" id="id20">
+<figure class="align-default" id="id21">
 <img alt="「計算リソース詳細設定」の画面。右上に「CPU区分」のバッジと「簡易設定に戻る」のリンクがある。「並列数（最大: MPIプロセス数 × スレッド数 = 64）」の下に、MPIプロセス数、スレッド数、ノード数、必要 vCPU 数、メモリ (GB)、実行時間上限 (秒) の入力欄が並ぶ。ノード数と必要 vCPU 数は入力できない状態になっている。" src="../_images/runjob_dialog_advanced.png" />
 <figcaption>
-<p><span class="caption-number">図 10.5 </span><span class="caption-text">計算リソースの詳細設定</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.6 </span><span class="caption-text">計算リソースの詳細設定</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -363,7 +377,7 @@ Status が「Submitted」に変わります。</p>
 直接は入力できません</p></li>
 <li><p>実行時間上限は、簡易設定と同じく時間または分で指定します。最大値も簡易設定と
 同じです（「3. 実行時間の上限を決める」の表）</p></li>
-<li><p>LAMMPS で原子間ポテンシャルに SevenNet・FairChem UMA・CHGNet を指定した Job では、
+<li><p>Psi4 と、SevenNet・FairChem UMA・CHGNet を指定した LAMMPS の Job では、
 MPI プロセス数は 1 に固定され、変更できません</p></li>
 <li><p>「簡易設定に戻る」を押すと、カードや表から選ぶ画面に戻ります</p></li>
 </ul>
@@ -393,7 +407,7 @@ MPI プロセス数は 1 に固定され、変更できません</p></li>
 <td><p>計算サーバに投入され、実行の順番を待っている状態です。</p></td>
 </tr>
 <tr class="row-even"><td><p>Prepared</p></td>
-<td><p>まれに現れる状態です。計算サーバのノードに異常が起きたときに設定されます。</p></td>
+<td><p>計算ノードの異常で再開を待っている状態です。ノードの異常が 3 回に達するか、最後の異常から 30 分たっても再開しない場合は、Job は中止され、Status が Failed に変わります。この場合はポイントを消費しません。</p></td>
 </tr>
 <tr class="row-odd"><td><p>Running</p></td>
 <td><p>計算を実行している状態です。</p></td>
@@ -413,20 +427,20 @@ MPI プロセス数は 1 に固定され、変更できません</p></li>
 </tbody>
 </table>
 <p>Status と実行の時刻は、Job 詳細画面の「ジョブ概要」で確認できます。</p>
-<figure class="align-default" id="id21">
+<figure class="align-default" id="id22">
 <img alt="計算が正常に終了した Job 詳細画面。「ジョブ概要」のステータスが Succeeded、開始日時・終了日時・経過時間（10.387 秒）・ソフトウェア・ワークフロー・作成日・更新日が並ぶ。その下に緑色の「計算結果 OK」のカードがあり、コードとして QE_SUCCESS が表示されている。さらに下の「Results」にステップ 1 から 3 のタブと「結果を解析」ボタンがある。" src="../_images/runjob_summary_succeeded.png" />
 <figcaption>
-<p><span class="caption-number">図 10.6 </span><span class="caption-text">正常に終了した Job のジョブ概要</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.7 </span><span class="caption-text">正常に終了した Job のジョブ概要</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>「経過時間」は開始日時から終了日時までの秒数です。Job を投入してから終了するまでの
 時間には、計算サーバへの受け渡しや結果の取得にかかる時間も含まれるため、
 「経過時間」とは一致しません。</p>
 <p>実行時に指定した計算リソースは、左のメニューの「計算」から確認できます。</p>
-<figure class="align-default" id="id22">
+<figure class="align-default" id="id23">
 <img alt="Job 詳細画面の「計算」の節。「計算リソース」のカードに、計算プラットフォーム（Small Test）、CPU Type（graviton）、ノード数（1）、MPIプロセス数（4）、OpenMPスレッド数（1）、Memory (GB)（8）、実行時間制限 (秒)（86400）が表で並んでいる。その下に「ログ」の節がある。" src="../_images/runjob_compute_resource.png" />
 <figcaption>
-<p><span class="caption-number">図 10.7 </span><span class="caption-text">実行に使った計算リソース</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+<p><span class="caption-number">図 10.8 </span><span class="caption-text">実行に使った計算リソース</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>計算結果の見かたは <a class="reference internal" href="visualization.html"><span class="doc">計算結果の可視化</span></a> の章で説明します。</p>
@@ -457,6 +471,9 @@ Status・計算ログ・ファイル一覧のいずれも、画面を再読み�
 表示されたあと、しばらくすると Status が「Cancelled」に変わります。「戻る」を押すと
 キャンセルせずにダイアログを閉じます。</p>
 <p>ジョブ一覧の「⋮」から「キャンセル」を選んだ場合も、同じ確認ダイアログが開きます。</p>
+<p>実行中にキャンセルすると、その時点までに書き出された出力ファイルが回収されます。
+Job 詳細画面の「ファイル」で回収できた分を確認できます。「計算結果」には中断を示す警告が表示されます。
+出力が大きく、回収の途中で計算ノードが停止した場合は、一部だけが残ることがあります。</p>
 <p>キャンセルした Job も、実行していた時間の分だけポイントを消費します。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -494,7 +511,9 @@ Status はソフトウェアによって異なります。</p>
 <li><p>継続して実行した Job は別の Job として作られ、Job 詳細画面の「継続履歴」に
 継続元との関係が表示されます</p></li>
 </ul>
-<p>HybMD では、正常終了した MD 計算をさらに継続して延長する使い方もできます。</p>
+<p>HybMD では、正常終了した MD 計算も延長できます。再開用のトラジェクトリは、記録された位置や速度を含めて次の Job にコピーされます。
+正の乱数シードは通常、元の値に 1 を足した値に変わります。0 または空欄の場合は変わりません
+（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の「HybMD に関する注意事項」）。</p>
 <p>継続できない Job では「Continue Job」は表示されません。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -503,7 +522,8 @@ Status はソフトウェアによって異なります。</p>
 </section>
 <section id="id12">
 <h2><span class="section-number">10.8. </span>ポイントの消費<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
-<p>Job の実行ではポイントを消費します。残高はヘッダーの「利用情報」（ⓘ）と、
+<p>「有効質量」の計算はポイントを消費しません。「静電ポテンシャル」など、計算ノードを使う Job には以下のとおりポイントを消費します。
+残高はヘッダーの「利用情報」（ⓘ）と、
 「利用状況」の画面で確認できます（<a class="reference internal" href="header.html"><span class="doc">ヘッダーメニュー</span></a> の章）。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -545,8 +565,8 @@ Job にだけ表示されます。実行し直したい場合は「ジョブを�
 <li><p>「ジョブをコピー」でコピー元に「出力ファイル」を選んだ Job は、入力ファイルの
 コピーが終わるまで実行できません。コピー中は Job 詳細画面にその旨が表示され、
 「Run Job」は押せない状態になります。大きな出力では数十分かかることがあります。
-長い時間たっても終わらない場合はコピーが途中で止まっているので、その Job を削除して、
-もう一度コピーしてください。</p></li>
+コピー先の Job を途中で削除すると、「コピーを取り消しました。」と表示されます。
+コピーし直すには、元の Job から「ジョブをコピー」を選んでください。</p></li>
 <li><p>テナントで無効になっている計算ソフトの Job は実行できません。「Run Job」は
 押せない状態になり、「利用中のソフトウェアが無効化されています」と表示されます。</p></li>
 <li><p>計算ソフトごとの制限や既知の問題は <a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章にまとめています。</p></li>
@@ -566,7 +586,7 @@ Job にだけ表示されます。実行し直したい場合は「ジョブを�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 11月 04, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-10-06T14:30:44+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>11. Property</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -82,6 +83,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/property.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -110,7 +115,7 @@
 <span id="property-section"></span><h1><span class="section-number">11. </span>Property<a class="headerlink" href="#property" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.1 を対象としています。記載内容の確認日は 2026 年 10 月 6 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -269,8 +274,8 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 （<a class="reference internal" href="modeling.html"><span class="doc">モデリング</span></a> の章）。</p></td>
 </tr>
 <tr class="row-even"><td><p>ジョブ作成</p></td>
-<td><p>最終構造の Property にだけ表示されます。その構造を使って次の計算を
-登録します（<a class="reference internal" href="calculation.html"><span class="doc">計算 Job の登録</span></a> の章）。</p></td>
+<td><p>最終構造の Property にだけ表示されます。「計算ソフト／計算機能の選択」が開きます。
+作成する Job には、いま表示しているページの Material の構造を使います（<a class="reference internal" href="calculation.html"><span class="doc">計算 Job の登録</span></a> の章）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>Materialとして保存</p></td>
 <td><p>最終構造の Property にだけ表示されます。その構造を新しい Material として
@@ -278,6 +283,9 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 </tr>
 </tbody>
 </table>
+<p>計算後の最終構造で次の Job を作るには、先に「Materialとして保存」を選び、
+保存した Material の詳細画面で「ジョブ作成」を押してください。
+Psi4 の最終構造のカードには「モデリング」「ジョブ作成」は表示されません。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -306,7 +314,8 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 <h2><span class="section-number">11.7. </span>注意事項<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>Job を削除すると、その Job から登録した Property も削除されます。</strong>
-グループは残りますが、中身は空になります。</p></li>
+グループは残ります。</p></li>
+<li><p>Job の「Results」でカードを 1 枚削除した場合は、そのカードから登録した Property が削除されます。</p></li>
 <li><p><strong>Material を削除すると、その Material のグループと Property もすべて削除されます。</strong></p></li>
 <li><p>Ver.6.1.2 の「Select Property」で結果を切り替える方式は Ver.7.0 にはありません。</p></li>
 <li><p>結果のカードが作られない計算では、登録できる Property もありません
@@ -327,7 +336,7 @@ Job をまたいだ結果を 1 つの Material の画面に並べて比べられ
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 10月 06, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

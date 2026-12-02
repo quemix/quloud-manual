@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>15. 仕様</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -93,6 +94,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/specifications.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -121,7 +126,7 @@
 <h1><span class="section-number">15. </span>仕様<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -195,6 +200,16 @@
 <td><p>自己無撞着電子状態計算（SCF） → 固定ポテンシャル電子状態計算 → 投影状態密度（PDOS）</p></td>
 </tr>
 <tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
+<td><p>有効質量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effective_mass</span></code></p></td>
+<td><p>有効質量</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum ESPRESSO</p></td>
+<td><p>静電ポテンシャル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">electrostatic_potential</span></code></p></td>
+<td><p>静電ポテンシャル</p></td>
+</tr>
+<tr class="row-even"><td><p>Quantum ESPRESSO</p></td>
 <td><p>フォノンバンド分散（matdyn）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">matdyn_disp</span></code></p></td>
 <td><p>構造最適化 → フォノン計算 → 力定数計算（q2r） → フォノンバンド分散（matdyn）</p></td>
@@ -235,161 +250,166 @@
 <td><p>状態密度計算（DOS）</p></td>
 </tr>
 <tr class="row-even"><td><p>OpenMX</p></td>
+<td><p>有効質量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effective_mass</span></code></p></td>
+<td><p>有効質量</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenMX</p></td>
 <td><p>第一原理分子動力学</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fp_md</span></code></p></td>
 <td><p>分子動力学</p></td>
 </tr>
-<tr class="row-odd"><td><p>OpenMX</p></td>
+<tr class="row-even"><td><p>OpenMX</p></td>
 <td><p>NEB（Nudged Elastic Band）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">neb</span></code></p></td>
 <td><p>NEB（Nudged Elastic Band）</p></td>
 </tr>
-<tr class="row-even"><td><p>OpenMX</p></td>
+<tr class="row-odd"><td><p>OpenMX</p></td>
 <td><p>交換結合パラメータ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">exchange_coupling</span></code></p></td>
 <td><p>自己無撞着電子状態計算（SCF） → 交換結合パラメータ</p></td>
 </tr>
-<tr class="row-odd"><td><p>RSDFT</p></td>
+<tr class="row-even"><td><p>RSDFT</p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-even"><td><p>RSDFT</p></td>
+<tr class="row-odd"><td><p>RSDFT</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-odd"><td><p>RSDFT</p></td>
+<tr class="row-even"><td><p>RSDFT</p></td>
 <td><p>格子定数最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
 <td><p>格子定数最適化</p></td>
 </tr>
-<tr class="row-even"><td><p>RSDFT</p></td>
+<tr class="row-odd"><td><p>RSDFT</p></td>
 <td><p>電子バンド構造</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">band_structure</span></code></p></td>
 <td><p>電子バンド構造</p></td>
 </tr>
-<tr class="row-odd"><td><p>RSDFT</p></td>
+<tr class="row-even"><td><p>RSDFT</p></td>
 <td><p>状態密度計算（DOS）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dos</span></code></p></td>
 <td><p>状態密度計算（DOS）</p></td>
 </tr>
-<tr class="row-even"><td><p>RSDFT</p></td>
+<tr class="row-odd"><td><p>RSDFT</p></td>
 <td><p>第一原理分子動力学</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">fp_md</span></code></p></td>
 <td><p>分子動力学</p></td>
 </tr>
-<tr class="row-odd"><td><p>ASE-MD</p></td>
+<tr class="row-even"><td><p>ASE-MD</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-even"><td><p>ASE-MD</p></td>
+<tr class="row-odd"><td><p>ASE-MD</p></td>
 <td><p>格子定数最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lattice_opt</span></code></p></td>
 <td><p>格子定数最適化</p></td>
 </tr>
-<tr class="row-odd"><td><p>ASE-MD</p></td>
+<tr class="row-even"><td><p>ASE-MD</p></td>
 <td><p>機械学習ポテンシャル MD</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ml_md</span></code></p></td>
 <td><p>機械学習ポテンシャル MD</p></td>
 </tr>
-<tr class="row-even"><td><p>ASE-MD</p></td>
+<tr class="row-odd"><td><p>ASE-MD</p></td>
 <td><p>NEB（Nudged Elastic Band）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">neb</span></code></p></td>
 <td><p>NEB（Nudged Elastic Band）</p></td>
 </tr>
-<tr class="row-odd"><td><p>LAMMPS</p></td>
+<tr class="row-even"><td><p>LAMMPS</p></td>
 <td><p>古典分子動力学</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">classical_md</span></code></p></td>
 <td><p>古典分子動力学</p></td>
 </tr>
-<tr class="row-even"><td><p>LAMMPS</p></td>
+<tr class="row-odd"><td><p>LAMMPS</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-odd"><td><p>FLARE + Quantum ESPRESSO</p></td>
+<tr class="row-even"><td><p>FLARE + Quantum ESPRESSO</p></td>
 <td><p>On-the-fly 機械学習ポテンシャル生成</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ml_ff</span></code></p></td>
 <td><p>機械学習ポテンシャル MD → 自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-even"><td><p>Quloud-Mag</p></td>
+<tr class="row-odd"><td><p>Quloud-Mag</p></td>
 <td><p>LLG ダイナミクス</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">llg_dynamics</span></code></p></td>
 <td><p>LLG ダイナミクス</p></td>
 </tr>
-<tr class="row-odd"><td><p>Quloud-Mag</p></td>
+<tr class="row-even"><td><p>Quloud-Mag</p></td>
 <td><p>モンテカルロ磁性計算</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">monte_carlo_mag</span></code></p></td>
 <td><p>モンテカルロ磁性計算</p></td>
 </tr>
-<tr class="row-even"><td><p>SPRKKR</p></td>
+<tr class="row-odd"><td><p>SPRKKR</p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-odd"><td><p>SPRKKR</p></td>
+<tr class="row-even"><td><p>SPRKKR</p></td>
 <td><p>交換結合パラメータ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">exchange_coupling</span></code></p></td>
 <td><p>交換結合パラメータ</p></td>
 </tr>
-<tr class="row-even"><td><p>GROMACS</p></td>
+<tr class="row-odd"><td><p>GROMACS</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-odd"><td><p>GROMACS</p></td>
+<tr class="row-even"><td><p>GROMACS</p></td>
 <td><p>古典分子動力学</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">classical_md</span></code></p></td>
 <td><p>古典分子動力学</p></td>
 </tr>
-<tr class="row-even"><td><p>HybMD</p></td>
+<tr class="row-odd"><td><p>HybMD</p></td>
 <td><p>機械学習ポテンシャル MD</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ml_md</span></code></p></td>
 <td><p>機械学習ポテンシャル MD → 自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-odd"><td><p>RadonPy</p></td>
+<tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>高分子密度</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_density</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD</p></td>
 </tr>
-<tr class="row-even"><td><p>RadonPy</p></td>
+<tr class="row-odd"><td><p>RadonPy</p></td>
 <td><p>溶解度パラメータ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_sp</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 溶解度パラメータ</p></td>
 </tr>
-<tr class="row-odd"><td><p>RadonPy</p></td>
+<tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>ガラス転移温度</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_tg</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → ガラス転移温度</p></td>
 </tr>
-<tr class="row-even"><td><p>RadonPy</p></td>
+<tr class="row-odd"><td><p>RadonPy</p></td>
 <td><p>熱伝導率</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_tc</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 熱伝導率</p></td>
 </tr>
-<tr class="row-odd"><td><p>RadonPy</p></td>
+<tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>ヤング率（機械特性）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_elong</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → ヤング率（機械特性）</p></td>
 </tr>
-<tr class="row-even"><td><p>RadonPy</p></td>
+<tr class="row-odd"><td><p>RadonPy</p></td>
 <td><p>複素誘電率</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">polymer_dielectric</span></code></p></td>
 <td><p>QM構造最適化 / RESP電荷 → 高分子平衡化MD → 複素誘電率</p></td>
 </tr>
-<tr class="row-odd"><td><p>Psi4</p></td>
+<tr class="row-even"><td><p>Psi4</p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf</span></code></p></td>
 <td><p>自己無撞着電子状態計算（SCF）</p></td>
 </tr>
-<tr class="row-even"><td><p>Psi4</p></td>
+<tr class="row-odd"><td><p>Psi4</p></td>
 <td><p>構造最適化</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">geometry_opt</span></code></p></td>
 <td><p>構造最適化</p></td>
 </tr>
-<tr class="row-odd"><td><p>Psi4</p></td>
+<tr class="row-even"><td><p>Psi4</p></td>
 <td><p>分子振動解析</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code></p></td>
 <td><p>構造最適化 → 分子振動解析</p></td>
@@ -448,6 +468,13 @@
 <h4><span class="section-number">15.3.3.1. </span>Quantum ESPRESSO に関する注意事項<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h4>
 <p>すべての Job につきまして、Thread 数を増やすと計算時間が長くなる場合がございますのでご注意ください。</p>
 <p><strong>交換相関汎関数の「Hybrid (HSE06)」は、Ver.7.0.1 から再び選べるようになりました。</strong> 自己無撞着電子状態計算（SCF）・構造最適化・格子定数最適化と、SCF から始まる固定ポテンシャル電子状態計算・電子バンド構造・状態密度計算（DOS）・投影状態密度（PDOS）で選べます。フォノン計算・NEB・X線吸収スペクトル（XSpectra）・FLARE では使えず、ノンコリニア磁性とも組み合わせられません。擬ポテンシャルはノルム保存型だけを使えます。電子バンド構造では、スピン偏極は使えず、「対称性利用」を有効にする必要があります。計算時間が大きく増えますのでご注意ください。</p>
+<p>「有効質量」の Step 1 には、HSE06 の補間で求めたバンド構造は表示されません。
+一覧から選べた Job でも、バンドがフェルミ準位をまたぐ場合は、実行時に有効質量を求められず Failed になります。</p>
+<p>スメアリングを使う SCF では、収束した後、各 k 点で最上位のバンドの占有率を調べます。
+いずれかで 0.001 を超えると、バンド数を 1.5 倍（小数点以下は切り上げ）にして計算し直します。
+再計算は最大 2 回です。計算時間が延び、以前の版とは結果が変わることがあります。NEB はこの判定の対象外です。
+再計算でバンド数が足りた場合は、計算結果のメッセージに元のバンド数と変更後の値が表示されます。
+2 回増やしても足りない場合は、エラーで終了します。</p>
 <p>Ver.7.0.1 より前に、交換相関汎関数を GGA-PBEsol として作成した Job は、入力ファイルに PBEsol の指定が無く、GGA-PBE で計算されます（実行済みの結果も GGA-PBE によるものです）。PBEsol で計算する場合は、Job を作成し直してください。</p>
 <p><strong>コリニア磁性 / ノンコリニア磁性計算での初期スピンは、Quantum ESPRESSO の場合、元素ごとにしか設定できません。</strong> 「スピン」でコリニア磁性またはノンコリニア磁性を選ぶと、「擬ポテンシャル」の節に元素ごとの「初期スピン（starting_magnetization）」欄が表示されますので、そこで指定してください。Ver.6.1.2 以前に作成した Job で、同じ元素の原子ごとに異なる値を設定していた場合には、その平均値が採用されますのでご注意ください。</p>
 <p>金属的な物質を計算した場合、価電子帯上端・伝導帯下端・バンドギャップの表示が適切でない場合があります。Quloud は対象の物質が金属的かどうかを判定していないため、半導体・絶縁体と同じ形式でこれらの値を表示します。価電子帯上端の値が伝導帯下端の値より大きく表示される等、不自然な表示になることがありますので、あわせてバンド構造の図もご確認ください。</p>
@@ -496,8 +523,17 @@
 <li><p>'.ann'</p></li>
 <li><p>'.flare'</p></li>
 </ul>
+<p>構造最適化・古典分子動力学で自作の FLARE ポテンシャルを使う場合は、「原子間ポテンシャル」で
+「FLARE（自作の機械学習ポテンシャル）」を選びます。「FLARE ジョブ（ポテンシャルの元）」には、
+参加しているプロジェクトで正常に終了し、<code class="docutils literal notranslate"><span class="pre">lmp.flare</span></code> を出力した FLARE の Job が表示されます。
+候補が空の場合は、この条件を満たす Job があるか確認してください。以前選んだ Job が候補から消えた場合は、メッセージに従って選び直してください。</p>
 <p>アップロードした原子間ポテンシャルファイルは、Job の作成後に Edit Job ダイアログで変更できません。別のファイルを使う場合は、新しく Job を作成してください。</p>
 <p>原子間ポテンシャルに SevenNet・FairChem UMA・CHGNet を指定した場合、CPU 区分・HPC 区分では 1 プロセス（MPI プロセス数 1、HPC 区分は 1 ノード）で実行され、並列数はスレッド数で指定します（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。</p>
+<p>それ以外の原子間ポテンシャルで CPU 区分・HPC 区分のスレッド数を 2 以上にした場合、
+力の計算で複数のスレッドを使うのは OpenMP 版のあるポテンシャル（EAM、Tersoff など）です。
+OpenMP 版のない MEAM・BOP・SNAP などの力の計算には、MPI プロセスあたり 1 スレッドを使います。</p>
+<p>「スーパーセル複製」の上限は、複製後の原子数で 100,000 です。元の原子数に a・b・c 軸の倍率を掛けた値が
+上限を超えると、Job の作成時や編集内容の保存時にエラーになります。</p>
 <p>モデルのサイズが大きい場合、CHGNet のポテンシャルを利用するとメモリ不足によりエラーになることがあります。その場合は、Run Job の詳細設定でメモリを増やして実行してください。</p>
 <p>Molecular Dynamics では、下記の点にご注意ください。</p>
 <ul class="simple">
@@ -506,7 +542,9 @@
 </ul>
 <p>Molecular Dynamics の温度・圧力の設定は「温度スケジュール」欄に一本化されています。</p>
 <p>原子間ポテンシャルに FairChem UMA を指定した場合、温度スケジュールは 1 行（1 区間）だけで、「行を追加」は表示されません。アンサンブルは NVE・NVT だけを選べます（NPT は選べません）。すでに 2 行以上ある、またはアンサンブルが NPT の Job で FairChem UMA に切り替えた場合は理由が表示され、「作成」（「ジョブを編集」では「保存」）を押せません。</p>
-<p>構造最適化が収束しないまま終了した場合（最大反復回数に達した場合など）、Job の Status は Succeeded のままですが、ジョブ詳細画面の計算結果の判定が警告（warning）となり、収束しなかったことが表示されます。結果を利用する前にご確認ください。</p>
+<p>構造最適化の収束は、Job 詳細画面の「計算結果」で確認してください。最大反復回数に達した場合など、
+未収束のまま終了しても Job の Status は Succeeded で、計算結果に警告（warning）が出ます。
+エネルギー収束閾値（etol）で停止し、最後の力の 2 ノルムが力収束閾値（ftol）を上回った場合も警告の対象です。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -530,7 +568,7 @@
 <section id="radonpy">
 <h4><span class="section-number">15.3.3.6. </span>RadonPy に関する注意事項<a class="headerlink" href="#radonpy" title="Link to this heading"></a></h4>
 <p>RadonPy の Job は、SMILES 情報を持つ Material でのみ作成できます。対象は、あらかじめ用意されたポリマープリセットから登録した Material だけで、それ以外の方法（PubChem 検索、結晶構造ファイルのアップロード等）で登録した Material では選択できません。</p>
-<p>溶解度パラメータの計算では、高分子鎖数を 31 本以下にしてください。32 本以上を指定すると、Job 作成画面にエラーが表示され、作成できません。</p>
+<p>溶解度パラメータの計算では、高分子鎖数を 2 本以上 31 本以下にしてください。この範囲を外れると、Job 作成画面にエラーが表示され、作成できません。</p>
 <p>スレッド数・MPI プロセス数・GPU 使用の有無を指定する項目はありません。これらは「Run Job」で選んだ計算リソースから自動的に決まります。RadonPy は 1 ノードの中でしか計算しないため、HPC 区分で 2 ノード以上を選んでも、2 ノード目以降は使われません。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -548,6 +586,12 @@
 </section>
 <section id="flare">
 <h4><span class="section-number">15.3.3.8. </span>FLARE に関する注意事項<a class="headerlink" href="#flare" title="Link to this heading"></a></h4>
+<p>「再開（Restart）」を選ぶには、前の FLARE の Job を「ジョブをコピー」で開き、コピー元に「出力ファイル」を選びます。
+再開用のチェックポイント一式が入力にそろっていない場合は、Job の作成・編集時に理由が表示されます。</p>
+<p>再開時の「ステップ数」には、前の Job が進んだ分を含む通算のステップ数を指定します。
+前回の到達点より大きい値にしてください。OTF の設定のうち、ステップ数と「GPモデル書き出し詳細度」は変更できます。
+タイムステップ、温度、不確かさの閾値などの欄は無効になり、計算には前の Job のチェックポイントの値が使われます。
+参照計算に使う Quantum ESPRESSO の設定は、今回の Job で指定します。</p>
 <p><strong>On-the-Fly MD では、Site property settings の spin 項目での各原子の初期スピンの設定、および constraint 項目での各原子の拘束条件の設定が無効となりますので、ご注意ください。</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -559,7 +603,11 @@
 <p>Thread 数を増やしても計算時間は短縮されず、かえって長くなる場合があります。計算時間を短縮したい場合は、Thread 数ではなく MPI Process 数を増やしてください。</p>
 <p>MLIP 計算デバイスは CPU のみで、GPU は選択できません。</p>
 <p>Edit Job で継続計算用ファイル（トラジェクトリファイル・密度ファイル）の一方だけを差し替えた場合、もう一方の欄には既に何が添付されているかが画面に表示されません。ファイルを差し替える際はご注意ください。</p>
-<p>継続計算では、ファイルを直接アップロードする方法のほか、完了した Job を選んで続きを計算する「Continue Job」も利用できます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。「Continue Job」では、擬ポテンシャルファイルを含む元の Job の入力一式がそのまま引き継がれます。</p>
+<p>継続計算では、ファイルを直接アップロードする方法のほか、完了した Job を選んで続きを計算する「Continue Job」も利用できます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。「Continue Job」では、元の Job のトラジェクトリと擬ポテンシャルファイルを引き継ぎます。
+乱数シードが正の整数なら、通常は 1 を足します（例：111 → 112）。次のシードは 1〜2,147,483,647 の範囲で循環します。
+元の値が 0 または空欄なら変わりません。</p>
+<p>Core Width の既定値は、元素と擬ポテンシャルの系統（BLPS・HQLPP）ごとの推奨値です。
+ファイルを選ぶ前と、系統を判別できない場合には、BLPS の推奨値が使われます。</p>
 <p>アップロードした擬ポテンシャルファイルは、ファイル中の元素を構造の元素と照合し、一致しない場合は Job の作成時、「ジョブを編集」での保存時、「Continue Job」での継続実行時にエラーになります。ただし、ファイルに元素の情報を持たない形式（BLPS・goLPS・DFT-MUEC の .recpot、OEPP の .cpi）は照合できませんので、元素とファイルの対応にご注意ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -604,6 +652,10 @@
 <h4><span class="section-number">15.3.3.11. </span>SPRKKR に関する注意事項<a class="headerlink" href="#sprkkr" title="Link to this heading"></a></h4>
 <p><strong>SPRKKR では、Conventional Cell での計算を想定していないため、結晶構造の対称性情報の読み込みでエラーが出てしまう場合がありますので、モデリングの際にはなるべく Primitive Cell を使用してください。</strong></p>
 <p>SCF 計算では、反復回数の上限に達した場合でも Job の Status は Succeeded のまま完了します。収束したかどうかは、Status だけでなく反復回数や計算結果の値もあわせてご確認ください。</p>
+<p>交換結合パラメータ（JXC）の Step 1「SCF結果選択」には、同じ Material で正常に終了し、必要な出力が残っている SPR-KKR の SCF 計算が表示されます。
+「k点数 (NKTAB)」「エネルギーメッシュ数 (NE)」はいずれも必須で、1 以上の整数を指定します。
+Fe・Co・Ni などの遍歴磁性体では、遠くの原子との交換結合もキュリー温度に影響します。
+「クラスター半径 (CLURAD)」を大きくして計算し、キュリー温度が収束しているか確認してください。</p>
 <p>交換結合パラメータ（JXC）の計算結果は、ステップ 2（交換結合パラメータ）のタブに表示されます。「結果を解析」の直後はステップ 1（SCF結果選択）のタブが選ばれた状態になりますので、キュリー温度などの結果をご覧になる場合はステップ 2 のタブを選び直してください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -612,8 +664,12 @@
 </section>
 <section id="quloud-mag">
 <h4><span class="section-number">15.3.3.12. </span>Quloud-Mag に関する注意事項<a class="headerlink" href="#quloud-mag" title="Link to this heading"></a></h4>
-<p>モンテカルロ磁性計算は、あらかじめ SPRKKR で計算した交換結合パラメータ（JXC）の Job を選んだうえで実行します。交換結合定数（J_ij）は選んだ Job の計算結果から自動的に引き継がれるため、この画面自体で J_ij の値を入力する項目はありません。</p>
-<p>LLGダイナミクスは SPRKKR の計算を経由せず、Material の構造だけを入力として実行できます。</p>
+<p>モンテカルロ磁性計算の Step 1「JXC結果選択」で、同じ Material で正常に終了した SPR-KKR の交換結合計算を選びます。交換結合定数はその Job から引き継がれます。</p>
+<p>「交換結合の割り当て」の既定値は「殻平均（従来）」です。「結合ごと」では、完全相対論的（FREL）な JXC で求めた交換結合 J と DMI を結合ごとに使います。
+この方式では「計算セル」も選べます。既定値は「JXC と同じセル」です。「慣用セル」を選ぶと、スーパーセルの倍率 n1〜n3 は慣用セルを基準にします。</p>
+<p>LLGダイナミクスは SPRKKR の計算を経由せず、Material の構造だけを入力として実行できます。
+「タイムステップ」はシミュレーション時間以下にしてください。「熱化時間」は、熱化を行わない場合は 0、行う場合はタイムステップ以上です。
+交流磁場をかける場合は、1 周期が 2 ステップを超えるようにタイムステップを選んでください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -635,7 +691,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 11月 04, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

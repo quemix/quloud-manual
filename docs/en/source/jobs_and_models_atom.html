@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T11:14:35+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Registering a Material</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Material details screen" href="jobdetail.html" />
+    <link rel="prev" title="5. Home screen" href="dashboard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Registering a Material</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">6.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">6.2. Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#procedure">6.3. Procedure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#click-new-material">6.3.1. 1. Click “+ New Material”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enter-a-name-and-specify-the-structure">6.3.2. 2. Enter a name and specify the structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#click-create">6.3.3. 3. Click “Create”</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#register-a-crystal-from-a-database">6.4. Register a crystal from a database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#register-a-molecule-from-a-database">6.5. Register a molecule from a database</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#search-pubchem">6.5.1. Search PubChem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#select-a-polymer-preset">6.5.2. Select a polymer preset</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#register-a-material-from-files">6.6. Register a Material from files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-a-job-together-with-a-material-from-input-files">6.6.1. Create a Job together with a Material from input files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">6.7. Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="jobdetail.html">7. Material details screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runjob.html">10. Running calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization.html">12. Visualizing calculation results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specifications.html">15. Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/jobs_and_models_atom.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Registering a Material</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/jobs_and_models_atom.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="registering-a-material">
+<span id="material-create"></span><h1><span class="section-number">6. </span>Registering a Material<a class="headerlink" href="#registering-a-material" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+</div>
+<section id="overview">
+<h2><span class="section-number">6.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>A Material is the atomic structure you use in a calculation. Choose one of
+three ways to register a structure in your Project.</p>
+<ol class="arabic simple">
+<li><p>Search Materials Project for a crystal.</p></li>
+<li><p>Search PubChem for a molecule or select a polymer preset.</p></li>
+<li><p>Upload a structure file from your computer.</p></li>
+</ol>
+<p>You can also edit a registered structure in the Modeler and save it as a new
+Material. See <a class="reference internal" href="modeling.html"><span class="doc">Modeling</span></a>.</p>
+</section>
+<section id="prerequisites">
+<h2><span class="section-number">6.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>You must belong to the Project where you want to register the Material.</p></li>
+<li><p>Your tenant must be able to create Materials. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a> for usage restrictions.</p></li>
+</ul>
+</section>
+<section id="procedure">
+<h2><span class="section-number">6.3. </span>Procedure<a class="headerlink" href="#procedure" title="Link to this heading"></a></h2>
+<section id="click-new-material">
+<h3><span class="section-number">6.3.1. </span>1. Click “+ New Material”<a class="headerlink" href="#click-new-material" title="Link to this heading"></a></h3>
+<p>On the home screen, open your Project from the “Projects” tab. Click
+“+ New Material” at the top right of the “Materials” list.</p>
+<figure class="align-default" id="id1">
+<img alt="The Materials list has search, expand and New Material controls above the Name, Jobs and Updated columns. Each name has a CRY or MOL label." src="../_images/jobs_and_models_atom_project_materials.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.1 </span><span class="caption-text">Materials list on the Project details screen</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The label beside each name identifies the structure type. <code class="docutils literal notranslate"><span class="pre">CRY</span></code> means crystal
+and <code class="docutils literal notranslate"><span class="pre">MOL</span></code> means molecule.</p>
+</section>
+<section id="enter-a-name-and-specify-the-structure">
+<h3><span class="section-number">6.3.2. </span>2. Enter a name and specify the structure<a class="headerlink" href="#enter-a-name-and-specify-the-structure" title="Link to this heading"></a></h3>
+<p>In the “Create Material” dialog, enter the details below.</p>
+<figure class="align-default" id="id2">
+<img alt="The Create Material dialog shows Name, Description and Software above three buttons for finding a crystal, finding a molecule or uploading a file. Create is disabled." src="../_images/jobs_and_models_atom_create_dialog.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.2 </span><span class="caption-text">Create Material dialog</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>What to enter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Name”</p></td>
+<td><p>Required. Enter the name you want to see in the Project’s list.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Description”</p></td>
+<td><p>Optional. The description appears on the Material details screen.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Software”</p></td>
+<td><p>Leave the default, “None”, to register just the Material. <strong>Selecting software also creates a calculation Job.</strong> See <a class="reference internal" href="#create-a-job-together-with-a-material-from-input-files">Create a Job together with a Material from input files</a> below.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Atomic Structures”</p></td>
+<td><p>Use one of the three buttons to choose a structure or upload files. The names of your selections appear below the buttons.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choose at least one structure or upload a file to enable “Create”.</strong></p>
+</section>
+<section id="click-create">
+<h3><span class="section-number">6.3.3. </span>3. Click “Create”<a class="headerlink" href="#click-create" title="Link to this heading"></a></h3>
+<p>The new Material appears in the Project’s “Materials” list. Click its name to
+open the Material details screen. See <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p>
+</section>
+</section>
+<section id="register-a-crystal-from-a-database">
+<h2><span class="section-number">6.4. </span>Register a crystal from a database<a class="headerlink" href="#register-a-crystal-from-a-database" title="Link to this heading"></a></h2>
+<p>Click “Search in Crystal DB” to search Materials Project.</p>
+<figure class="align-default" id="id3">
+<img alt="The Search Crystal dialog shows Formula as the default Search Type, a required Query field and optional filters for crystal system, space group and number of sites." src="../_images/jobs_and_models_atom_crystal_search.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.3 </span><span class="caption-text">Search Crystal dialog</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Choose a “Search Type” and enter the corresponding value in “Query”.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Search type</p></th>
+<th class="head"><p>What to enter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Material IDs”</p></td>
+<td><p>A Materials Project ID, such as <code class="docutils literal notranslate"><span class="pre">mp-149</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Formula”</p></td>
+<td><p>A formula, such as <code class="docutils literal notranslate"><span class="pre">Fe2O3</span></code> or <code class="docutils literal notranslate"><span class="pre">ABO3</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Chemsys”</p></td>
+<td><p>A combination of elements, such as <code class="docutils literal notranslate"><span class="pre">Li-Fe-O</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Elements”</p></td>
+<td><p>Elements the structure must contain.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To narrow your search, use “Crystal System”, “Spacegroup Symbol” or
+“Num Sites”. For “Num Sites”, enter a single number such as <code class="docutils literal notranslate"><span class="pre">5</span></code> or a range
+such as <code class="docutils literal notranslate"><span class="pre">5-20</span></code>. Click “Search”.</p>
+<p>The “Material ID” in each result links to its Materials Project page. Select
+a row and click “Select” to return to “Create Material”.</p>
+</section>
+<section id="register-a-molecule-from-a-database">
+<h2><span class="section-number">6.5. </span>Register a molecule from a database<a class="headerlink" href="#register-a-molecule-from-a-database" title="Link to this heading"></a></h2>
+<p>Click “Search in Molecule DB” and choose a source.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu item</p></th>
+<th class="head"><p>What it provides</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Search in PubChem”</p></td>
+<td><p>A molecular structure from PubChem.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Select from Polymer Presets”</p></td>
+<td><p>A polymer repeating unit from the preset list.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="search-pubchem">
+<h3><span class="section-number">6.5.1. </span>Search PubChem<a class="headerlink" href="#search-pubchem" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id4">
+<img alt="In Search Molecule, the Search Type defaults to Name and the Query field shows aspirin as an example. Search and Select are disabled while the field is empty." src="../_images/jobs_and_models_atom_molecule_search.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.4 </span><span class="caption-text">Search Molecule dialog</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Choose “Name”, “Formula”, “CID”, “SMILES”, “InChI” or “InChIKey” under
+“Search Type”. The “Query” field shows an example for the selected type.
+Enter your query, click “Search”, choose a result and click “Select”.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A molecule must have a 3D structure to be registered. If a result shows
+“No 3D structure data”, choose another result.</p>
+</div>
+</section>
+<section id="select-a-polymer-preset">
+<h3><span class="section-number">6.5.2. </span>Select a polymer preset<a class="headerlink" href="#select-a-polymer-preset" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id5">
+<img alt="The Select Polymer Preset table shows 10 of 13 repeating units, each with a checkbox, a polymer name, a SMILES string and an atom count." src="../_images/jobs_and_models_atom_polymer_preset.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.5 </span><span class="caption-text">Select Polymer Preset dialog</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Use a preset to register a repeating unit for a RadonPy polymer calculation.
+Compare the SMILES strings and atom counts, select a row and click “Select”.</p>
+</section>
+</section>
+<section id="register-a-material-from-files">
+<h2><span class="section-number">6.6. </span>Register a Material from files<a class="headerlink" href="#register-a-material-from-files" title="Link to this heading"></a></h2>
+<p>Click “File Upload” to open the “Upload Files” dialog.</p>
+<figure class="align-default" id="id6">
+<img alt="The Upload Files dialog has a drop area above the Cancel and Upload buttons." src="../_images/jobs_and_models_atom_file_upload.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.6 </span><span class="caption-text">Upload Files dialog</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Drag your files into the drop area, or click it to browse. You can select
+several files at once. Click “Upload”.</p>
+<p>For a CIF, <strong>each site must contain a single element with an occupancy of 1.</strong>
+Quloud rejects files with partial occupancies or multiple elements at the same
+position.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Supported format</p></th>
+<th class="head"><p>Files</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CIF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.cif</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>XYZ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.xyz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>VASP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.vasp</span></code>, <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">CONTCAR</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>XSF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.xsf</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LAMMPS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.lmp</span></code>, <code class="docutils literal notranslate"><span class="pre">.data</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Engine input</p></td>
+<td><p>Quantum ESPRESSO, OpenMX or RSDFT input files</p></td>
+</tr>
+</tbody>
+</table>
+<p>Other formats may work if Quloud can read the structure. If it cannot, you
+will see an error when you register the Material.</p>
+<section id="create-a-job-together-with-a-material-from-input-files">
+<h3><span class="section-number">6.6.1. </span>Create a Job together with a Material from input files<a class="headerlink" href="#create-a-job-together-with-a-material-from-input-files" title="Link to this heading"></a></h3>
+<p>To run a calculation with input files you have already prepared, choose the
+corresponding option under “Software” and upload the files. <strong>Quloud creates
+both the Material and a Job that uses those files directly.</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Software</p></th>
+<th class="head"><p>Main input files</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“FLARE”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>“LAMMPS” or “LAMMPS+CHGNet”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">in.QuloudJob</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.lmp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>“OpenMX”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx.in</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>“Quantum ESPRESSO (PW)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>“Quantum ESPRESSO (DOS)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.nscf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.dos.in</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>“Quantum ESPRESSO (BAND)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.nscf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.bands.in</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>“Quantum ESPRESSO (BAND with spin)”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuloudJob.scf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.nscf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.bands.in</span></code>, <code class="docutils literal notranslate"><span class="pre">QuloudJob.bands2.in</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>“RSDFT”</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft.in</span></code>, <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use the exact file names shown.</strong> You can also upload pseudopotential files
+such as <code class="docutils literal notranslate"><span class="pre">.upf</span></code> files. When you click “Create”, Quloud checks the files and
+reports an error if a required file is missing or its contents are invalid.</p>
+<p>The Job starts with the status “Registered”. To run it, see <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p>
+</section>
+</section>
+<section id="notes">
+<h2><span class="section-number">6.7. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>A Material belongs to one Project at a time.</strong> To use it in another Project,
+choose “Move to another Project” on the Material details screen. See <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
+<li><p>If any Jobs use the Material, check the deletion conditions in <a class="reference internal" href="jobdetail.html"><span class="doc">Material details screen</span></a>.</p></li>
+<li><p>If Materials Project or PubChem does not respond to a search, try again later.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dashboard.html" class="btn btn-neutral float-left" title="5. Home screen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="jobdetail.html" class="btn btn-neutral float-right" title="7. Material details screen" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

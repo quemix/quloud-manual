@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-04T13:44:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-01T23:32:31+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>9. 計算 Job の登録</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.2
+                ver.7.0.3
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -50,6 +50,7 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">1. はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="signup.html">2. サインアップ</a></li>
@@ -108,58 +109,61 @@
 <li class="toctree-l4"><a class="reference internal" href="#id48">9.6.7.2. 構造最適化</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id52">9.6.7.3. 格子定数最適化</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id56">9.6.7.4. 電子バンド構造</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#dos">9.6.7.5. 状態密度計算（DOS）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id63">9.6.7.6. 分子動力学</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id67">9.6.7.7. NEB（Nudged Elastic Band）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id71">9.6.7.8. 交換結合パラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id60">9.6.7.5. 有効質量</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dos">9.6.7.6. 状態密度計算（DOS）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id64">9.6.7.7. 分子動力学</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id68">9.6.7.8. NEB（Nudged Elastic Band）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id72">9.6.7.9. 交換結合パラメータ</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#psi4">9.6.8. Psi4</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id73">9.6.8.1. 自己無撞着電子状態計算（SCF）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id75">9.6.8.2. 構造最適化</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id78">9.6.8.3. 分子振動解析</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id74">9.6.8.1. 自己無撞着電子状態計算（SCF）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id76">9.6.8.2. 構造最適化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id79">9.6.8.3. 分子振動解析</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#quantum-espresso">9.6.9. Quantum ESPRESSO</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id80">9.6.9.1. 自己無撞着電子状態計算（SCF）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id84">9.6.9.2. 構造最適化</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id88">9.6.9.3. 格子定数最適化</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id92">9.6.9.4. 電子バンド構造</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id93">9.6.9.5. 状態密度計算（DOS）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pdos">9.6.9.6. 投影状態密度（PDOS）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id95">9.6.9.7. NEB（Nudged Elastic Band）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id98">9.6.9.8. フォノン計算</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#x-xspectra">9.6.9.9. X線吸収スペクトル（XSpectra）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#x-scf">9.6.9.10. X線吸収スペクトル用 SCF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id104">9.6.9.11. 固定ポテンシャル電子状態計算</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id106">9.6.9.12. 固定ポテンシャル電子状態計算（バンド）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#q2r">9.6.9.13. 力定数計算（q2r）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#matdyn">9.6.9.14. フォノンバンド分散（matdyn）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id110">9.6.9.15. フォノン状態密度（matdyn）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id81">9.6.9.1. 自己無撞着電子状態計算（SCF）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id85">9.6.9.2. 構造最適化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id89">9.6.9.3. 格子定数最適化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id93">9.6.9.4. 電子バンド構造</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id94">9.6.9.5. 有効質量</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id95">9.6.9.6. 静電ポテンシャル</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id96">9.6.9.7. 状態密度計算（DOS）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pdos">9.6.9.8. 投影状態密度（PDOS）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id98">9.6.9.9. NEB（Nudged Elastic Band）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id101">9.6.9.10. フォノン計算</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x-xspectra">9.6.9.11. X線吸収スペクトル（XSpectra）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x-scf">9.6.9.12. X線吸収スペクトル用 SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id107">9.6.9.13. 固定ポテンシャル電子状態計算</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id109">9.6.9.14. 固定ポテンシャル電子状態計算（バンド）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#q2r">9.6.9.15. 力定数計算（q2r）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#matdyn">9.6.9.16. フォノンバンド分散（matdyn）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id113">9.6.9.17. フォノン状態密度（matdyn）</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#radonpy">9.6.10. RadonPy</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#qm-resp">9.6.10.1. QM構造最適化 / RESP電荷</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id113">9.6.10.2. 高分子平衡化MD</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id117">9.6.10.3. 溶解度パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id118">9.6.10.4. ガラス転移温度</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id120">9.6.10.5. 熱伝導率</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id122">9.6.10.6. ヤング率（機械特性）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id125">9.6.10.7. 複素誘電率</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id116">9.6.10.2. 高分子平衡化MD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id120">9.6.10.3. 溶解度パラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id121">9.6.10.4. ガラス転移温度</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id123">9.6.10.5. 熱伝導率</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id125">9.6.10.6. ヤング率（機械特性）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id128">9.6.10.7. 複素誘電率</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#rsdft">9.6.11. RSDFT</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id127">9.6.11.1. 自己無撞着電子状態計算（SCF）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id131">9.6.11.2. 構造最適化</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id135">9.6.11.3. 格子定数最適化</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id139">9.6.11.4. 電子バンド構造</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id143">9.6.11.5. 状態密度計算（DOS）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id147">9.6.11.6. 分子動力学</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id130">9.6.11.1. 自己無撞着電子状態計算（SCF）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id134">9.6.11.2. 構造最適化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id138">9.6.11.3. 格子定数最適化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id142">9.6.11.4. 電子バンド構造</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id146">9.6.11.5. 状態密度計算（DOS）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id150">9.6.11.6. 分子動力学</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#sprkkr">9.6.12. SPRKKR</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id151">9.6.12.1. 自己無撞着電子状態計算（SCF）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id154">9.6.12.2. 交換結合パラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id154">9.6.12.1. 自己無撞着電子状態計算（SCF）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id157">9.6.12.2. 交換結合パラメータ</a></li>
 </ul>
 </li>
 </ul>
@@ -175,6 +179,10 @@
 <li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. 変更履歴</a></li>
 </ul>
 
+  <p class="caption" role="heading"><span class="caption-text">言語</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="en" href="../en/source/calculation.html">English</a></li>
+  </ul>
         </div>
       </div>
     </nav>
@@ -203,7 +211,7 @@
 <span id="job-section"></span><h1><span class="section-number">9. </span>計算 Job の登録<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.2 を対象としています。記載内容の確認日は 2026 年 11 月 4 日です。</p>
+<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -254,10 +262,10 @@ Ver.7.0 では、選んだ計算ソフトと計算機能の組み合わせに応
 <p>左が「計算ソフト」、右が「計算機能」です。どちらから選んでもかまいません。
 一覧は区分ごとにまとめられており、上部の検索欄で絞り込めます。</p>
 <p><strong>片方を選ぶと、もう片方はその組み合わせが存在するものだけに絞られます。</strong>各一覧の右上に、絞り込み後の件数が「〇件が対応」と表示されます。</p>
-<figure class="align-default" id="id156">
-<img alt="計算ソフトに Quantum ESPRESSO、計算機能に電子バンド構造を選んだ状態のダイアログ。計算ソフトの一覧は「3件が対応」に絞られて Quantum ESPRESSO・OpenMX・RSDFT の 3 件だけが残り、計算機能の一覧は「11件が対応」に絞られている。下部に「Quantum ESPRESSO → 電子バンド構造」と選択内容が表示され、「開く」ボタンが押せる状態になっている。" src="../_images/calculation_selection_chosen.png" />
+<figure class="align-default" id="id159">
+<img alt="計算ソフトに Quantum ESPRESSO、計算機能に電子バンド構造を選んだ状態のダイアログ。計算ソフトの一覧は「2件が対応」に絞られて Quantum ESPRESSO・OpenMX の 2 件だけが残り、計算機能の一覧は「13件が対応」に絞られ、電子バンド構造の下に有効質量・静電ポテンシャルが並んでいる。下部に「Quantum ESPRESSO → 電子バンド構造」と選択内容が表示され、「開く」ボタンが押せる状態になっている。" src="../_images/calculation_selection_chosen.png" />
 <figcaption>
-<p><span class="caption-number">図 9.1 </span><span class="caption-text">計算ソフトと計算機能を選んだ状態</span><a class="headerlink" href="#id156" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.1 </span><span class="caption-text">計算ソフトと計算機能を選んだ状態</span><a class="headerlink" href="#id159" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>下部に選んだ内容が表示されます。選び直す場合は「クリア」を押します。
@@ -277,28 +285,28 @@ Material では選択できません。テナントに割り当てられてい�
 <h3><span class="section-number">9.3.2. </span>2. ジョブ名と入力項目を指定する<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <p>「ジョブ作成」フォームが開きます。上部に、選んだ計算機能・計算ソフトと、実行される
 ステップが表示されます。</p>
-<figure class="align-default" id="id157">
+<figure class="align-default" id="id160">
 <img alt="「ジョブ作成」フォーム。上部に「計算機能: 電子バンド構造 / 計算ソフト: Quantum ESPRESSO (scf → bands → band_structure)」と表示され、その下にジョブ名の入力欄、ステップ 1 から 3 のタブが並ぶ。ステップ 1 のタブが選択されており、「物理モデル」の見出しの下にスピン、交換相関汎関数、k グリッド、荷電状態などの入力欄が 2 列に並んでいる。" src="../_images/calculation_form_step1.png" />
 <figcaption>
-<p><span class="caption-number">図 9.2 </span><span class="caption-text">「ジョブ作成」フォーム（ステップ 1）</span><a class="headerlink" href="#id157" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.2 </span><span class="caption-text">「ジョブ作成」フォーム（ステップ 1）</span><a class="headerlink" href="#id160" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>「ジョブ名」は必須です。</p>
 <p><strong>ステップが複数ある計算機能では、ステップごとにタブが分かれます。</strong> 例の
 「電子バンド構造」は 3 ステップからなり、それぞれのタブで入力項目を指定します。
 入力項目が無いステップもあります。</p>
-<figure class="align-default" id="id158">
+<figure class="align-default" id="id161">
 <img alt="「ジョブ作成」フォームのステップ 3（電子バンド構造）のタブ。入力項目が無いため、タブの下には何も表示されず、「キャンセル」「作成」ボタンだけが並んでいる。" src="../_images/calculation_form_step3.png" />
 <figcaption>
-<p><span class="caption-number">図 9.3 </span><span class="caption-text">入力項目が無いステップ（ステップ 3）</span><a class="headerlink" href="#id158" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.3 </span><span class="caption-text">入力項目が無いステップ（ステップ 3）</span><a class="headerlink" href="#id161" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>入力項目は、まとまりごとに見出しを付けて表示されます。ダイアログの中をスクロールすると
 続きが現れます。</p>
-<figure class="align-default" id="id159">
+<figure class="align-default" id="id162">
 <img alt="「ジョブ作成」フォームを下方向にスクロールした状態。「擬ポテンシャル」「実験パラメータ」「装置パラメータ」の見出しと、それぞれの入力欄が並んでいる。" src="../_images/calculation_form_groups.png" />
 <figcaption>
-<p><span class="caption-number">図 9.4 </span><span class="caption-text">まとまりごとの見出し（スクロール後）</span><a class="headerlink" href="#id159" title="Link to this image"></a></p>
+<p><span class="caption-number">図 9.4 </span><span class="caption-text">まとまりごとの見出し（スクロール後）</span><a class="headerlink" href="#id162" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <div class="admonition note">
@@ -307,13 +315,31 @@ Material では選択できません。テナントに割り当てられてい�
 キーボードからの直接入力もできます。ボタンで範囲外の値になった場合も、
 その値のまま「範囲・制約」から外れたものとして扱われ、入力欄の下にエラーが
 表示されます。</p>
+<p>指数表記の欄から離れると、範囲内の正の値は有効数字 2 桁で表示されます。
+入力した値は丸めずに保存され、欄を選び直すと確認できます。</p>
 </div>
 <p>計算機能によっては、既存の Job の結果や構造を選ぶタブが加わります。</p>
 <ul class="simple">
 <li><p><strong>NEB（Nudged Elastic Band）</strong> — 「初期構造選択」「終期構造選択」</p></li>
-<li><p><strong>交換結合パラメータ（SPRKKR）</strong> — 「SCF結果選択」</p></li>
-<li><p><strong>モンテカルロ磁性計算（Quloud-Mag）</strong> — 「JXC結果選択」</p></li>
+<li><p><strong>交換結合パラメータ（SPRKKR）</strong> — 「SCF結果選択」で、同じ Material の SPR-KKR の SCF 結果を選びます。</p></li>
+<li><p><strong>モンテカルロ磁性計算（Quloud-Mag）</strong> — 「JXC結果選択」で、同じ Material の SPR-KKR の交換結合計算の結果を選びます。</p></li>
+<li><p><strong>有効質量（Quantum ESPRESSO）</strong> — Step 1 の「バンド計算結果選択」で、電子バンド構造の Job を選びます。</p></li>
+<li><p><strong>静電ポテンシャル（Quantum ESPRESSO）</strong> — Step 1 の「SCF結果選択」で、自己無撞着電子状態計算（SCF）・構造最適化・格子定数最適化のいずれかの Job を選びます。</p></li>
 </ul>
+<p>有効質量と静電ポテンシャルでは、同じプロジェクト内で同じ Material を計算した Quantum ESPRESSO の Job が候補になります。
+正常に終了し、必要な出力が残っている Job を選んでください。どちらも Step 2 に設定項目はありません。</p>
+<figure class="align-default" id="id163">
+<img alt="有効質量の「ジョブ作成」フォーム。上部に「計算機能: 有効質量 / 計算ソフト: Quantum ESPRESSO」と表示され、ジョブ名の入力欄の下に「ステップ 1: バンド計算結果選択」「ステップ 2: 有効質量」のタブがある。ステップ 1 には「有効質量の計算に使う、この Material のバンド計算の結果を選択してください」とあり、ジョブ名・ワークフロー（電子バンド）・終了日の列で、選択用のラジオボタンが付いた 4 件の Job が並んでいる。" src="../_images/calculation_select_band_job.png" />
+<figcaption>
+<p><span class="caption-number">図 9.5 </span><span class="caption-text">有効質量のステップ 1（バンド計算結果選択）</span><a class="headerlink" href="#id163" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id164">
+<img alt="静電ポテンシャルの「ジョブ作成」フォーム。「ステップ 1: SCF結果選択」「ステップ 2: 静電ポテンシャル」のタブがある。ステップ 1 には「静電ポテンシャルの計算に使う、この Material の Quantum ESPRESSO の SCF・構造最適化・格子最適化の結果を選択してください」とあり、構造最適化（QE）と自己無撞着電子状態計算（QE）の 2 件の Job が、ジョブ名・ワークフロー・終了日とともに並んでいる。" src="../_images/calculation_select_scf_job.png" />
+<figcaption>
+<p><span class="caption-number">図 9.6 </span><span class="caption-text">静電ポテンシャルのステップ 1（SCF結果選択）</span><a class="headerlink" href="#id164" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>NEB で構造最適化後の構造を初期構造・終期構造に使う場合は、先に計算結果の最終構造の
 カードで「Materialとして保存」を行い、保存した Material を指定してください
 （<a class="reference internal" href="visualization.html"><span class="doc">計算結果の可視化</span></a> の章）。</p>
@@ -340,7 +366,7 @@ Material では選択できません。テナントに割り当てられてい�
 <td><p>力場・電荷・トポロジーは入力構造から自動で作成されます。トポロジーファイルをアップロードする欄はありません。分子動力学では、周期境界条件、アンサンブル、温度、圧力（NPT のとき）、出力間隔を指定します。電荷を持つ分子を含む系では「正味電荷（分子種ごと）」で分子種ごとの電荷を指定します（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HybMD</p></td>
-<td><p>「擬ポテンシャル」には、Material に含まれる元素ごとのファイルと Core Width を指定する専用フォームが表示されます。通常の入力欄とは別に、このフォームの必須項目も指定してください。</p></td>
+<td><p>「擬ポテンシャル」で元素ごとにファイルと Core Width を指定します。ファイルを選ぶと、その元素とファイルの系統（BLPS・HQLPP）に応じた推奨値が入ります。自分で変更した元素の Core Width は、ファイルを選び直しても保持されます。</p></td>
 </tr>
 <tr class="row-even"><td><p>RadonPy</p></td>
 <td><p>SMILES 情報を持つ Material でのみ選べます。SMILES は Material の情報から自動で入力され、Job 作成画面では変更できません。高分子物性の計算では、QM構造最適化 / RESP電荷、高分子平衡化MD、選んだ物性計算が順に実行されます。</p></td>
@@ -3200,7 +3226,7 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 <tr class="row-odd"><td><p>擬ポテンシャルファイル（元素 = ファイル名）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hybmd_pp_files</span></code></p></td>
-<td><p>textarea</p></td>
+<td><p>文字列（複数行）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3221,7 +3247,7 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 <tr class="row-even"><td><p>Core Width（元素 = 値）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hybmd_core_widths</span></code></p></td>
-<td><p>textarea</p></td>
+<td><p>文字列（複数行）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3286,7 +3312,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">chgnet</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>CHGNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">chgnet</span></code>） / SevenNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">sevennet</span></code>） / FairChem UMA（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">fairchem</span></code>） / ファイルアップロード（<code class="docutils literal notranslate"><span class="pre">file</span></code>）</p></td>
+<td><p>CHGNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">chgnet</span></code>） / SevenNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">sevennet</span></code>） / FairChem UMA（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">fairchem</span></code>） / ファイルアップロード（<code class="docutils literal notranslate"><span class="pre">file</span></code>） / FLARE（自作の機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">flare</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3307,7 +3333,25 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p>「原子間ポテンシャル」が「SevenNet（機械学習ポテンシャル）」のとき</p></td>
 </tr>
-<tr class="row-even"><td><p>原子間ポテンシャルファイル</p></td>
+<tr class="row-even"><td><p>FLARE ジョブ（ポテンシャルの元）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parent_flare_job_qid</span></code></p></td>
+<td><p>ジョブ選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「原子間ポテンシャル」が「FLARE（自作の機械学習ポテンシャル）」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>原子間ポテンシャルファイル</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lammps_iap_file</span></code></p></td>
 <td><p>ファイル</p></td>
 <td><ul class="simple">
@@ -3528,9 +3572,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>有効</p></td>
 <td><p>必須</p></td>
-<td><p>有効（<code class="docutils literal notranslate"><span class="pre">true</span></code>） / 無効（<code class="docutils literal notranslate"><span class="pre">false</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3642,7 +3689,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">chgnet</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>CHGNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">chgnet</span></code>） / SevenNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">sevennet</span></code>） / FairChem UMA（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">fairchem</span></code>） / ファイルアップロード（<code class="docutils literal notranslate"><span class="pre">file</span></code>）</p></td>
+<td><p>CHGNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">chgnet</span></code>） / SevenNet（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">sevennet</span></code>） / FairChem UMA（機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">fairchem</span></code>） / ファイルアップロード（<code class="docutils literal notranslate"><span class="pre">file</span></code>） / FLARE（自作の機械学習ポテンシャル）（<code class="docutils literal notranslate"><span class="pre">flare</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3663,7 +3710,25 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p>「原子間ポテンシャル」が「SevenNet（機械学習ポテンシャル）」のとき</p></td>
 </tr>
-<tr class="row-even"><td><p>原子間ポテンシャルファイル</p></td>
+<tr class="row-even"><td><p>FLARE ジョブ（ポテンシャルの元）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parent_flare_job_qid</span></code></p></td>
+<td><p>ジョブ選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「原子間ポテンシャル」が「FLARE（自作の機械学習ポテンシャル）」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>原子間ポテンシャルファイル</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lammps_iap_file</span></code></p></td>
 <td><p>ファイル</p></td>
 <td><ul class="simple">
@@ -3867,7 +3932,7 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 <tr class="row-even"><td><p>温度スケジュール</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lammps_temperature_schedule</span></code></p></td>
-<td><p>lammps_temperature_schedule</p></td>
+<td><p>表（温度スケジュール）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -3878,7 +3943,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">params.lammps_ensemble</span> <span class="pre">===</span> <span class="pre">'nvt'</span> <span class="pre">||</span> <span class="pre">params.lammps_ensemble</span> <span class="pre">===</span> <span class="pre">'npt'</span></code></p></td>
+<td><p>「アンサンブル」が「NVT（カノニカル）」・「NPT（等温等圧）」のいずれかのとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>圧力異方性</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lammps_aniso</span></code></p></td>
@@ -4091,6 +4156,39 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>交換結合の割り当て</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mag_exchange_mode</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shell</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>殻平均（従来）（<code class="docutils literal notranslate"><span class="pre">shell</span></code>） / 結合ごと（FREL の J と DMI。磁場・異方性の x, y, z は SCF の標準の向き）（<code class="docutils literal notranslate"><span class="pre">bond</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>計算セル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mag_cell</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jxc</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>JXC と同じセル（<code class="docutils literal notranslate"><span class="pre">jxc</span></code>） / 慣用セル（スーパーセル n1〜n3 は慣用セルの倍数）（<code class="docutils literal notranslate"><span class="pre">conventional</span></code>）</p></td>
+<td><p>「交換結合の割り当て」が「結合ごと（FREL の J と DMI。磁場・異方性の x, y, z は SCF の標準の向き）」のとき</p></td>
+</tr>
 <tr class="row-odd"><td><p>スーパーセル n1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mag_n1</span></code></p></td>
 <td><p>整数</p></td>
@@ -4189,7 +4287,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
-<td><p>0 以上 10000 以下、必須</p></td>
+<td><p>0.001 以上 10000 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -4297,7 +4395,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>0 以上 10000 以下、必須</p></td>
+<td><p>0.001 以上 10000 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -4676,7 +4774,7 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>数値</p></td>
 <td><p>K</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">296</span></code></p></td>
-<td><p>0 以上、必須</p></td>
+<td><p>0 以上 10000 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -7333,7 +7431,7 @@ Job を登録する前にご確認ください。</p></li>
 <tbody>
 <tr class="row-even"><td><p>バンド計算経路</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">band_kpath</span></code></p></td>
-<td><p>kpath</p></td>
+<td><p>経路の指定</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -7591,10 +7689,14 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="dos">
-<h4><span class="section-number">9.6.7.5. </span>状態密度計算（DOS）<a class="headerlink" href="#dos" title="Link to this heading"></a></h4>
 <section id="id60">
-<h5><span class="section-number">9.6.7.5.1. </span>物理モデル<a class="headerlink" href="#id60" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.7.5. </span>有効質量<a class="headerlink" href="#id60" title="Link to this heading"></a></h4>
+<p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
+</section>
+<section id="dos">
+<h4><span class="section-number">9.6.7.6. </span>状態密度計算（DOS）<a class="headerlink" href="#dos" title="Link to this heading"></a></h4>
+<section id="id61">
+<h5><span class="section-number">9.6.7.6.1. </span>物理モデル<a class="headerlink" href="#id61" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -7933,8 +8035,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id61">
-<h5><span class="section-number">9.6.7.5.2. </span>実験パラメータ<a class="headerlink" href="#id61" title="Link to this heading"></a></h5>
+<section id="id62">
+<h5><span class="section-number">9.6.7.6.2. </span>実験パラメータ<a class="headerlink" href="#id62" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -8132,8 +8234,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id62">
-<h5><span class="section-number">9.6.7.5.3. </span>装置パラメータ<a class="headerlink" href="#id62" title="Link to this heading"></a></h5>
+<section id="id63">
+<h5><span class="section-number">9.6.7.6.3. </span>装置パラメータ<a class="headerlink" href="#id63" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -8281,10 +8383,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id63">
-<h4><span class="section-number">9.6.7.6. </span>分子動力学<a class="headerlink" href="#id63" title="Link to this heading"></a></h4>
 <section id="id64">
-<h5><span class="section-number">9.6.7.6.1. </span>物理モデル<a class="headerlink" href="#id64" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.7.7. </span>分子動力学<a class="headerlink" href="#id64" title="Link to this heading"></a></h4>
+<section id="id65">
+<h5><span class="section-number">9.6.7.7.1. </span>物理モデル<a class="headerlink" href="#id65" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -8623,8 +8725,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id65">
-<h5><span class="section-number">9.6.7.6.2. </span>実験パラメータ<a class="headerlink" href="#id65" title="Link to this heading"></a></h5>
+<section id="id66">
+<h5><span class="section-number">9.6.7.7.2. </span>実験パラメータ<a class="headerlink" href="#id66" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -8813,8 +8915,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id66">
-<h5><span class="section-number">9.6.7.6.3. </span>装置パラメータ<a class="headerlink" href="#id66" title="Link to this heading"></a></h5>
+<section id="id67">
+<h5><span class="section-number">9.6.7.7.3. </span>装置パラメータ<a class="headerlink" href="#id67" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -8962,10 +9064,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id67">
-<h4><span class="section-number">9.6.7.7. </span>NEB（Nudged Elastic Band）<a class="headerlink" href="#id67" title="Link to this heading"></a></h4>
 <section id="id68">
-<h5><span class="section-number">9.6.7.7.1. </span>物理モデル<a class="headerlink" href="#id68" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.7.8. </span>NEB（Nudged Elastic Band）<a class="headerlink" href="#id68" title="Link to this heading"></a></h4>
+<section id="id69">
+<h5><span class="section-number">9.6.7.8.1. </span>物理モデル<a class="headerlink" href="#id69" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -9304,8 +9406,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id69">
-<h5><span class="section-number">9.6.7.7.2. </span>実験パラメータ<a class="headerlink" href="#id69" title="Link to this heading"></a></h5>
+<section id="id70">
+<h5><span class="section-number">9.6.7.8.2. </span>実験パラメータ<a class="headerlink" href="#id70" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -9473,8 +9575,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id70">
-<h5><span class="section-number">9.6.7.7.3. </span>装置パラメータ<a class="headerlink" href="#id70" title="Link to this heading"></a></h5>
+<section id="id71">
+<h5><span class="section-number">9.6.7.8.3. </span>装置パラメータ<a class="headerlink" href="#id71" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -9622,10 +9724,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id71">
-<h4><span class="section-number">9.6.7.8. </span>交換結合パラメータ<a class="headerlink" href="#id71" title="Link to this heading"></a></h4>
 <section id="id72">
-<h5><span class="section-number">9.6.7.8.1. </span>実験パラメータ<a class="headerlink" href="#id72" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.7.9. </span>交換結合パラメータ<a class="headerlink" href="#id72" title="Link to this heading"></a></h4>
+<section id="id73">
+<h5><span class="section-number">9.6.7.9.1. </span>実験パラメータ<a class="headerlink" href="#id73" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -9782,152 +9884,10 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 <section id="psi4">
 <h3><span class="section-number">9.6.8. </span>Psi4<a class="headerlink" href="#psi4" title="Link to this heading"></a></h3>
-<section id="id73">
-<h4><span class="section-number">9.6.8.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id73" title="Link to this heading"></a></h4>
 <section id="id74">
-<h5><span class="section-number">9.6.8.1.1. </span>物理モデル<a class="headerlink" href="#id74" title="Link to this heading"></a></h5>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 15.0%" />
-<col style="width: 13.3%" />
-<col style="width: 6.7%" />
-<col style="width: 5.0%" />
-<col style="width: 10.0%" />
-<col style="width: 13.3%" />
-<col style="width: 18.3%" />
-<col style="width: 18.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>項目名</p></th>
-<th class="head"><p>キー</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>単位</p></th>
-<th class="head"><p>既定値</p></th>
-<th class="head"><p>範囲・制約</p></th>
-<th class="head"><p>選択肢</p></th>
-<th class="head"><p>表示条件</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>スピン多重度</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>1 以上、必須</p></td>
-<td><p>非磁性（<code class="docutils literal notranslate"><span class="pre">wospin</span></code>） / コリニア磁性（<code class="docutils literal notranslate"><span class="pre">collinear</span></code>） / ノンコリニア磁性（<code class="docutils literal notranslate"><span class="pre">noncollinear</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>Reference</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RHF</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>RHF（制限付き、閉殻専用）（<code class="docutils literal notranslate"><span class="pre">RHF</span></code>） / UHF（非制限）（<code class="docutils literal notranslate"><span class="pre">UHF</span></code>） / ROHF（制限付き開殻）（<code class="docutils literal notranslate"><span class="pre">ROHF</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>荷電状態</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
-<td><p>整数</p></td>
-<td><p>e</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>計算手法</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">exchange_correlation</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">b3lyp</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>HF（<code class="docutils literal notranslate"><span class="pre">hf</span></code>） / B3LYP（<code class="docutils literal notranslate"><span class="pre">b3lyp</span></code>） / PBE（<code class="docutils literal notranslate"><span class="pre">pbe</span></code>） / M06-2X（<code class="docutils literal notranslate"><span class="pre">m06-2x</span></code>） / ωB97X-D3BJ（<code class="docutils literal notranslate"><span class="pre">wb97x-d3bj</span></code>） / CAM-B3LYP（<code class="docutils literal notranslate"><span class="pre">cam-b3lyp</span></code>） / MP2（<code class="docutils literal notranslate"><span class="pre">mp2</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>基底関数系</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">basis_set</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">6-31G(d,p)</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>STO-3G（最小基底、高速・低精度）（<code class="docutils literal notranslate"><span class="pre">STO-3G</span></code>） / 3-21G（<code class="docutils literal notranslate"><span class="pre">3-21G</span></code>） / 6-31G(d,p)（標準）（<code class="docutils literal notranslate"><span class="pre">6-31G(d,p)</span></code>） / 6-311G(d,p)（<code class="docutils literal notranslate"><span class="pre">6-311G(d,p)</span></code>） / cc-pVDZ（<code class="docutils literal notranslate"><span class="pre">cc-pVDZ</span></code>） / cc-pVTZ（高精度）（<code class="docutils literal notranslate"><span class="pre">cc-pVTZ</span></code>） / aug-cc-pVDZ（拡散関数付き）（<code class="docutils literal notranslate"><span class="pre">aug-cc-pVDZ</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>ファンデルワールス補正</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
-<td><p>有効・無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>分散補正種別</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">psi4_dispersion_type</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">d3bj</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>D3(BJ)（推奨）（<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>） / D3(zero)（<code class="docutils literal notranslate"><span class="pre">d3zero</span></code>） / D2（<code class="docutils literal notranslate"><span class="pre">d2</span></code>） / NL（非局所）（<code class="docutils literal notranslate"><span class="pre">nl</span></code>）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">params.vdw</span> <span class="pre">===</span> <span class="pre">true</span> <span class="pre">&amp;&amp;</span> <span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
+<h4><span class="section-number">9.6.8.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id74" title="Link to this heading"></a></h4>
 <section id="id75">
-<h4><span class="section-number">9.6.8.2. </span>構造最適化<a class="headerlink" href="#id75" title="Link to this heading"></a></h4>
-<section id="id76">
-<h5><span class="section-number">9.6.8.2.1. </span>物理モデル<a class="headerlink" href="#id76" title="Link to this heading"></a></h5>
+<h5><span class="section-number">9.6.8.1.1. </span>物理モデル<a class="headerlink" href="#id75" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10045,7 +10005,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p><code class="docutils literal notranslate"><span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
+<td><p>「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき</p></td>
 </tr>
 <tr class="row-even"><td><p>分散補正種別</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">psi4_dispersion_type</span></code></p></td>
@@ -10060,13 +10020,155 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p>D3(BJ)（推奨）（<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>） / D3(zero)（<code class="docutils literal notranslate"><span class="pre">d3zero</span></code>） / D2（<code class="docutils literal notranslate"><span class="pre">d2</span></code>） / NL（非局所）（<code class="docutils literal notranslate"><span class="pre">nl</span></code>）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">params.vdw</span> <span class="pre">===</span> <span class="pre">true</span> <span class="pre">&amp;&amp;</span> <span class="pre">!['wb97x-d3bj',</span> <span class="pre">'mp2'].includes(params.exchange_correlation)</span></code></p></td>
+<td><p>「ファンデルワールス補正」が「有効」、かつ「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき</p></td>
 </tr>
 </tbody>
 </table>
 </section>
+</section>
+<section id="id76">
+<h4><span class="section-number">9.6.8.2. </span>構造最適化<a class="headerlink" href="#id76" title="Link to this heading"></a></h4>
 <section id="id77">
-<h5><span class="section-number">9.6.8.2.2. </span>実験パラメータ<a class="headerlink" href="#id77" title="Link to this heading"></a></h5>
+<h5><span class="section-number">9.6.8.2.1. </span>物理モデル<a class="headerlink" href="#id77" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 13.3%" />
+<col style="width: 6.7%" />
+<col style="width: 5.0%" />
+<col style="width: 10.0%" />
+<col style="width: 13.3%" />
+<col style="width: 18.3%" />
+<col style="width: 18.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目名</p></th>
+<th class="head"><p>キー</p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>範囲・制約</p></th>
+<th class="head"><p>選択肢</p></th>
+<th class="head"><p>表示条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>スピン多重度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><p>非磁性（<code class="docutils literal notranslate"><span class="pre">wospin</span></code>） / コリニア磁性（<code class="docutils literal notranslate"><span class="pre">collinear</span></code>） / ノンコリニア磁性（<code class="docutils literal notranslate"><span class="pre">noncollinear</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Reference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RHF</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>RHF（制限付き、閉殻専用）（<code class="docutils literal notranslate"><span class="pre">RHF</span></code>） / UHF（非制限）（<code class="docutils literal notranslate"><span class="pre">UHF</span></code>） / ROHF（制限付き開殻）（<code class="docutils literal notranslate"><span class="pre">ROHF</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>荷電状態</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
+<td><p>整数</p></td>
+<td><p>e</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>計算手法</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exchange_correlation</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b3lyp</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>HF（<code class="docutils literal notranslate"><span class="pre">hf</span></code>） / B3LYP（<code class="docutils literal notranslate"><span class="pre">b3lyp</span></code>） / PBE（<code class="docutils literal notranslate"><span class="pre">pbe</span></code>） / M06-2X（<code class="docutils literal notranslate"><span class="pre">m06-2x</span></code>） / ωB97X-D3BJ（<code class="docutils literal notranslate"><span class="pre">wb97x-d3bj</span></code>） / CAM-B3LYP（<code class="docutils literal notranslate"><span class="pre">cam-b3lyp</span></code>） / MP2（<code class="docutils literal notranslate"><span class="pre">mp2</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>基底関数系</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">basis_set</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6-31G(d,p)</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>STO-3G（最小基底、高速・低精度）（<code class="docutils literal notranslate"><span class="pre">STO-3G</span></code>） / 3-21G（<code class="docutils literal notranslate"><span class="pre">3-21G</span></code>） / 6-31G(d,p)（標準）（<code class="docutils literal notranslate"><span class="pre">6-31G(d,p)</span></code>） / 6-311G(d,p)（<code class="docutils literal notranslate"><span class="pre">6-311G(d,p)</span></code>） / cc-pVDZ（<code class="docutils literal notranslate"><span class="pre">cc-pVDZ</span></code>） / cc-pVTZ（高精度）（<code class="docutils literal notranslate"><span class="pre">cc-pVTZ</span></code>） / aug-cc-pVDZ（拡散関数付き）（<code class="docutils literal notranslate"><span class="pre">aug-cc-pVDZ</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>ファンデルワールス補正</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
+<td><p>有効・無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき</p></td>
+</tr>
+<tr class="row-even"><td><p>分散補正種別</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">psi4_dispersion_type</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">d3bj</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>D3(BJ)（推奨）（<code class="docutils literal notranslate"><span class="pre">d3bj</span></code>） / D3(zero)（<code class="docutils literal notranslate"><span class="pre">d3zero</span></code>） / D2（<code class="docutils literal notranslate"><span class="pre">d2</span></code>） / NL（非局所）（<code class="docutils literal notranslate"><span class="pre">nl</span></code>）</p></td>
+<td><p>「ファンデルワールス補正」が「有効」、かつ「計算手法」が「ωB97X-D3BJ」・「MP2」のいずれでもないとき</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id78">
+<h5><span class="section-number">9.6.8.2.2. </span>実験パラメータ<a class="headerlink" href="#id78" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10127,10 +10229,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id78">
-<h4><span class="section-number">9.6.8.3. </span>分子振動解析<a class="headerlink" href="#id78" title="Link to this heading"></a></h4>
 <section id="id79">
-<h5><span class="section-number">9.6.8.3.1. </span>実験パラメータ<a class="headerlink" href="#id79" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.8.3. </span>分子振動解析<a class="headerlink" href="#id79" title="Link to this heading"></a></h4>
+<section id="id80">
+<h5><span class="section-number">9.6.8.3.1. </span>実験パラメータ<a class="headerlink" href="#id80" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10191,10 +10293,10 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 <section id="quantum-espresso">
 <h3><span class="section-number">9.6.9. </span>Quantum ESPRESSO<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h3>
-<section id="id80">
-<h4><span class="section-number">9.6.9.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id80" title="Link to this heading"></a></h4>
 <section id="id81">
-<h5><span class="section-number">9.6.9.1.1. </span>物理モデル<a class="headerlink" href="#id81" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id81" title="Link to this heading"></a></h4>
+<section id="id82">
+<h5><span class="section-number">9.6.9.1.1. </span>物理モデル<a class="headerlink" href="#id82" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10584,8 +10686,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id82">
-<h5><span class="section-number">9.6.9.1.2. </span>実験パラメータ<a class="headerlink" href="#id82" title="Link to this heading"></a></h5>
+<section id="id83">
+<h5><span class="section-number">9.6.9.1.2. </span>実験パラメータ<a class="headerlink" href="#id83" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10645,8 +10747,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id83">
-<h5><span class="section-number">9.6.9.1.3. </span>装置パラメータ<a class="headerlink" href="#id83" title="Link to this heading"></a></h5>
+<section id="id84">
+<h5><span class="section-number">9.6.9.1.3. </span>装置パラメータ<a class="headerlink" href="#id84" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -10689,10 +10791,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id84">
-<h4><span class="section-number">9.6.9.2. </span>構造最適化<a class="headerlink" href="#id84" title="Link to this heading"></a></h4>
 <section id="id85">
-<h5><span class="section-number">9.6.9.2.1. </span>物理モデル<a class="headerlink" href="#id85" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.2. </span>構造最適化<a class="headerlink" href="#id85" title="Link to this heading"></a></h4>
+<section id="id86">
+<h5><span class="section-number">9.6.9.2.1. </span>物理モデル<a class="headerlink" href="#id86" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11082,8 +11184,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id86">
-<h5><span class="section-number">9.6.9.2.2. </span>実験パラメータ<a class="headerlink" href="#id86" title="Link to this heading"></a></h5>
+<section id="id87">
+<h5><span class="section-number">9.6.9.2.2. </span>実験パラメータ<a class="headerlink" href="#id87" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11176,8 +11278,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id87">
-<h5><span class="section-number">9.6.9.2.3. </span>装置パラメータ<a class="headerlink" href="#id87" title="Link to this heading"></a></h5>
+<section id="id88">
+<h5><span class="section-number">9.6.9.2.3. </span>装置パラメータ<a class="headerlink" href="#id88" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11235,10 +11337,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id88">
-<h4><span class="section-number">9.6.9.3. </span>格子定数最適化<a class="headerlink" href="#id88" title="Link to this heading"></a></h4>
 <section id="id89">
-<h5><span class="section-number">9.6.9.3.1. </span>物理モデル<a class="headerlink" href="#id89" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.3. </span>格子定数最適化<a class="headerlink" href="#id89" title="Link to this heading"></a></h4>
+<section id="id90">
+<h5><span class="section-number">9.6.9.3.1. </span>物理モデル<a class="headerlink" href="#id90" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11628,8 +11730,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id90">
-<h5><span class="section-number">9.6.9.3.2. </span>実験パラメータ<a class="headerlink" href="#id90" title="Link to this heading"></a></h5>
+<section id="id91">
+<h5><span class="section-number">9.6.9.3.2. </span>実験パラメータ<a class="headerlink" href="#id91" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11755,8 +11857,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id91">
-<h5><span class="section-number">9.6.9.3.3. </span>装置パラメータ<a class="headerlink" href="#id91" title="Link to this heading"></a></h5>
+<section id="id92">
+<h5><span class="section-number">9.6.9.3.3. </span>装置パラメータ<a class="headerlink" href="#id92" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11814,18 +11916,26 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id92">
-<h4><span class="section-number">9.6.9.4. </span>電子バンド構造<a class="headerlink" href="#id92" title="Link to this heading"></a></h4>
+<section id="id93">
+<h4><span class="section-number">9.6.9.4. </span>電子バンド構造<a class="headerlink" href="#id93" title="Link to this heading"></a></h4>
 <p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
 </section>
-<section id="id93">
-<h4><span class="section-number">9.6.9.5. </span>状態密度計算（DOS）<a class="headerlink" href="#id93" title="Link to this heading"></a></h4>
+<section id="id94">
+<h4><span class="section-number">9.6.9.5. </span>有効質量<a class="headerlink" href="#id94" title="Link to this heading"></a></h4>
+<p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
+</section>
+<section id="id95">
+<h4><span class="section-number">9.6.9.6. </span>静電ポテンシャル<a class="headerlink" href="#id95" title="Link to this heading"></a></h4>
+<p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
+</section>
+<section id="id96">
+<h4><span class="section-number">9.6.9.7. </span>状態密度計算（DOS）<a class="headerlink" href="#id96" title="Link to this heading"></a></h4>
 <p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
 </section>
 <section id="pdos">
-<h4><span class="section-number">9.6.9.6. </span>投影状態密度（PDOS）<a class="headerlink" href="#pdos" title="Link to this heading"></a></h4>
-<section id="id94">
-<h5><span class="section-number">9.6.9.6.1. </span>実験パラメータ<a class="headerlink" href="#id94" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.8. </span>投影状態密度（PDOS）<a class="headerlink" href="#pdos" title="Link to this heading"></a></h4>
+<section id="id97">
+<h5><span class="section-number">9.6.9.8.1. </span>実験パラメータ<a class="headerlink" href="#id97" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -11898,10 +12008,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id95">
-<h4><span class="section-number">9.6.9.7. </span>NEB（Nudged Elastic Band）<a class="headerlink" href="#id95" title="Link to this heading"></a></h4>
-<section id="id96">
-<h5><span class="section-number">9.6.9.7.1. </span>物理モデル<a class="headerlink" href="#id96" title="Link to this heading"></a></h5>
+<section id="id98">
+<h4><span class="section-number">9.6.9.9. </span>NEB（Nudged Elastic Band）<a class="headerlink" href="#id98" title="Link to this heading"></a></h4>
+<section id="id99">
+<h5><span class="section-number">9.6.9.9.1. </span>物理モデル<a class="headerlink" href="#id99" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -12246,8 +12356,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id97">
-<h5><span class="section-number">9.6.9.7.2. </span>実験パラメータ<a class="headerlink" href="#id97" title="Link to this heading"></a></h5>
+<section id="id100">
+<h5><span class="section-number">9.6.9.9.2. </span>実験パラメータ<a class="headerlink" href="#id100" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -12362,10 +12472,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id98">
-<h4><span class="section-number">9.6.9.8. </span>フォノン計算<a class="headerlink" href="#id98" title="Link to this heading"></a></h4>
-<section id="id99">
-<h5><span class="section-number">9.6.9.8.1. </span>実験パラメータ<a class="headerlink" href="#id99" title="Link to this heading"></a></h5>
+<section id="id101">
+<h4><span class="section-number">9.6.9.10. </span>フォノン計算<a class="headerlink" href="#id101" title="Link to this heading"></a></h4>
+<section id="id102">
+<h5><span class="section-number">9.6.9.10.1. </span>実験パラメータ<a class="headerlink" href="#id102" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -12487,10 +12597,10 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 </section>
 <section id="x-xspectra">
-<h4><span class="section-number">9.6.9.9. </span>X線吸収スペクトル（XSpectra）<a class="headerlink" href="#x-xspectra" title="Link to this heading"></a></h4>
+<h4><span class="section-number">9.6.9.11. </span>X線吸収スペクトル（XSpectra）<a class="headerlink" href="#x-xspectra" title="Link to this heading"></a></h4>
 <p>※ XSpectra につきましては、<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章の「Quantum ESPRESSO に関する注意事項」もご覧ください。</p>
-<section id="id100">
-<h5><span class="section-number">9.6.9.9.1. </span>実験パラメータ<a class="headerlink" href="#id100" title="Link to this heading"></a></h5>
+<section id="id103">
+<h5><span class="section-number">9.6.9.11.1. </span>実験パラメータ<a class="headerlink" href="#id103" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -12780,9 +12890,9 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 </section>
 <section id="x-scf">
-<h4><span class="section-number">9.6.9.10. </span>X線吸収スペクトル用 SCF<a class="headerlink" href="#x-scf" title="Link to this heading"></a></h4>
-<section id="id101">
-<h5><span class="section-number">9.6.9.10.1. </span>物理モデル<a class="headerlink" href="#id101" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.12. </span>X線吸収スペクトル用 SCF<a class="headerlink" href="#x-scf" title="Link to this heading"></a></h4>
+<section id="id104">
+<h5><span class="section-number">9.6.9.12.1. </span>物理モデル<a class="headerlink" href="#id104" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13127,8 +13237,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id102">
-<h5><span class="section-number">9.6.9.10.2. </span>実験パラメータ<a class="headerlink" href="#id102" title="Link to this heading"></a></h5>
+<section id="id105">
+<h5><span class="section-number">9.6.9.12.2. </span>実験パラメータ<a class="headerlink" href="#id105" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13206,8 +13316,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id103">
-<h5><span class="section-number">9.6.9.10.3. </span>装置パラメータ<a class="headerlink" href="#id103" title="Link to this heading"></a></h5>
+<section id="id106">
+<h5><span class="section-number">9.6.9.12.3. </span>装置パラメータ<a class="headerlink" href="#id106" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13250,10 +13360,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id104">
-<h4><span class="section-number">9.6.9.11. </span>固定ポテンシャル電子状態計算<a class="headerlink" href="#id104" title="Link to this heading"></a></h4>
-<section id="id105">
-<h5><span class="section-number">9.6.9.11.1. </span>実験パラメータ<a class="headerlink" href="#id105" title="Link to this heading"></a></h5>
+<section id="id107">
+<h4><span class="section-number">9.6.9.13. </span>固定ポテンシャル電子状態計算<a class="headerlink" href="#id107" title="Link to this heading"></a></h4>
+<section id="id108">
+<h5><span class="section-number">9.6.9.13.1. </span>実験パラメータ<a class="headerlink" href="#id108" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13380,10 +13490,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id106">
-<h4><span class="section-number">9.6.9.12. </span>固定ポテンシャル電子状態計算（バンド）<a class="headerlink" href="#id106" title="Link to this heading"></a></h4>
-<section id="id107">
-<h5><span class="section-number">9.6.9.12.1. </span>実験パラメータ<a class="headerlink" href="#id107" title="Link to this heading"></a></h5>
+<section id="id109">
+<h4><span class="section-number">9.6.9.14. </span>固定ポテンシャル電子状態計算（バンド）<a class="headerlink" href="#id109" title="Link to this heading"></a></h4>
+<section id="id110">
+<h5><span class="section-number">9.6.9.14.1. </span>実験パラメータ<a class="headerlink" href="#id110" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13409,7 +13519,7 @@ Job を登録する前にご確認ください。</p></li>
 <tbody>
 <tr class="row-even"><td><p>バンド計算経路</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">band_kpath</span></code></p></td>
-<td><p>kpath</p></td>
+<td><p>経路の指定</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -13433,9 +13543,9 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 </section>
 <section id="q2r">
-<h4><span class="section-number">9.6.9.13. </span>力定数計算（q2r）<a class="headerlink" href="#q2r" title="Link to this heading"></a></h4>
-<section id="id108">
-<h5><span class="section-number">9.6.9.13.1. </span>実験パラメータ<a class="headerlink" href="#id108" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.15. </span>力定数計算（q2r）<a class="headerlink" href="#q2r" title="Link to this heading"></a></h4>
+<section id="id111">
+<h5><span class="section-number">9.6.9.15.1. </span>実験パラメータ<a class="headerlink" href="#id111" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13482,9 +13592,9 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 </section>
 <section id="matdyn">
-<h4><span class="section-number">9.6.9.14. </span>フォノンバンド分散（matdyn）<a class="headerlink" href="#matdyn" title="Link to this heading"></a></h4>
-<section id="id109">
-<h5><span class="section-number">9.6.9.14.1. </span>実験パラメータ<a class="headerlink" href="#id109" title="Link to this heading"></a></h5>
+<h4><span class="section-number">9.6.9.16. </span>フォノンバンド分散（matdyn）<a class="headerlink" href="#matdyn" title="Link to this heading"></a></h4>
+<section id="id112">
+<h5><span class="section-number">9.6.9.16.1. </span>実験パラメータ<a class="headerlink" href="#id112" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13510,7 +13620,7 @@ Job を登録する前にご確認ください。</p></li>
 <tbody>
 <tr class="row-even"><td><p>フォノン分散経路</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">q_kpath</span></code></p></td>
-<td><p>kpath</p></td>
+<td><p>経路の指定</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -13533,10 +13643,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id110">
-<h4><span class="section-number">9.6.9.15. </span>フォノン状態密度（matdyn）<a class="headerlink" href="#id110" title="Link to this heading"></a></h4>
-<section id="id111">
-<h5><span class="section-number">9.6.9.15.1. </span>実験パラメータ<a class="headerlink" href="#id111" title="Link to this heading"></a></h5>
+<section id="id113">
+<h4><span class="section-number">9.6.9.17. </span>フォノン状態密度（matdyn）<a class="headerlink" href="#id113" title="Link to this heading"></a></h4>
+<section id="id114">
+<h5><span class="section-number">9.6.9.17.1. </span>実験パラメータ<a class="headerlink" href="#id114" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13623,8 +13733,8 @@ Job を登録する前にご確認ください。</p></li>
 <h3><span class="section-number">9.6.10. </span>RadonPy<a class="headerlink" href="#radonpy" title="Link to this heading"></a></h3>
 <section id="qm-resp">
 <h4><span class="section-number">9.6.10.1. </span>QM構造最適化 / RESP電荷<a class="headerlink" href="#qm-resp" title="Link to this heading"></a></h4>
-<section id="id112">
-<h5><span class="section-number">9.6.10.1.1. </span>物理モデル<a class="headerlink" href="#id112" title="Link to this heading"></a></h5>
+<section id="id115">
+<h5><span class="section-number">9.6.10.1.1. </span>物理モデル<a class="headerlink" href="#id115" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13688,10 +13798,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id113">
-<h4><span class="section-number">9.6.10.2. </span>高分子平衡化MD<a class="headerlink" href="#id113" title="Link to this heading"></a></h4>
-<section id="id114">
-<h5><span class="section-number">9.6.10.2.1. </span>物理モデル<a class="headerlink" href="#id114" title="Link to this heading"></a></h5>
+<section id="id116">
+<h4><span class="section-number">9.6.10.2. </span>高分子平衡化MD<a class="headerlink" href="#id116" title="Link to this heading"></a></h4>
+<section id="id117">
+<h5><span class="section-number">9.6.10.2.1. </span>物理モデル<a class="headerlink" href="#id117" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13799,8 +13909,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id115">
-<h5><span class="section-number">9.6.10.2.2. </span>実験パラメータ<a class="headerlink" href="#id115" title="Link to this heading"></a></h5>
+<section id="id118">
+<h5><span class="section-number">9.6.10.2.2. </span>実験パラメータ<a class="headerlink" href="#id118" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13857,8 +13967,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id116">
-<h5><span class="section-number">9.6.10.2.3. </span>装置パラメータ<a class="headerlink" href="#id116" title="Link to this heading"></a></h5>
+<section id="id119">
+<h5><span class="section-number">9.6.10.2.3. </span>装置パラメータ<a class="headerlink" href="#id119" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13919,14 +14029,14 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id117">
-<h4><span class="section-number">9.6.10.3. </span>溶解度パラメータ<a class="headerlink" href="#id117" title="Link to this heading"></a></h4>
+<section id="id120">
+<h4><span class="section-number">9.6.10.3. </span>溶解度パラメータ<a class="headerlink" href="#id120" title="Link to this heading"></a></h4>
 <p>この計算には、「ジョブ作成」で入力する項目はありません。</p>
 </section>
-<section id="id118">
-<h4><span class="section-number">9.6.10.4. </span>ガラス転移温度<a class="headerlink" href="#id118" title="Link to this heading"></a></h4>
-<section id="id119">
-<h5><span class="section-number">9.6.10.4.1. </span>実験パラメータ<a class="headerlink" href="#id119" title="Link to this heading"></a></h5>
+<section id="id121">
+<h4><span class="section-number">9.6.10.4. </span>ガラス転移温度<a class="headerlink" href="#id121" title="Link to this heading"></a></h4>
+<section id="id122">
+<h5><span class="section-number">9.6.10.4.1. </span>実験パラメータ<a class="headerlink" href="#id122" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -13969,10 +14079,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id120">
-<h4><span class="section-number">9.6.10.5. </span>熱伝導率<a class="headerlink" href="#id120" title="Link to this heading"></a></h4>
-<section id="id121">
-<h5><span class="section-number">9.6.10.5.1. </span>装置パラメータ<a class="headerlink" href="#id121" title="Link to this heading"></a></h5>
+<section id="id123">
+<h4><span class="section-number">9.6.10.5. </span>熱伝導率<a class="headerlink" href="#id123" title="Link to this heading"></a></h4>
+<section id="id124">
+<h5><span class="section-number">9.6.10.5.1. </span>装置パラメータ<a class="headerlink" href="#id124" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14051,10 +14161,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id122">
-<h4><span class="section-number">9.6.10.6. </span>ヤング率（機械特性）<a class="headerlink" href="#id122" title="Link to this heading"></a></h4>
-<section id="id123">
-<h5><span class="section-number">9.6.10.6.1. </span>装置パラメータ<a class="headerlink" href="#id123" title="Link to this heading"></a></h5>
+<section id="id125">
+<h4><span class="section-number">9.6.10.6. </span>ヤング率（機械特性）<a class="headerlink" href="#id125" title="Link to this heading"></a></h4>
+<section id="id126">
+<h5><span class="section-number">9.6.10.6.1. </span>装置パラメータ<a class="headerlink" href="#id126" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14111,8 +14221,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id124">
-<h5><span class="section-number">9.6.10.6.2. </span>実験パラメータ<a class="headerlink" href="#id124" title="Link to this heading"></a></h5>
+<section id="id127">
+<h5><span class="section-number">9.6.10.6.2. </span>実験パラメータ<a class="headerlink" href="#id127" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14158,10 +14268,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id125">
-<h4><span class="section-number">9.6.10.7. </span>複素誘電率<a class="headerlink" href="#id125" title="Link to this heading"></a></h4>
-<section id="id126">
-<h5><span class="section-number">9.6.10.7.1. </span>実験パラメータ<a class="headerlink" href="#id126" title="Link to this heading"></a></h5>
+<section id="id128">
+<h4><span class="section-number">9.6.10.7. </span>複素誘電率<a class="headerlink" href="#id128" title="Link to this heading"></a></h4>
+<section id="id129">
+<h5><span class="section-number">9.6.10.7.1. </span>実験パラメータ<a class="headerlink" href="#id129" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14222,10 +14332,10 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 <section id="rsdft">
 <h3><span class="section-number">9.6.11. </span>RSDFT<a class="headerlink" href="#rsdft" title="Link to this heading"></a></h3>
-<section id="id127">
-<h4><span class="section-number">9.6.11.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id127" title="Link to this heading"></a></h4>
-<section id="id128">
-<h5><span class="section-number">9.6.11.1.1. </span>物理モデル<a class="headerlink" href="#id128" title="Link to this heading"></a></h5>
+<section id="id130">
+<h4><span class="section-number">9.6.11.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id130" title="Link to this heading"></a></h4>
+<section id="id131">
+<h5><span class="section-number">9.6.11.1.1. </span>物理モデル<a class="headerlink" href="#id131" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14513,8 +14623,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id129">
-<h5><span class="section-number">9.6.11.1.2. </span>実験パラメータ<a class="headerlink" href="#id129" title="Link to this heading"></a></h5>
+<section id="id132">
+<h5><span class="section-number">9.6.11.1.2. </span>実験パラメータ<a class="headerlink" href="#id132" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -14596,344 +14706,6 @@ Job を登録する前にご確認ください。</p></li>
 <td><p><code class="docutils literal notranslate"><span class="pre">pot</span></code></p></td>
 <td><p>必須</p></td>
 <td><p>ポテンシャル差 (SCFCONV)（<code class="docutils literal notranslate"><span class="pre">pot</span></code>） / 全エネルギー差 (ETOTCONV)（<code class="docutils literal notranslate"><span class="pre">etot</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id130">
-<h5><span class="section-number">9.6.11.1.3. </span>装置パラメータ<a class="headerlink" href="#id130" title="Link to this heading"></a></h5>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 15.0%" />
-<col style="width: 13.3%" />
-<col style="width: 6.7%" />
-<col style="width: 5.0%" />
-<col style="width: 10.0%" />
-<col style="width: 13.3%" />
-<col style="width: 18.3%" />
-<col style="width: 18.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>項目名</p></th>
-<th class="head"><p>キー</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>単位</p></th>
-<th class="head"><p>既定値</p></th>
-<th class="head"><p>範囲・制約</p></th>
-<th class="head"><p>選択肢</p></th>
-<th class="head"><p>表示条件</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>軌道占有数出力制御 (OC)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ioctrl</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
-<td><p>-1 以上、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="id131">
-<h4><span class="section-number">9.6.11.2. </span>構造最適化<a class="headerlink" href="#id131" title="Link to this heading"></a></h4>
-<section id="id132">
-<h5><span class="section-number">9.6.11.2.1. </span>物理モデル<a class="headerlink" href="#id132" title="Link to this heading"></a></h5>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 15.0%" />
-<col style="width: 13.3%" />
-<col style="width: 6.7%" />
-<col style="width: 5.0%" />
-<col style="width: 10.0%" />
-<col style="width: 13.3%" />
-<col style="width: 18.3%" />
-<col style="width: 18.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>項目名</p></th>
-<th class="head"><p>キー</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>単位</p></th>
-<th class="head"><p>既定値</p></th>
-<th class="head"><p>範囲・制約</p></th>
-<th class="head"><p>選択肢</p></th>
-<th class="head"><p>表示条件</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>スピン</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">wospin</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>非磁性（縮退）（<code class="docutils literal notranslate"><span class="pre">wospin</span></code>） / スピン偏極（非縮退）（<code class="docutils literal notranslate"><span class="pre">withspin</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>交換相関汎関数</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">exchange_correlation</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GGA_PBE96</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>LDA (PZ81)（<code class="docutils literal notranslate"><span class="pre">LDA_PZ81</span></code>） / GGA-PBE (PBE96)（<code class="docutils literal notranslate"><span class="pre">GGA_PBE96</span></code>） / Hybrid (HSE06)（<code class="docutils literal notranslate"><span class="pre">HYB_HSE06</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>k グリッド（a 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_a</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>1 以上、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>k グリッド（b 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_b</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>1 以上、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>k グリッド（c 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_c</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
-<td><p>1 以上、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>r グリッド（a 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_a</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>1 以上、刻み 4、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>r グリッド（b 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_b</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>1 以上、刻み 4、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>r グリッド（c 軸）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_c</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
-<td><p>1 以上、刻み 4、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>荷電状態</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
-<td><p>整数</p></td>
-<td><p>e</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>対称性利用</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">symmetry_use</span></code></p></td>
-<td><p>有効・無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>ファンデルワールス補正</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
-<td><p>有効・無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>無効</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>電子占有数スメアリング</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">smearing_method</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">mp</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>Methfessel-Paxton（<code class="docutils literal notranslate"><span class="pre">mp</span></code>） / フェルミ-ディラック（<code class="docutils literal notranslate"><span class="pre">fd</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>電子温度 (EKBT)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">smearing_width</span></code></p></td>
-<td><p>数値</p></td>
-<td><p>eV</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.03</span></code></p></td>
-<td><p>1e-06 以上 1000.0 以下、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>Methfessel-Paxton次数 (KINTEG)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">smearing_order</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>5 以下</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>「電子占有数スメアリング」が「Methfessel-Paxton」のとき</p></td>
-</tr>
-<tr class="row-even"><td><p>擬ポテンシャルセット</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pseudopotential_set</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">FHI</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>FHI (Fritz-Haber Institute)（<code class="docutils literal notranslate"><span class="pre">FHI</span></code>） / ONCVPSP (Optimized Norm-Conserving)（<code class="docutils literal notranslate"><span class="pre">ONCVPSP</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -14943,131 +14715,7 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 <section id="id133">
-<h5><span class="section-number">9.6.11.2.2. </span>実験パラメータ<a class="headerlink" href="#id133" title="Link to this heading"></a></h5>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 15.0%" />
-<col style="width: 13.3%" />
-<col style="width: 6.7%" />
-<col style="width: 5.0%" />
-<col style="width: 10.0%" />
-<col style="width: 13.3%" />
-<col style="width: 18.3%" />
-<col style="width: 18.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>項目名</p></th>
-<th class="head"><p>キー</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>単位</p></th>
-<th class="head"><p>既定値</p></th>
-<th class="head"><p>範囲・制約</p></th>
-<th class="head"><p>選択肢</p></th>
-<th class="head"><p>表示条件</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>最適化最大ステップ数</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">opt_max_steps</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
-<td><p>1 以上 2000 以下、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>力の収束閾値</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">opt_force_convergence</span></code></p></td>
-<td><p>数値（指数表記）</p></td>
-<td><p>eV/Å</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0.0257</span></code></p></td>
-<td><p>1e-06 以上</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>初期スピン差 (NDSPIN)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_dspin</span></code></p></td>
-<td><p>数値</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>0 以上 10 以下、必須</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p>「スピン」が「スピン偏極（非縮退）」のとき</p></td>
-</tr>
-<tr class="row-odd"><td><p>SCF 最大反復回数</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">scf_max_iter</span></code></p></td>
-<td><p>整数</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
-<td><p>1 以上 1000 以下</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>SCF 収束閾値（ポテンシャル）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_pot</span></code></p></td>
-<td><p>数値（指数表記）</p></td>
-<td><p>Hartree^2</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1e-15</span></code></p></td>
-<td><p>0.0 以上</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-<tr class="row-odd"><td><p>収束判定基準</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_conv</span></code></p></td>
-<td><p>選択</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pot</span></code></p></td>
-<td><p>必須</p></td>
-<td><p>ポテンシャル差 (SCFCONV)（<code class="docutils literal notranslate"><span class="pre">pot</span></code>） / 全エネルギー差 (ETOTCONV)（<code class="docutils literal notranslate"><span class="pre">etot</span></code>）</p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id134">
-<h5><span class="section-number">9.6.11.2.3. </span>装置パラメータ<a class="headerlink" href="#id134" title="Link to this heading"></a></h5>
+<h5><span class="section-number">9.6.11.1.3. </span>装置パラメータ<a class="headerlink" href="#id133" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15113,10 +14761,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
+<section id="id134">
+<h4><span class="section-number">9.6.11.2. </span>構造最適化<a class="headerlink" href="#id134" title="Link to this heading"></a></h4>
 <section id="id135">
-<h4><span class="section-number">9.6.11.3. </span>格子定数最適化<a class="headerlink" href="#id135" title="Link to this heading"></a></h4>
-<section id="id136">
-<h5><span class="section-number">9.6.11.3.1. </span>物理モデル<a class="headerlink" href="#id136" title="Link to this heading"></a></h5>
+<h5><span class="section-number">9.6.11.2.1. </span>物理モデル<a class="headerlink" href="#id135" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15404,8 +15052,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id137">
-<h5><span class="section-number">9.6.11.3.2. </span>実験パラメータ<a class="headerlink" href="#id137" title="Link to this heading"></a></h5>
+<section id="id136">
+<h5><span class="section-number">9.6.11.2.2. </span>実験パラメータ<a class="headerlink" href="#id136" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15528,8 +15176,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id138">
-<h5><span class="section-number">9.6.11.3.3. </span>装置パラメータ<a class="headerlink" href="#id138" title="Link to this heading"></a></h5>
+<section id="id137">
+<h5><span class="section-number">9.6.11.2.3. </span>装置パラメータ<a class="headerlink" href="#id137" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15575,10 +15223,472 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
+<section id="id138">
+<h4><span class="section-number">9.6.11.3. </span>格子定数最適化<a class="headerlink" href="#id138" title="Link to this heading"></a></h4>
 <section id="id139">
-<h4><span class="section-number">9.6.11.4. </span>電子バンド構造<a class="headerlink" href="#id139" title="Link to this heading"></a></h4>
+<h5><span class="section-number">9.6.11.3.1. </span>物理モデル<a class="headerlink" href="#id139" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 13.3%" />
+<col style="width: 6.7%" />
+<col style="width: 5.0%" />
+<col style="width: 10.0%" />
+<col style="width: 13.3%" />
+<col style="width: 18.3%" />
+<col style="width: 18.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目名</p></th>
+<th class="head"><p>キー</p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>範囲・制約</p></th>
+<th class="head"><p>選択肢</p></th>
+<th class="head"><p>表示条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>スピン</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spin</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wospin</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>非磁性（縮退）（<code class="docutils literal notranslate"><span class="pre">wospin</span></code>） / スピン偏極（非縮退）（<code class="docutils literal notranslate"><span class="pre">withspin</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>交換相関汎関数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exchange_correlation</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GGA_PBE96</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>LDA (PZ81)（<code class="docutils literal notranslate"><span class="pre">LDA_PZ81</span></code>） / GGA-PBE (PBE96)（<code class="docutils literal notranslate"><span class="pre">GGA_PBE96</span></code>） / Hybrid (HSE06)（<code class="docutils literal notranslate"><span class="pre">HYB_HSE06</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>k グリッド（a 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_a</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>k グリッド（b 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_b</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>k グリッド（c 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kgrid_c</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>r グリッド（a 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_a</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>1 以上、刻み 4、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>r グリッド（b 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_b</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>1 以上、刻み 4、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>r グリッド（c 軸）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rgrid_c</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>1 以上、刻み 4、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>荷電状態</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">charge_state</span></code></p></td>
+<td><p>整数</p></td>
+<td><p>e</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>対称性利用</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">symmetry_use</span></code></p></td>
+<td><p>有効・無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>ファンデルワールス補正</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vdw</span></code></p></td>
+<td><p>有効・無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>無効</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>電子占有数スメアリング</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">smearing_method</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mp</span></code></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Methfessel-Paxton（<code class="docutils literal notranslate"><span class="pre">mp</span></code>） / フェルミ-ディラック（<code class="docutils literal notranslate"><span class="pre">fd</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>電子温度 (EKBT)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">smearing_width</span></code></p></td>
+<td><p>数値</p></td>
+<td><p>eV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.03</span></code></p></td>
+<td><p>1e-06 以上 1000.0 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Methfessel-Paxton次数 (KINTEG)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">smearing_order</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>5 以下</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「電子占有数スメアリング」が「Methfessel-Paxton」のとき</p></td>
+</tr>
+<tr class="row-even"><td><p>擬ポテンシャルセット</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pseudopotential_set</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FHI</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>FHI (Fritz-Haber Institute)（<code class="docutils literal notranslate"><span class="pre">FHI</span></code>） / ONCVPSP (Optimized Norm-Conserving)（<code class="docutils literal notranslate"><span class="pre">ONCVPSP</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="id140">
-<h5><span class="section-number">9.6.11.4.1. </span>物理モデル<a class="headerlink" href="#id140" title="Link to this heading"></a></h5>
+<h5><span class="section-number">9.6.11.3.2. </span>実験パラメータ<a class="headerlink" href="#id140" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 13.3%" />
+<col style="width: 6.7%" />
+<col style="width: 5.0%" />
+<col style="width: 10.0%" />
+<col style="width: 13.3%" />
+<col style="width: 18.3%" />
+<col style="width: 18.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目名</p></th>
+<th class="head"><p>キー</p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>範囲・制約</p></th>
+<th class="head"><p>選択肢</p></th>
+<th class="head"><p>表示条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>最適化最大ステップ数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_max_steps</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>1 以上 2000 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>力の収束閾値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_force_convergence</span></code></p></td>
+<td><p>数値（指数表記）</p></td>
+<td><p>eV/Å</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0257</span></code></p></td>
+<td><p>1e-06 以上</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>初期スピン差 (NDSPIN)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_dspin</span></code></p></td>
+<td><p>数値</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>0 以上 10 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>「スピン」が「スピン偏極（非縮退）」のとき</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF 最大反復回数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_max_iter</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>1 以上 1000 以下</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>SCF 収束閾値（ポテンシャル）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_pot</span></code></p></td>
+<td><p>数値（指数表記）</p></td>
+<td><p>Hartree^2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1e-15</span></code></p></td>
+<td><p>0.0 以上</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>収束判定基準</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_conv</span></code></p></td>
+<td><p>選択</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pot</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>ポテンシャル差 (SCFCONV)（<code class="docutils literal notranslate"><span class="pre">pot</span></code>） / 全エネルギー差 (ETOTCONV)（<code class="docutils literal notranslate"><span class="pre">etot</span></code>）</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id141">
+<h5><span class="section-number">9.6.11.3.3. </span>装置パラメータ<a class="headerlink" href="#id141" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 13.3%" />
+<col style="width: 6.7%" />
+<col style="width: 5.0%" />
+<col style="width: 10.0%" />
+<col style="width: 13.3%" />
+<col style="width: 18.3%" />
+<col style="width: 18.3%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目名</p></th>
+<th class="head"><p>キー</p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>範囲・制約</p></th>
+<th class="head"><p>選択肢</p></th>
+<th class="head"><p>表示条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>軌道占有数出力制御 (OC)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ioctrl</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>-1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id142">
+<h4><span class="section-number">9.6.11.4. </span>電子バンド構造<a class="headerlink" href="#id142" title="Link to this heading"></a></h4>
+<section id="id143">
+<h5><span class="section-number">9.6.11.4.1. </span>物理モデル<a class="headerlink" href="#id143" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15866,8 +15976,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id141">
-<h5><span class="section-number">9.6.11.4.2. </span>実験パラメータ<a class="headerlink" href="#id141" title="Link to this heading"></a></h5>
+<section id="id144">
+<h5><span class="section-number">9.6.11.4.2. </span>実験パラメータ<a class="headerlink" href="#id144" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -15893,7 +16003,7 @@ Job を登録する前にご確認ください。</p></li>
 <tbody>
 <tr class="row-even"><td><p>バンド計算経路</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">band_kpath</span></code></p></td>
-<td><p>kpath</p></td>
+<td><p>経路の指定</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -15978,8 +16088,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id142">
-<h5><span class="section-number">9.6.11.4.3. </span>装置パラメータ<a class="headerlink" href="#id142" title="Link to this heading"></a></h5>
+<section id="id145">
+<h5><span class="section-number">9.6.11.4.3. </span>装置パラメータ<a class="headerlink" href="#id145" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -16025,10 +16135,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id143">
-<h4><span class="section-number">9.6.11.5. </span>状態密度計算（DOS）<a class="headerlink" href="#id143" title="Link to this heading"></a></h4>
-<section id="id144">
-<h5><span class="section-number">9.6.11.5.1. </span>物理モデル<a class="headerlink" href="#id144" title="Link to this heading"></a></h5>
+<section id="id146">
+<h4><span class="section-number">9.6.11.5. </span>状態密度計算（DOS）<a class="headerlink" href="#id146" title="Link to this heading"></a></h4>
+<section id="id147">
+<h5><span class="section-number">9.6.11.5.1. </span>物理モデル<a class="headerlink" href="#id147" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -16316,8 +16426,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id145">
-<h5><span class="section-number">9.6.11.5.2. </span>実験パラメータ<a class="headerlink" href="#id145" title="Link to this heading"></a></h5>
+<section id="id148">
+<h5><span class="section-number">9.6.11.5.2. </span>実験パラメータ<a class="headerlink" href="#id148" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -16407,8 +16517,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id146">
-<h5><span class="section-number">9.6.11.5.3. </span>装置パラメータ<a class="headerlink" href="#id146" title="Link to this heading"></a></h5>
+<section id="id149">
+<h5><span class="section-number">9.6.11.5.3. </span>装置パラメータ<a class="headerlink" href="#id149" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -16454,10 +16564,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id147">
-<h4><span class="section-number">9.6.11.6. </span>分子動力学<a class="headerlink" href="#id147" title="Link to this heading"></a></h4>
-<section id="id148">
-<h5><span class="section-number">9.6.11.6.1. </span>物理モデル<a class="headerlink" href="#id148" title="Link to this heading"></a></h5>
+<section id="id150">
+<h4><span class="section-number">9.6.11.6. </span>分子動力学<a class="headerlink" href="#id150" title="Link to this heading"></a></h4>
+<section id="id151">
+<h5><span class="section-number">9.6.11.6.1. </span>物理モデル<a class="headerlink" href="#id151" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -16745,8 +16855,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id149">
-<h5><span class="section-number">9.6.11.6.2. </span>実験パラメータ<a class="headerlink" href="#id149" title="Link to this heading"></a></h5>
+<section id="id152">
+<h5><span class="section-number">9.6.11.6.2. </span>実験パラメータ<a class="headerlink" href="#id152" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -17034,8 +17144,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id150">
-<h5><span class="section-number">9.6.11.6.3. </span>装置パラメータ<a class="headerlink" href="#id150" title="Link to this heading"></a></h5>
+<section id="id153">
+<h5><span class="section-number">9.6.11.6.3. </span>装置パラメータ<a class="headerlink" href="#id153" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -17084,10 +17194,10 @@ Job を登録する前にご確認ください。</p></li>
 </section>
 <section id="sprkkr">
 <h3><span class="section-number">9.6.12. </span>SPRKKR<a class="headerlink" href="#sprkkr" title="Link to this heading"></a></h3>
-<section id="id151">
-<h4><span class="section-number">9.6.12.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id151" title="Link to this heading"></a></h4>
-<section id="id152">
-<h5><span class="section-number">9.6.12.1.1. </span>物理モデル<a class="headerlink" href="#id152" title="Link to this heading"></a></h5>
+<section id="id154">
+<h4><span class="section-number">9.6.12.1. </span>自己無撞着電子状態計算（SCF）<a class="headerlink" href="#id154" title="Link to this heading"></a></h4>
+<section id="id155">
+<h5><span class="section-number">9.6.12.1.1. </span>物理モデル<a class="headerlink" href="#id155" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -17120,7 +17230,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">VWN</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>VWN (LDA)（<code class="docutils literal notranslate"><span class="pre">VWN</span></code>） / JWN（<code class="docutils literal notranslate"><span class="pre">JWN</span></code>） / VBH（<code class="docutils literal notranslate"><span class="pre">VBH</span></code>） / PBE (GGA)（<code class="docutils literal notranslate"><span class="pre">PBE</span></code>）</p></td>
+<td><p>VWN (LDA)（<code class="docutils literal notranslate"><span class="pre">VWN</span></code>） / MJW（<code class="docutils literal notranslate"><span class="pre">MJW</span></code>） / VBH（<code class="docutils literal notranslate"><span class="pre">VBH</span></code>） / PBE (GGA)（<code class="docutils literal notranslate"><span class="pre">PBE</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17129,8 +17239,8 @@ Job を登録する前にご確認ください。</p></li>
 </tbody>
 </table>
 </section>
-<section id="id153">
-<h5><span class="section-number">9.6.12.1.2. </span>実験パラメータ<a class="headerlink" href="#id153" title="Link to this heading"></a></h5>
+<section id="id156">
+<h5><span class="section-number">9.6.12.1.2. </span>実験パラメータ<a class="headerlink" href="#id156" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -17156,7 +17266,7 @@ Job を登録する前にご確認ください。</p></li>
 <tbody>
 <tr class="row-even"><td><p>サイト占有率</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_site_occupancy</span></code></p></td>
-<td><p>kkr_occupancy</p></td>
+<td><p>表（サイト占有率）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17201,7 +17311,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p>0 以上、必須</p></td>
+<td><p>1e-05 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17410,10 +17520,10 @@ Job を登録する前にご確認ください。</p></li>
 </table>
 </section>
 </section>
-<section id="id154">
-<h4><span class="section-number">9.6.12.2. </span>交換結合パラメータ<a class="headerlink" href="#id154" title="Link to this heading"></a></h4>
-<section id="id155">
-<h5><span class="section-number">9.6.12.2.1. </span>実験パラメータ<a class="headerlink" href="#id155" title="Link to this heading"></a></h5>
+<section id="id157">
+<h4><span class="section-number">9.6.12.2. </span>交換結合パラメータ<a class="headerlink" href="#id157" title="Link to this heading"></a></h4>
+<section id="id158">
+<h5><span class="section-number">9.6.12.2.1. </span>実験パラメータ<a class="headerlink" href="#id158" title="Link to this heading"></a></h5>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
@@ -17463,10 +17573,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>1 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17484,10 +17591,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
-<td><ul class="simple">
-<li></li>
-</ul>
-</td>
+<td><p>1 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17520,13 +17624,13 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 <tr class="row-even"><td><p>クラスター半径 (CLURAD)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_clurad</span></code></p></td>
-<td><p>整数</p></td>
+<td><p>数値</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
-<td><p>1 以上、必須</p></td>
+<td><p>0.01 以上、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17564,7 +17668,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p>既約領域の k 点（速い）（<code class="docutils literal notranslate"><span class="pre">2</span></code>） / 全 BZ の k 点（従来）（<code class="docutils literal notranslate"><span class="pre">0</span></code>）</p></td>
-<td><p>「計算モード (MODE)」が「FREL (完全相対論的)」のとき</p></td>
+<td><p>「計算モード (MODE)」が「FREL (完全相対論的)」、かつ「全サイトの結合を出力する（結合ごとの Mag MC 用、FREL のみ）」が「する」以外のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -17586,7 +17690,7 @@ Job を登録する前にご確認ください。</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 11月 04, 2026
+      <span class="lastupdated">最終更新: 12月 01, 2026
       </span></p>
   </div>
 

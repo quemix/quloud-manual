@@ -1,0 +1,3522 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-12-02T12:03:28+09:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. Visualizing calculation results</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
+
+  
+    <link rel="shortcut icon" href="../_static/Quloud_B.png"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="13. Input/output files and logs" href="files.html" />
+    <link rel="prev" title="11. Property" href="property.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quloud Manual
+          </a>
+              <div class="version">
+                ver.7.0.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signup.html">2. Sign-up</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signin.html">3. Signing in and out</a></li>
+<li class="toctree-l1"><a class="reference internal" href="invitation.html">4. Inviting new users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboard.html">5. Home screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobs_and_models_atom.html">6. Registering a Material</a></li>
+<li class="toctree-l1"><a class="reference internal" href="jobdetail.html">7. Material details screen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modeling.html">8. Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculation.html">9. Creating calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="runjob.html">10. Running calculation Jobs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="property.html">11. Property</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. Visualizing calculation results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">12.1. Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">12.2. Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#procedure">12.3. Procedure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#click-parse-results">12.3.1. 1. Click “Parse Results”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#switch-between-steps">12.3.2. 2. Switch between steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#read-a-card">12.3.3. 3. Read a card</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#types-of-result-cards">12.4. Types of result cards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tables-of-values">12.4.1. Tables of values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#structures">12.4.2. Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plots-and-animations">12.4.3. Plots and animations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#view-results-from-the-new-engines">12.5. View results from the new engines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#actions-on-a-card">12.6. Actions on a card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">12.7. Notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#values-extracted-for-each-workflow">12.8. Values extracted for each workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ase-md">12.8.1. ASE-MD</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#lattice-optimization">12.8.1.1. Lattice Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#geometry-optimization">12.8.1.2. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#machine-learning-potential-md">12.8.1.3. Machine-Learning Potential MD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#neb-nudged-elastic-band">12.8.1.4. NEB (Nudged Elastic Band)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#flare">12.8.2. FLARE</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">12.8.2.1. Machine-Learning Potential MD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#gromacs">12.8.3. GROMACS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">12.8.3.1. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#classical-md">12.8.3.2. Classical MD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#hybmd">12.8.4. HybMD</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">12.8.4.1. Machine-Learning Potential MD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#single-point-scf">12.8.4.2. Single-Point SCF</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lammps">12.8.5. LAMMPS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">12.8.5.1. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">12.8.5.2. Classical MD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#quloud-mag">12.8.6. Quloud-Mag</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#magnetic-monte-carlo">12.8.6.1. Magnetic Monte Carlo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#llg-dynamics">12.8.6.2. LLG Dynamics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#openmx">12.8.7. OpenMX</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6">12.8.7.1. Single-Point SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">12.8.7.2. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10">12.8.7.3. Lattice Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#electronic-band-structure">12.8.7.4. Electronic Band Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#effective-mass">12.8.7.5. Effective Mass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#density-of-states">12.8.7.6. Density of States</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#molecular-dynamics">12.8.7.7. Molecular Dynamics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id18">12.8.7.8. NEB (Nudged Elastic Band)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exchange-coupling-parameters">12.8.7.9. Exchange Coupling Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#psi4">12.8.8. Psi4</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id19">12.8.8.1. Single-Point SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id20">12.8.8.2. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#molecular-vibration-analysis">12.8.8.3. Molecular Vibration Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#quantum-espresso">12.8.9. Quantum ESPRESSO</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id21">12.8.9.1. Single-Point SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id25">12.8.9.2. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id30">12.8.9.3. Lattice Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id36">12.8.9.4. Electronic Band Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id37">12.8.9.5. Effective Mass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#electrostatic-potential">12.8.9.6. Electrostatic Potential</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id38">12.8.9.7. Density of States</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#projected-density-of-states">12.8.9.8. Projected Density of States</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id39">12.8.9.9. NEB (Nudged Elastic Band)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#phonon">12.8.9.10. Phonon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x-ray-absorption-spectrum-xspectra">12.8.9.11. X-ray Absorption Spectrum (XSpectra)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scf-for-x-ray-absorption-spectrum">12.8.9.12. SCF for X-ray Absorption Spectrum</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fixed-potential-electronic-structure">12.8.9.13. Fixed-Potential Electronic Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fixed-potential-electronic-structure-band">12.8.9.14. Fixed-Potential Electronic Structure (Band)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#force-constants-q2r">12.8.9.15. Force Constants (q2r)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#phonon-band-dispersion-matdyn">12.8.9.16. Phonon Band Dispersion (matdyn)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#phonon-dos-matdyn">12.8.9.17. Phonon DOS (matdyn)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#radonpy">12.8.10. RadonPy</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#qm-geometry-optimization-resp-charges">12.8.10.1. QM Geometry Optimization &amp; RESP Charges</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#polymer-equilibration-md">12.8.10.2. Polymer Equilibration MD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#solubility-parameter">12.8.10.3. Solubility Parameter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#glass-transition-temperature">12.8.10.4. Glass Transition Temperature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#thermal-conductivity">12.8.10.5. Thermal Conductivity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#young-s-modulus-mechanical-properties">12.8.10.6. Young’s Modulus (Mechanical Properties)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#complex-dielectric-constant">12.8.10.7. Complex Dielectric Constant</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#rsdft">12.8.11. RSDFT</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id46">12.8.11.1. Single-Point SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id49">12.8.11.2. Geometry Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id53">12.8.11.3. Lattice Optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id57">12.8.11.4. Electronic Band Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id61">12.8.11.5. Density of States</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id65">12.8.11.6. Molecular Dynamics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#sprkkr">12.8.12. SPRKKR</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id70">12.8.12.1. Single-Point SCF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id72">12.8.12.2. Exchange Coupling Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="files.html">13. Input/output files and logs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="header.html">14. Header menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="specifications.html">15. Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes.html">16. Release notes</a></li>
+</ul>
+
+  <p class="caption" role="heading"><span class="caption-text">Language</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external lang-switch" hreflang="ja" href="../../source/visualization.html">日本語</a></li>
+  </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quloud Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>Visualizing calculation results</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/visualization.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="visualizing-calculation-results">
+<h1><span class="section-number">12. </span>Visualizing calculation results<a class="headerlink" href="#visualizing-calculation-results" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+</div>
+<section id="overview">
+<h2><span class="section-number">12.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>After a calculation succeeds, Quloud can extract values and plots from its
+output files and display them under “Results” on the Job details screen.
+Each card covers one group of results, such as SCF, electronic structure or
+band structure.</p>
+<p>For most Jobs, click “Parse Results” to create the cards. The “Effective
+Mass” card appears automatically when the calculation succeeds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Ver.6.1.2, you viewed calculation results by choosing a Property from
+“Select Property” on the Material details screen. In Ver.7.0, results
+appear first on the Job details screen. From there, you can add the
+results you need to a Property. See <a class="reference internal" href="property.html"><span class="doc">Property</span></a>.</p>
+</div>
+</section>
+<section id="prerequisites">
+<h2><span class="section-number">12.2. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The Job must have the status “Succeeded”. For other statuses, “Results”
+explains why cards cannot be created. See <a class="reference internal" href="runjob.html"><span class="doc">Running calculation Jobs</span></a>.</p></li>
+</ul>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Message under “Results”</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Registered</p></td>
+<td><p>The job has not been run yet.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Submitted / Prepared / Running</p></td>
+<td><p>The job is running. Run “Parse Results” after it completes.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cancelled</p></td>
+<td><p>The job was cancelled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failed</p></td>
+<td><p>The job failed.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="procedure">
+<h2><span class="section-number">12.3. </span>Procedure<a class="headerlink" href="#procedure" title="Link to this heading"></a></h2>
+<section id="click-parse-results">
+<h3><span class="section-number">12.3.1. </span>1. Click “Parse Results”<a class="headerlink" href="#click-parse-results" title="Link to this heading"></a></h3>
+<p>On the Job details screen, select “Results” in the left menu. Click “Parse
+Results” at the top right to extract results from the output files. Before
+you do this, the screen displays the following message.</p>
+<blockquote>
+<div><p>Run “Parse Results” to see the results here.</p>
+</div></blockquote>
+<p><strong>Parsing again does not create duplicate cards.</strong> Quloud recreates the card
+for each group of results, including any cards you deleted.</p>
+</section>
+<section id="switch-between-steps">
+<h3><span class="section-number">12.3.2. </span>2. Switch between steps<a class="headerlink" href="#switch-between-steps" title="Link to this heading"></a></h3>
+<p>In a multistep workflow, select a step’s tab to see only the results from
+the calculation performed in that step.</p>
+<figure class="align-default" id="id73">
+<img alt="Below Parse Results are tabs for Single-Point SCF, Fixed-Potential Electronic Structure (Band) and Electronic Band Structure. Step 1 shows SCF, Structure Optimization, Electronic Structure and Stress / Pressure cards, with a source and a parsed time below each table." src="../_images/visualization_results_step1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.1 </span><span class="caption-text">Results for step 1</span><a class="headerlink" href="#id73" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Just as some steps have no input fields, <strong>some steps have no results</strong>.
+Their tabs display “There are no results for this step.”</p>
+</section>
+<section id="read-a-card">
+<h3><span class="section-number">12.3.3. </span>3. Read a card<a class="headerlink" href="#read-a-card" title="Link to this heading"></a></h3>
+<p>At the bottom of a card, <code class="docutils literal notranslate"><span class="pre">source</span></code> identifies the file the values came from.
+The <code class="docutils literal notranslate"><span class="pre">parsed</span></code> timestamp shows when Quloud parsed the file. Use it to tell
+whether the values have been recalculated.</p>
+</section>
+</section>
+<section id="types-of-result-cards">
+<h2><span class="section-number">12.4. </span>Types of result cards<a class="headerlink" href="#types-of-result-cards" title="Link to this heading"></a></h2>
+<section id="tables-of-values">
+<h3><span class="section-number">12.4.1. </span>Tables of values<a class="headerlink" href="#tables-of-values" title="Link to this heading"></a></h3>
+<p>These cards show values extracted from output files. The “SCF”, “Electronic
+Structure” and “Stress / Pressure” cards in the example above are tables of
+values. See “Values extracted for each workflow” below for the values
+available for each calculation.</p>
+</section>
+<section id="structures">
+<h3><span class="section-number">12.4.2. </span>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h3>
+<p>Calculations that change the structure, such as geometry or lattice
+optimization, also produce a final structure card.</p>
+<figure class="align-default" id="id74">
+<img alt="The top row for a lattice optimization shows Chemical Structure, Crystal Structure (including lattice lengths and angles, volume, space group and site count) and Final Structure, a 3D view of atoms and bonds. SCF, Structure Optimization and Lattice Optimization appear below." src="../_images/visualization_results_structure.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.2 </span><span class="caption-text">Structure cards for a lattice optimization</span><a class="headerlink" href="#id74" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>“Chemical Structure” lists the number of element types, chemical formula,
+number of atomic sites, total electrons and valence electrons.</p></li>
+<li><p>“Crystal Structure” lists the lattice constants, angles, volume, space
+group and number of symmetry operations.</p></li>
+<li><p>“Final Structure” shows the structure after the calculation in 3D.</p></li>
+</ul>
+<p>Quloud creates these cards automatically for the workflow. The tables in
+“Values extracted for each workflow” cover other results.</p>
+</section>
+<section id="plots-and-animations">
+<h3><span class="section-number">12.4.3. </span>Plots and animations<a class="headerlink" href="#plots-and-animations" title="Link to this heading"></a></h3>
+<p>Depending on the workflow, you can view a graph of the results or an
+animation of the structure.</p>
+<figure class="align-default" id="id75">
+<img alt="Step 3 shows a Band Structure plot of energy in eV along Γ–X–W–K–Γ–L–U–W–L–K–U–X. A red dashed line marks the Fermi level. The legend reads Up &amp; Down Spin. Min, Max and Apply appear above the Brillouin Zone view. The Bands card on the right gives the elapsed time." src="../_images/visualization_results_band.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.3 </span><span class="caption-text">Band plot for Electronic Band Structure</span><a class="headerlink" href="#id75" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>To change the energy range on a band or density of states plot, enter
+values in “Min (eV)” and “Max (eV)”, then click “Apply”.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 22.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Workflow</p></th>
+<th class="head"><p>Engine</p></th>
+<th class="head"><p>What you can view</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Electronic Band Structure</p></td>
+<td><p>All supporting engines</p></td>
+<td><p>A band plot and a “Brillouin Zone” view below it showing the zone and k-point path.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Effective Mass</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>Effective mass for each band-edge segment, with the points for each segment overlaid on the band plot.</p></td>
+</tr>
+<tr class="row-even"><td><p>Electrostatic Potential</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>A planar average plotted along the selected a, b or c axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Density of States (DOS)</p></td>
+<td><p>All supporting engines</p></td>
+<td><p>A density of states curve.</p></td>
+</tr>
+<tr class="row-even"><td><p>Projected Density of States (PDOS)</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>Partial density of states curves for individual orbitals.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phonon Band Dispersion (matdyn)</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>A phonon band plot.</p></td>
+</tr>
+<tr class="row-even"><td><p>Phonon DOS (matdyn)</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>A phonon density of states curve.</p></td>
+</tr>
+<tr class="row-odd"><td><p>X-ray Absorption Spectrum (XSpectra)</p></td>
+<td><p>Quantum ESPRESSO</p></td>
+<td><p>The absorption spectrum.</p></td>
+</tr>
+<tr class="row-even"><td><p>NEB (Nudged Elastic Band)</p></td>
+<td><p>All supporting engines</p></td>
+<td><p>The atomic trajectory in a structure viewer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Classical MD / Machine-Learning Potential MD / Molecular Dynamics</p></td>
+<td><p>All supporting engines</p></td>
+<td><p>Time series plots and the atomic trajectory in a structure viewer.</p></td>
+</tr>
+<tr class="row-even"><td><p>Polymer Equilibration MD</p></td>
+<td><p>RadonPy</p></td>
+<td><p>Density over time and the trajectory.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Molecular Vibration Analysis</p></td>
+<td><p>Psi4</p></td>
+<td><p>Thermodynamic quantities and a list of vibrational modes.</p></td>
+</tr>
+<tr class="row-even"><td><p>Single-Point SCF</p></td>
+<td><p>Psi4</p></td>
+<td><p>Orbital energies, the HOMO-LUMO gap and the dipole moment.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exchange Coupling Parameters</p></td>
+<td><p>OpenMX</p></td>
+<td><p>Exchange coupling (Jij) as a function of interatomic distance.</p></td>
+</tr>
+<tr class="row-even"><td><p>Magnetic Monte Carlo</p></td>
+<td><p>Quloud-Mag</p></td>
+<td><p>Magnetization, magnetic susceptibility, entropy and total energy as functions of temperature.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LLG Dynamics</p></td>
+<td><p>Quloud-Mag</p></td>
+<td><p>Magnetization and individual energy contributions over time.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each row of the effective mass table represents one band-edge segment.
+“Series” identifies the segment by the same name as in the plot legend.
+The row gives the carrier (electron or hole), band, starting k-point and
+direction. A “Spin” column appears when spin information is available.</p>
+<p>The “five-point” and “finite difference” columns give the effective mass in
+units of the free electron mass. Hole masses appear as negative values.
+When an extremum lies between k-points, the two segments on either side can
+give different masses even for the same valley. Sampling the band path with
+more k-points brings the two values closer together.</p>
+<figure class="align-default" id="id76">
+<img alt="The Effective Mass card has 15 rows showing series, carrier, band, starting k-point, direction and two estimates of m*/m₀. Electron values are positive and hole values negative. Below, colored segment points match the band plot legend. A red dashed line marks the Fermi level. Min, Max and Apply control the energy range." src="../_images/visualization_results_effmass.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.4 </span><span class="caption-text">Effective masses and their segments on the band plot</span><a class="headerlink" href="#id76" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>For an electrostatic potential Job, click “Parse Results” to create the
+“Electrostatic Potential (Planar Average)” card. Select “a axis”, “b axis”
+or “c axis” to see the potential averaged over planes perpendicular to that
+axis. The plot shows the sum of the local ionic and Hartree potentials in eV
+against position in Å.</p>
+<p>The zero of potential is arbitrary in a periodic system. For uses such as
+the FNV correction for defects, take the difference between the values for
+the pristine crystal and the defect cell. For the full three-dimensional
+data, use the output file <code class="docutils literal notranslate"><span class="pre">QuloudJob.potential.cube</span></code>.</p>
+<figure class="align-default" id="id77">
+<img alt="The Electrostatic Potential (Planar Average) card has the a axis selected. The curve shows electrostatic potential in eV against position in Å. Text below explains the planar average of the local ionic plus Hartree potential, the arbitrary zero and the location of the 3D data in QuloudJob.potential.cube." src="../_images/visualization_results_potential.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.5 </span><span class="caption-text">Planar average of the electrostatic potential</span><a class="headerlink" href="#id77" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The Magnetic Monte Carlo and LLG Dynamics plots have two drop-down menus.
+Select a physical quantity in the first and a component in the second.
+When there are many data points, a note above the plot indicates that only
+a subset is displayed.</p>
+</section>
+</section>
+<section id="view-results-from-the-new-engines">
+<h2><span class="section-number">12.5. </span>View results from the new engines<a class="headerlink" href="#view-results-from-the-new-engines" title="Link to this heading"></a></h2>
+<p>For GROMACS and HybMD MD runs, you can view temperature, total energy,
+potential energy and kinetic energy over time, along with the atomic
+trajectory. The HybMD SCF step has no table of result values.</p>
+<p>For RadonPy, “Polymer Equilibration MD” shows density over time and the
+trajectory. Other polymer property calculations have no dedicated result
+cards. See <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a> to view their output files.</p>
+<p>For Psi4, the SCF results show orbital energies, the HOMO-LUMO gap and the
+dipole moment. Molecular vibration analysis lists thermodynamic quantities
+and vibrational modes. After geometry optimization, use the structure card
+to inspect the resulting structure.</p>
+</section>
+<section id="actions-on-a-card">
+<h2><span class="section-number">12.6. </span>Actions on a card<a class="headerlink" href="#actions-on-a-card" title="Link to this heading"></a></h2>
+<p>Click the three-dot menu (⋮) at the top right of a card.</p>
+<figure class="align-default" id="id78">
+<img alt="The SCF card's three-dot menu shows Add to Property and, in red, Delete." src="../_images/visualization_card_menu.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.6 </span><span class="caption-text">Result card menu</span><a class="headerlink" href="#id78" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu item</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“Add to Property”</p></td>
+<td><p>Register the card as a Property so you can compare results for the
+Material. See <a class="reference internal" href="property.html"><span class="doc">Property</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>“Save as Material”</p></td>
+<td><p>Available only on the final structure card. Save the calculated
+structure as a new Material for further calculations.</p></td>
+</tr>
+<tr class="row-even"><td><p>“Delete”</p></td>
+<td><p>Confirm to delete the card. If the card is registered as a Property,
+deleting it also removes that registration. The output files remain
+available. Click “Parse Results” to recreate the card, then register
+it again if you want to use it as a Property.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="notes">
+<h2><span class="section-number">12.7. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>A successful Job can produce no cards.</strong> The workflow may have no result
+extraction rules, or the required output file may be missing from this
+Job. Click “Parse Results” to see the reason.</p></li>
+<li><p>Jobs created in Ver.6.1.2 or earlier display different results from those
+created in Ver.7.0. See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p></li>
+<li><p><strong>If NEB reaches its step limit before converging, the “NEB (Reaction
+Path)” card displays a warning.</strong> Treat the activation energy and other
+values on the card as approximate.</p></li>
+<li><p>To download the output files themselves, select “Files” in the left menu.
+See <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a>.</p></li>
+</ul>
+</section>
+<section id="values-extracted-for-each-workflow">
+<h2><span class="section-number">12.8. </span>Values extracted for each workflow<a class="headerlink" href="#values-extracted-for-each-workflow" title="Link to this heading"></a></h2>
+<p>The tables below list the values shown on numerical result cards, grouped by
+engine and workflow. Each heading, such as “SCF” or “Electronic Structure”,
+corresponds to one card. Plots and structure cards are described above.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>The name of the value on the card.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Key</p></td>
+<td><p>The internal identifier for the value.</p></td>
+</tr>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>The type of value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unit</p></td>
+<td><p>The unit of the value, or <code class="docutils literal notranslate"><span class="pre">-</span></code> if it has no unit.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="ase-md">
+<h3><span class="section-number">12.8.1. </span>ASE-MD<a class="headerlink" href="#ase-md" title="Link to this heading"></a></h3>
+<section id="lattice-optimization">
+<h4><span class="section-number">12.8.1.1. </span>Lattice Optimization<a class="headerlink" href="#lattice-optimization" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="geometry-optimization">
+<h4><span class="section-number">12.8.1.2. </span>Geometry Optimization<a class="headerlink" href="#geometry-optimization" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="machine-learning-potential-md">
+<h4><span class="section-number">12.8.1.3. </span>Machine-Learning Potential MD<a class="headerlink" href="#machine-learning-potential-md" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="neb-nudged-elastic-band">
+<h4><span class="section-number">12.8.1.4. </span>NEB (Nudged Elastic Band)<a class="headerlink" href="#neb-nudged-elastic-band" title="Link to this heading"></a></h4>
+<section id="neb-reaction-path">
+<h5><span class="section-number">12.8.1.4.1. </span>NEB (Reaction Path)<a class="headerlink" href="#neb-reaction-path" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of images</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_nimages</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Saddle point image index</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_saddle_index</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Activation energy (barrier)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_barrier_ev</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Converged</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_converged</span></code></p></td>
+<td><p>Enabled / Disabled</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="flare">
+<h3><span class="section-number">12.8.2. </span>FLARE<a class="headerlink" href="#flare" title="Link to this heading"></a></h3>
+<section id="id1">
+<h4><span class="section-number">12.8.2.1. </span>Machine-Learning Potential MD<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="gromacs">
+<h3><span class="section-number">12.8.3. </span>GROMACS<a class="headerlink" href="#gromacs" title="Link to this heading"></a></h3>
+<section id="id2">
+<h4><span class="section-number">12.8.3.1. </span>Geometry Optimization<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="classical-md">
+<h4><span class="section-number">12.8.3.2. </span>Classical MD<a class="headerlink" href="#classical-md" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="hybmd">
+<h3><span class="section-number">12.8.4. </span>HybMD<a class="headerlink" href="#hybmd" title="Link to this heading"></a></h3>
+<section id="id3">
+<h4><span class="section-number">12.8.4.1. </span>Machine-Learning Potential MD<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="single-point-scf">
+<h4><span class="section-number">12.8.4.2. </span>Single-Point SCF<a class="headerlink" href="#single-point-scf" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="lammps">
+<h3><span class="section-number">12.8.5. </span>LAMMPS<a class="headerlink" href="#lammps" title="Link to this heading"></a></h3>
+<section id="id4">
+<h4><span class="section-number">12.8.5.1. </span>Geometry Optimization<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="id5">
+<h4><span class="section-number">12.8.5.2. </span>Classical MD<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="quloud-mag">
+<h3><span class="section-number">12.8.6. </span>Quloud-Mag<a class="headerlink" href="#quloud-mag" title="Link to this heading"></a></h3>
+<section id="magnetic-monte-carlo">
+<h4><span class="section-number">12.8.6.1. </span>Magnetic Monte Carlo<a class="headerlink" href="#magnetic-monte-carlo" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="llg-dynamics">
+<h4><span class="section-number">12.8.6.2. </span>LLG Dynamics<a class="headerlink" href="#llg-dynamics" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="openmx">
+<h3><span class="section-number">12.8.7. </span>OpenMX<a class="headerlink" href="#openmx" title="Link to this heading"></a></h3>
+<section id="id6">
+<h4><span class="section-number">12.8.7.1. </span>Single-Point SCF<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<section id="scf">
+<h5><span class="section-number">12.8.7.1.1. </span>SCF<a class="headerlink" href="#scf" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="electronic-structure">
+<h5><span class="section-number">12.8.7.1.2. </span>Electronic Structure<a class="headerlink" href="#electronic-structure" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id7">
+<h4><span class="section-number">12.8.7.2. </span>Geometry Optimization<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<section id="id8">
+<h5><span class="section-number">12.8.7.2.1. </span>SCF<a class="headerlink" href="#id8" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations (final run)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="structure-optimization">
+<h5><span class="section-number">12.8.7.2.2. </span>Structure Optimization<a class="headerlink" href="#structure-optimization" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_total_force</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimization iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h5><span class="section-number">12.8.7.2.3. </span>Electronic Structure<a class="headerlink" href="#id9" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id10">
+<h4><span class="section-number">12.8.7.3. </span>Lattice Optimization<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<section id="id11">
+<h5><span class="section-number">12.8.7.3.1. </span>SCF<a class="headerlink" href="#id11" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations (final run)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id12">
+<h5><span class="section-number">12.8.7.3.2. </span>Structure Optimization<a class="headerlink" href="#id12" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_total_force</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimization iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<h5><span class="section-number">12.8.7.3.3. </span>Electronic Structure<a class="headerlink" href="#id13" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="electronic-band-structure">
+<h4><span class="section-number">12.8.7.4. </span>Electronic Band Structure<a class="headerlink" href="#electronic-band-structure" title="Link to this heading"></a></h4>
+<section id="id14">
+<h5><span class="section-number">12.8.7.4.1. </span>SCF<a class="headerlink" href="#id14" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<p></p>
+</section>
+<section id="effective-mass">
+<h4><span class="section-number">12.8.7.5. </span>Effective Mass<a class="headerlink" href="#effective-mass" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="density-of-states">
+<h4><span class="section-number">12.8.7.6. </span>Density of States<a class="headerlink" href="#density-of-states" title="Link to this heading"></a></h4>
+<section id="id15">
+<h5><span class="section-number">12.8.7.6.1. </span>SCF<a class="headerlink" href="#id15" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id16">
+<h5><span class="section-number">12.8.7.6.2. </span>Electronic Structure<a class="headerlink" href="#id16" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="molecular-dynamics">
+<h4><span class="section-number">12.8.7.7. </span>Molecular Dynamics<a class="headerlink" href="#molecular-dynamics" title="Link to this heading"></a></h4>
+<section id="id17">
+<h5><span class="section-number">12.8.7.7.1. </span>SCF<a class="headerlink" href="#id17" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total energy (final MD step)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Density)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_den</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>bohr^-3</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations (final MD step)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_total_spin_moment</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<p></p>
+</section>
+<section id="id18">
+<h4><span class="section-number">12.8.7.8. </span>NEB (Nudged Elastic Band)<a class="headerlink" href="#id18" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="exchange-coupling-parameters">
+<h4><span class="section-number">12.8.7.9. </span>Exchange Coupling Parameters<a class="headerlink" href="#exchange-coupling-parameters" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="psi4">
+<h3><span class="section-number">12.8.8. </span>Psi4<a class="headerlink" href="#psi4" title="Link to this heading"></a></h3>
+<section id="id19">
+<h4><span class="section-number">12.8.8.1. </span>Single-Point SCF<a class="headerlink" href="#id19" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="id20">
+<h4><span class="section-number">12.8.8.2. </span>Geometry Optimization<a class="headerlink" href="#id20" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="molecular-vibration-analysis">
+<h4><span class="section-number">12.8.8.3. </span>Molecular Vibration Analysis<a class="headerlink" href="#molecular-vibration-analysis" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="quantum-espresso">
+<h3><span class="section-number">12.8.9. </span>Quantum ESPRESSO<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h3>
+<section id="id21">
+<h4><span class="section-number">12.8.9.1. </span>Single-Point SCF<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
+<section id="id22">
+<h5><span class="section-number">12.8.9.1.1. </span>SCF<a class="headerlink" href="#id22" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Energy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id23">
+<h5><span class="section-number">12.8.9.1.2. </span>Structure Optimization<a class="headerlink" href="#id23" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_total_force</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry/Bohr</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id24">
+<h5><span class="section-number">12.8.9.1.3. </span>Electronic Structure<a class="headerlink" href="#id24" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stress-pressure">
+<h5><span class="section-number">12.8.9.1.4. </span>Stress / Pressure<a class="headerlink" href="#stress-pressure" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pressure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stress tensor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stress_tensor</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id25">
+<h4><span class="section-number">12.8.9.2. </span>Geometry Optimization<a class="headerlink" href="#id25" title="Link to this heading"></a></h4>
+<section id="id26">
+<h5><span class="section-number">12.8.9.2.1. </span>SCF<a class="headerlink" href="#id26" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Energy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations (final run)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF runs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_cycle_count</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Total SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_total_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id27">
+<h5><span class="section-number">12.8.9.2.2. </span>Structure Optimization<a class="headerlink" href="#id27" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_total_force</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_energy_error</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>Gradient error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_gradient_error</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimization iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id28">
+<h5><span class="section-number">12.8.9.2.3. </span>Electronic Structure<a class="headerlink" href="#id28" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id29">
+<h5><span class="section-number">12.8.9.2.4. </span>Stress / Pressure<a class="headerlink" href="#id29" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pressure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stress tensor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stress_tensor</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id30">
+<h4><span class="section-number">12.8.9.3. </span>Lattice Optimization<a class="headerlink" href="#id30" title="Link to this heading"></a></h4>
+<section id="id31">
+<h5><span class="section-number">12.8.9.3.1. </span>SCF<a class="headerlink" href="#id31" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Energy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations (final run)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF runs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_cycle_count</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Total SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_total_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id32">
+<h5><span class="section-number">12.8.9.3.2. </span>Structure Optimization<a class="headerlink" href="#id32" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_total_force</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_energy_error</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>Gradient error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_gradient_error</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry/Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Optimization iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id33">
+<h5><span class="section-number">12.8.9.3.3. </span>Lattice Optimization<a class="headerlink" href="#id33" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Cell parameters matrix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cell_parameters_matrix</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Angstrom</p></td>
+</tr>
+<tr class="row-odd"><td><p>Volume</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">volume</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ang^3</p></td>
+</tr>
+<tr class="row-even"><td><p>Density</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_density</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>g/cm^3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Enthalpy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_enthalpy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>Cell gradient error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lattice_gradient_error</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>kbar</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id34">
+<h5><span class="section-number">12.8.9.3.4. </span>Electronic Structure<a class="headerlink" href="#id34" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id35">
+<h5><span class="section-number">12.8.9.3.5. </span>Stress / Pressure<a class="headerlink" href="#id35" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pressure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pressure</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stress tensor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stress_tensor</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>kbar</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id36">
+<h4><span class="section-number">12.8.9.4. </span>Electronic Band Structure<a class="headerlink" href="#id36" title="Link to this heading"></a></h4>
+<section id="bands">
+<h5><span class="section-number">12.8.9.4.1. </span>Bands<a class="headerlink" href="#bands" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bands Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bands_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id37">
+<h4><span class="section-number">12.8.9.5. </span>Effective Mass<a class="headerlink" href="#id37" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="electrostatic-potential">
+<h4><span class="section-number">12.8.9.6. </span>Electrostatic Potential<a class="headerlink" href="#electrostatic-potential" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="id38">
+<h4><span class="section-number">12.8.9.7. </span>Density of States<a class="headerlink" href="#id38" title="Link to this heading"></a></h4>
+<section id="dos">
+<h5><span class="section-number">12.8.9.7.1. </span>DOS<a class="headerlink" href="#dos" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DOS Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dos_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<p></p>
+</section>
+<section id="projected-density-of-states">
+<h4><span class="section-number">12.8.9.8. </span>Projected Density of States<a class="headerlink" href="#projected-density-of-states" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="id39">
+<h4><span class="section-number">12.8.9.9. </span>NEB (Nudged Elastic Band)<a class="headerlink" href="#id39" title="Link to this heading"></a></h4>
+<section id="id40">
+<h5><span class="section-number">12.8.9.9.1. </span>NEB (Reaction Path)<a class="headerlink" href="#id40" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Activation energy (forward)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_activation_energy_forward</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Activation energy (backward)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_activation_energy_backward</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Path length</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_path_length</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Bohr</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inter-image distance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_inter_image_distance</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Bohr</p></td>
+</tr>
+<tr class="row-even"><td><p>Climbing image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_climbing_image</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Path optimization iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_num_iterations</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>NEB elapsed time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neb_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="phonon">
+<h4><span class="section-number">12.8.9.10. </span>Phonon<a class="headerlink" href="#phonon" title="Link to this heading"></a></h4>
+<section id="phonon-dfpt">
+<h5><span class="section-number">12.8.9.10.1. </span>Phonon (DFPT)<a class="headerlink" href="#phonon-dfpt" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of q-points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phonon_num_q_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Phonon elapsed time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phonon_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="x-ray-absorption-spectrum-xspectra">
+<h4><span class="section-number">12.8.9.11. </span>X-ray Absorption Spectrum (XSpectra)<a class="headerlink" href="#x-ray-absorption-spectrum-xspectra" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="scf-for-x-ray-absorption-spectrum">
+<h4><span class="section-number">12.8.9.12. </span>SCF for X-ray Absorption Spectrum<a class="headerlink" href="#scf-for-x-ray-absorption-spectrum" title="Link to this heading"></a></h4>
+<section id="id41">
+<h5><span class="section-number">12.8.9.12.1. </span>SCF<a class="headerlink" href="#id41" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF convergence (Energy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-even"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>SCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id42">
+<h5><span class="section-number">12.8.9.12.2. </span>Electronic Structure<a class="headerlink" href="#id42" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="fixed-potential-electronic-structure">
+<h4><span class="section-number">12.8.9.13. </span>Fixed-Potential Electronic Structure<a class="headerlink" href="#fixed-potential-electronic-structure" title="Link to this heading"></a></h4>
+<section id="id43">
+<h5><span class="section-number">12.8.9.13.1. </span>Electronic Structure<a class="headerlink" href="#id43" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>NSCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nscf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="fixed-potential-electronic-structure-band">
+<h4><span class="section-number">12.8.9.14. </span>Fixed-Potential Electronic Structure (Band)<a class="headerlink" href="#fixed-potential-electronic-structure-band" title="Link to this heading"></a></h4>
+<section id="id44">
+<h5><span class="section-number">12.8.9.14.1. </span>Electronic Structure<a class="headerlink" href="#id44" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Number of electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_electrons</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Number of Kohn-Sham states</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_kohn_sham_states</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Number of k points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_k_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Valence band maximum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduction band minimum</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cbm</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV</p></td>
+</tr>
+<tr class="row-odd"><td><p>NSCF Elapsed Time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nscf_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="force-constants-q2r">
+<h4><span class="section-number">12.8.9.15. </span>Force Constants (q2r)<a class="headerlink" href="#force-constants-q2r" title="Link to this heading"></a></h4>
+<section id="id45">
+<h5><span class="section-number">12.8.9.15.1. </span>Force Constants (q2r)<a class="headerlink" href="#id45" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>q-space grid points</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">q2r_num_q_points</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>q2r elapsed time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">q2r_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="phonon-band-dispersion-matdyn">
+<h4><span class="section-number">12.8.9.16. </span>Phonon Band Dispersion (matdyn)<a class="headerlink" href="#phonon-band-dispersion-matdyn" title="Link to this heading"></a></h4>
+<section id="phonon-band-structure">
+<h5><span class="section-number">12.8.9.16.1. </span>Phonon Band Structure<a class="headerlink" href="#phonon-band-structure" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>matdyn elapsed time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matdyn_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="phonon-dos-matdyn">
+<h4><span class="section-number">12.8.9.17. </span>Phonon DOS (matdyn)<a class="headerlink" href="#phonon-dos-matdyn" title="Link to this heading"></a></h4>
+<section id="phonon-density-of-states">
+<h5><span class="section-number">12.8.9.17.1. </span>Phonon Density of States<a class="headerlink" href="#phonon-density-of-states" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>matdyn elapsed time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">matdyn_elapsed_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="radonpy">
+<h3><span class="section-number">12.8.10. </span>RadonPy<a class="headerlink" href="#radonpy" title="Link to this heading"></a></h3>
+<section id="qm-geometry-optimization-resp-charges">
+<h4><span class="section-number">12.8.10.1. </span>QM Geometry Optimization &amp; RESP Charges<a class="headerlink" href="#qm-geometry-optimization-resp-charges" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="polymer-equilibration-md">
+<h4><span class="section-number">12.8.10.2. </span>Polymer Equilibration MD<a class="headerlink" href="#polymer-equilibration-md" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="solubility-parameter">
+<h4><span class="section-number">12.8.10.3. </span>Solubility Parameter<a class="headerlink" href="#solubility-parameter" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="glass-transition-temperature">
+<h4><span class="section-number">12.8.10.4. </span>Glass Transition Temperature<a class="headerlink" href="#glass-transition-temperature" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="thermal-conductivity">
+<h4><span class="section-number">12.8.10.5. </span>Thermal Conductivity<a class="headerlink" href="#thermal-conductivity" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="young-s-modulus-mechanical-properties">
+<h4><span class="section-number">12.8.10.6. </span>Young’s Modulus (Mechanical Properties)<a class="headerlink" href="#young-s-modulus-mechanical-properties" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+<section id="complex-dielectric-constant">
+<h4><span class="section-number">12.8.10.7. </span>Complex Dielectric Constant<a class="headerlink" href="#complex-dielectric-constant" title="Link to this heading"></a></h4>
+<p>This calculation registers no results shown as a list of values.</p>
+</section>
+</section>
+<section id="rsdft">
+<h3><span class="section-number">12.8.11. </span>RSDFT<a class="headerlink" href="#rsdft" title="Link to this heading"></a></h3>
+<section id="id46">
+<h4><span class="section-number">12.8.11.1. </span>Single-Point SCF<a class="headerlink" href="#id46" title="Link to this heading"></a></h4>
+<section id="id47">
+<h5><span class="section-number">12.8.11.1.1. </span>SCF<a class="headerlink" href="#id47" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id48">
+<h5><span class="section-number">12.8.11.1.2. </span>Electronic Structure<a class="headerlink" href="#id48" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="energy-decomposition">
+<h5><span class="section-number">12.8.11.1.3. </span>Energy Decomposition<a class="headerlink" href="#energy-decomposition" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id49">
+<h4><span class="section-number">12.8.11.2. </span>Geometry Optimization<a class="headerlink" href="#id49" title="Link to this heading"></a></h4>
+<section id="id50">
+<h5><span class="section-number">12.8.11.2.1. </span>SCF<a class="headerlink" href="#id50" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id51">
+<h5><span class="section-number">12.8.11.2.2. </span>Electronic Structure<a class="headerlink" href="#id51" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id52">
+<h5><span class="section-number">12.8.11.2.3. </span>Energy Decomposition<a class="headerlink" href="#id52" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id53">
+<h4><span class="section-number">12.8.11.3. </span>Lattice Optimization<a class="headerlink" href="#id53" title="Link to this heading"></a></h4>
+<section id="id54">
+<h5><span class="section-number">12.8.11.3.1. </span>SCF<a class="headerlink" href="#id54" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id55">
+<h5><span class="section-number">12.8.11.3.2. </span>Electronic Structure<a class="headerlink" href="#id55" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id56">
+<h5><span class="section-number">12.8.11.3.3. </span>Energy Decomposition<a class="headerlink" href="#id56" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id57">
+<h4><span class="section-number">12.8.11.4. </span>Electronic Band Structure<a class="headerlink" href="#id57" title="Link to this heading"></a></h4>
+<section id="id58">
+<h5><span class="section-number">12.8.11.4.1. </span>SCF<a class="headerlink" href="#id58" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id59">
+<h5><span class="section-number">12.8.11.4.2. </span>Electronic Structure<a class="headerlink" href="#id59" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id60">
+<h5><span class="section-number">12.8.11.4.3. </span>Energy Decomposition<a class="headerlink" href="#id60" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id61">
+<h4><span class="section-number">12.8.11.5. </span>Density of States<a class="headerlink" href="#id61" title="Link to this heading"></a></h4>
+<section id="id62">
+<h5><span class="section-number">12.8.11.5.1. </span>SCF<a class="headerlink" href="#id62" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id63">
+<h5><span class="section-number">12.8.11.5.2. </span>Electronic Structure<a class="headerlink" href="#id63" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Band gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">band_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id64">
+<h5><span class="section-number">12.8.11.5.3. </span>Energy Decomposition<a class="headerlink" href="#id64" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id65">
+<h4><span class="section-number">12.8.11.6. </span>Molecular Dynamics<a class="headerlink" href="#id65" title="Link to this heading"></a></h4>
+<section id="id66">
+<h5><span class="section-number">12.8.11.6.1. </span>SCF<a class="headerlink" href="#id66" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Error of Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exit status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_exit_status</span></code></p></td>
+<td><p>Text</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id67">
+<h5><span class="section-number">12.8.11.6.2. </span>Electronic Structure<a class="headerlink" href="#id67" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOMO-LUMO gap</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_homo_lumo_gap</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Spin up electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_up</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Spin down electrons</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_down</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Spin difference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_spin_difference</span></code></p></td>
+<td><p>Number</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id68">
+<h5><span class="section-number">12.8.11.6.3. </span>Energy Decomposition<a class="headerlink" href="#id68" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kinetic Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_kinetic_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hartree Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_hartree_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Exchange-Correlation Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_xc_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ewald Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_ewald_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Local Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_local_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nonlocal Pseudopotential Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_nonlocal_pp_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+<tr class="row-even"><td><p>Dispersion Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_vdw_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Hartree</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id69">
+<h5><span class="section-number">12.8.11.6.4. </span>Molecular Dynamics<a class="headerlink" href="#id69" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total MD time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rsdft_total_md_time</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>fs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="sprkkr">
+<h3><span class="section-number">12.8.12. </span>SPRKKR<a class="headerlink" href="#sprkkr" title="Link to this heading"></a></h3>
+<section id="id70">
+<h4><span class="section-number">12.8.12.1. </span>Single-Point SCF<a class="headerlink" href="#id70" title="Link to this heading"></a></h4>
+<section id="id71">
+<h5><span class="section-number">12.8.12.1.1. </span>SCF<a class="headerlink" href="#id71" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Total Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">total_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>SCF iterations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scf_num_iter</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Fermi Energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fermi_energy</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>Ry</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spin magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_mu_spn</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+<tr class="row-even"><td><p>Orbital magnetic moment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_mu_orb</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>μB</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<p></p>
+</section>
+<section id="id72">
+<h4><span class="section-number">12.8.12.2. </span>Exchange Coupling Parameters<a class="headerlink" href="#id72" title="Link to this heading"></a></h4>
+<section id="exchange-coupling">
+<h5><span class="section-number">12.8.12.2.1. </span>Exchange coupling<a class="headerlink" href="#exchange-coupling" title="Link to this heading"></a></h5>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 30.0%" />
+<col style="width: 18.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Curie temperature (mean-field approximation)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_curie_temperature</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>K</p></td>
+</tr>
+<tr class="row-odd"><td><p>k points used for tau_ij (full BZ)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sprkkr_tauij_nktab</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="property.html" class="btn btn-neutral float-left" title="11. Property" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="files.html" class="btn btn-neutral float-right" title="13. Input/output files and logs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quemix Inc.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
