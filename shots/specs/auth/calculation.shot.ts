@@ -39,6 +39,7 @@ defineShots([
     feature: '計算ソフト／計算機能の選択',
     state: '初期表示',
     expectUrl: /\/materials\//,
+    skipIf: () => '章に掲載しない（Ver.7.0.3 では初期表示に DFT-1/2 が写る）ので撮らない',
     prepare: openSelection,
   },
   {
