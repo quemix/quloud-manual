@@ -8,6 +8,8 @@ Release notes
    The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
    The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
    preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.
+   For Ver.6.1.2 and earlier, follow the link to the Japanese edition at the
+   end of this page.
 
 .. include:: _generated/release_notes_v703.rst
 

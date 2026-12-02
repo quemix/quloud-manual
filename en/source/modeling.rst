@@ -17,15 +17,16 @@ You can build a supercell, cut a surface slab, substitute or remove atoms, or
 add molecules and crystals.
 
 The Modeler opens in **a separate browser tab**. By default, saving creates a
-new Material and preserves the original. When "Overwrite" is available, you
-can choose to replace the original.
+new Material. To replace the original, use "Overwrite". See `4. Save the Material`_
+for the conditions that enable this option.
 
 ------------------------------
 Prerequisites
 ------------------------------
 
 - Register the Material you want to edit. See :doc:`jobs_and_models_atom`.
-- Your tenant must be able to create Materials. See :doc:`runjob` for usage restrictions.
+- Your tenant must not be restricted. A restricted tenant shows "This tenant is
+  restricted" at the top of the screen. See :doc:`runjob`.
 
 ------------------------------
 Procedure
@@ -53,7 +54,8 @@ See :doc:`jobdetail`.
 2. Edit the structure
 ##############################
 
-The structure controls depend on the structure you opened and what you have added.
+Use the sections in the right panel to edit the structure. The available sections
+depend on the structure you opened and what you have added.
 
 .. list-table::
    :header-rows: 1
@@ -123,7 +125,7 @@ Edit individual atoms
 ++++++++++++++++++++++++++++++
 
 Right-click an atom in the 3D view and choose "Move", "Remove" or
-"Substitute". You can also apply an operation to several atoms at once.
+"Substitute". To edit another atom, right-click it and repeat the operation.
 
 ##############################
 3. Adjust the view
@@ -165,9 +167,12 @@ Click the save icon at the left end of the right panel's toolbar to open
    * - "Overwrite"
      - Leave this box clear to create a new Material. **Selecting it replaces the original Material when you save.**
 
-"Overwrite" is disabled if a Job uses the original Material, if the edit history contains a change to the structure,
-or if you opened an interface structure. The checkbox is hidden in the add-molecule and add-cell modes
-and when there is no original Material to overwrite.
+"Overwrite" becomes unavailable as soon as you edit the structure. It stays
+disabled while any structural edits remain in the edit history. It is also
+disabled if a Job uses the original Material or you opened an interface structure.
+
+The checkbox is hidden in the add-molecule and add-cell modes and when
+there is no original Material to overwrite.
 
 Click "Save", then "OK" to confirm. **The Modeler tab closes, and the
 original tab opens the details of the saved Material.** If Quloud cannot

@@ -95,7 +95,8 @@ Inquiry
    Inquiry form
 
 Quloud fills in your name and email address. The options in the "Category"
-list appear in Japanese even when the form is in English. Select a category,
+list appear in Japanese. The four options cover service, technical questions,
+pricing and other inquiries. Select a category,
 enter the subject in "Title" and your message in "Content", then click
 "Confirm". Review the inquiry and click "Submit". You will receive a copy
 by email.
@@ -114,10 +115,13 @@ Click the clipboard icon for a summary of your tenant's usage.
 - "Points" shows the tenant's remaining balance. A balance of zero or less
   appears in red and prevents you from running Jobs. See :doc:`runjob`.
 - "Expiration Date" shows when the contract ends.
-- "Storage" shows the space used and the tenant's limit. Deleting a Job,
-  Material or Project updates the amount used. When a Job ends, Quloud
-  measures its files and updates the total. Uploaded files and newly created
-  Materials count toward usage when Quloud recalculates the total once a day.
+- "Storage" shows the space used and the tenant's limit. The timing of an
+  update depends on what changed.
+
+  - When you delete a Job, Material or Project, its size is removed from the total.
+  - When a Job ends, Quloud measures its files and updates the total.
+  - Uploaded files and newly created Materials are added when Quloud
+    recalculates the total once a day.
 
 ------------------------------
 Settings
@@ -181,7 +185,7 @@ history by "User" or "Type".
      - An adjustment made when the trial ended.
 
 When a user leaves the tenant, the Job records retained for point history
-pass to the longest-standing Owner account still in the tenant. For those "Job Usage"
+pass to the remaining Owner whose account was created first. For those "Job Usage"
 entries, the "Reason" column includes a Japanese note meaning "deleted jobs
 of a user who has left".
 
@@ -229,8 +233,8 @@ to make changes.
    * - Key
      - Change your password.
 
-To change your tenant, email address or role, contact a tenant Owner or
-Quloud support. **These fields are read-only in your profile.**
+**You cannot change your tenant, email address or role in your profile.**
+To change them, contact a tenant Owner or Quloud support.
 
 You can choose "Japanese" or "English" as your display language.
 

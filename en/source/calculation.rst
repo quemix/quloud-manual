@@ -121,9 +121,9 @@ Some workflows add tabs for selecting structures or results from existing Jobs.
 - For "Electrostatic Potential" (Quantum ESPRESSO), choose a single-point SCF,
   geometry optimization or lattice optimization Job in "Select SCF Result" in step 1.
 
-For effective mass and electrostatic potential, choose a Quantum ESPRESSO Job
-for the same Material in the same Project. The Job must have finished
-successfully and still have the required output. Neither workflow has
+For effective mass and electrostatic potential, the list shows Quantum ESPRESSO Jobs
+for the same Material in the same Project. Choose a Job that finished successfully
+and still has the required output. Neither workflow has
 parameters to set in step 2.
 
 .. figure:: images/v70/calculation_select_band_job.png
@@ -146,8 +146,8 @@ For parameter descriptions, defaults and ranges, see "Input parameters" below.
 Using the new engines
 ##############################
 
-The following engines have specific requirements for the Material or the
-inputs you supply when creating a Job.
+GROMACS, HybMD, RadonPy and Psi4 were added in Ver.7.0. They have specific
+requirements for the Material or the inputs you supply when creating a Job.
 
 .. list-table::
    :header-rows: 1
@@ -163,10 +163,10 @@ inputs you supply when creating a Job.
        molecules, enter the charge for each species in "Net Charge per Species".
        See :doc:`specifications`.
    * - HybMD
-     - Under "Pseudopotential", select a file and set the core width for each
-       element. Selecting a file fills in the recommended width for the element
-       and file family (BLPS or HQLPP). If you change an element's core width
-       yourself, selecting another file preserves your value.
+     - Under "Per-element Pseudopotential / Core Width", select a pseudopotential file for each element.
+       The element's "Core Width" field shows the recommendation for the element and
+       file family (BLPS or HQLPP). If you enter your own value, it is kept when you
+       select another file.
    * - RadonPy
      - RadonPy is available only for Materials with a SMILES string. The form
        fills in the SMILES from the Material and does not allow edits. A
@@ -260,8 +260,8 @@ headings, "Physical Model", "Experimental Parameters" and "Instrument Parameters
      **The last row sets the temperature, pressure (for NPT) and number of
      steps for the production MD run, including measurements.** Each earlier
      row sets the number of steps over which the system moves to the values
-     in the next row. With "NVE (microcanonical)", the schedule is hidden.
-     Enter one temperature and one step count as before.
+     in the next row. With "NVE (microcanonical)", the schedule is hidden, and you enter a single
+     temperature and step count instead.
    - **"Site Occupancy"** appears for SPRKKR single-point SCF. For each atomic
      site, edit the elements and their occupancies in the table. Open the
      periodic table with the button at the top right to add elements. You

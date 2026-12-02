@@ -16,9 +16,10 @@ See :doc:`introduction` for the workflows available with each calculation engine
 Workflows available under "Create Job"
 ---------------------------------------
 
-In "Create Job", choose one item from "ENGINES" and one from "WORKFLOWS".
-The table lists the available combinations. "Steps run" shows the
-calculations in the order they run for each combination.
+In "Create Job", choose one item from "ENGINES" and one from "WORKFLOWS". The table
+lists the available combinations. "Software" corresponds to "ENGINES" and
+"Calculation" to "WORKFLOWS". "Capability code" identifies the calculation. "Steps run" shows the calculations in the order they run for each
+combination.
 
 .. include:: _generated/calc_list.rst
 
@@ -30,10 +31,13 @@ Notes
 General notes on running Jobs
 ################################
 
-A Job with the status "Prepared" is waiting to resume after a compute node failure. After three node failures,
-or if the Job has not resumed 30 minutes after the last failure, Quloud stops it and sets its status to "Failed". See :doc:`runjob`.
+A Job with the status "Prepared" is waiting to resume after a compute node failed.
+After three node failures, or if the Job has not resumed 30 minutes after the last
+failure, Quloud stops the Job and sets its status to "Failed". See :doc:`runjob`.
 
-A Job may show "Succeeded" even if the calculation failed.
+A Job may show "Succeeded" even if the calculation failed. Before you use the
+results, check the "Calculation Result" card on the Job details screen and the log.
+The notes by software below describe known cases.
 
 ###################
 Changes in Ver.7.0
@@ -52,8 +56,8 @@ Changes in Ver.7.0
   code. Its status stays the same.
 - The Job details screen and the "Edit Job" dialog show different information
   for Jobs created in Ver.6.1.2 or earlier and Jobs created in Ver.7.0.
-- For some Jobs created before the migration, the "Material" column in the
-  Job list is blank.
+- For some Jobs migrated from Ver.5 to Ver.6, the "Material" column in the
+  Job list is blank if Quloud cannot identify the associated Material.
 
 #################
 Notes by software
@@ -69,15 +73,17 @@ For any Quantum ESPRESSO Job, increasing the thread count can make the
 calculation take longer.
 
 **"Hybrid (HSE06)" is available again as an exchange-correlation functional
-as of Ver.7.0.1.** You can select it for Single-Point SCF, Geometry
-Optimization and Lattice Optimization. You can also use it for four workflows
-that start with SCF, namely Fixed-Potential Electronic Structure, Electronic Band
-Structure, Density of States (DOS) and Projected Density of States (PDOS).
-It is unavailable for phonon calculations, NEB, X-ray Absorption Spectrum
-(XSpectra), FLARE and calculations with noncollinear magnetism. Use only
-norm-conserving pseudopotentials. For Electronic Band Structure, enable
-"Using Symmetry" and leave spin polarization off. HSE06 substantially
-increases calculation time.
+as of Ver.7.0.1.** HSE06 substantially increases calculation time.
+
+- You can select it for Single-Point SCF, Geometry Optimization and Lattice
+  Optimization, and for four workflows that start with SCF: Fixed-Potential
+  Electronic Structure, Electronic Band Structure, Density of States (DOS)
+  and Projected Density of States (PDOS).
+- It is unavailable for phonon calculations, NEB, X-ray Absorption Spectrum
+  (XSpectra), FLARE and calculations with noncollinear magnetism.
+- Use only norm-conserving pseudopotentials.
+- For Electronic Band Structure, enable "Using Symmetry" and leave spin
+  polarization off.
 
 Step 1 of "Effective Mass" excludes band structures obtained by HSE06
 interpolation. Even if you can select a Job, the effective mass calculation
@@ -142,8 +148,9 @@ OpenMX uses pseudoatomic basis functions and supports a limited set of
 elements. When creating or running a Job, check Tables 1 and 2 in the
 `OpenMX Ver.3.9 User's Manual (Japanese) <https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf>`_.
 
-**For Exchange Coupling Parameters, use more than one MPI process. The
-default of one MPI process gives an error.**
+**For Exchange Coupling Parameters, use at least two MPI processes.**
+The calculation gives an error with one process. The CPU and HPC cards in simple
+settings already use at least two. In advanced settings, keep "MPI processes" at 2 or more.
 
 ++++++++++++++
 Notes on RSDFT
@@ -254,7 +261,8 @@ with few molecules. In "Add Cell", you can set the padding around the
 molecule. The default is 35 Å. Materials created with "Add Cell" before
 Ver.7.0.2 have 10 Å of padding and may have a cell that is too small.
 
-If the structure contains an unsupported element, GROMACS reports the error when you run the Job.
+If the structure contains an unsupported element, you can still create the Job, but
+it fails with an error when you run it.
 
 Automatic topology generation can take up to about 10 minutes per molecular
 species. Wait for it to finish even if you see no progress indicator.
@@ -290,8 +298,9 @@ more nodes in the HPC category, it uses only the first.
 Notes on ASE
 ++++++++++++
 
-**If you select fairchem as the machine-learning potential provider, use
-more than one MPI process. The default of one MPI process gives an error.**
+**If you select fairchem as the machine-learning potential provider, use at least two MPI processes.**
+The calculation gives an error with one process. The CPU and HPC cards in simple
+settings already use at least two. In advanced settings, keep "MPI processes" at 2 or more.
 
 **For "NEB (Nudged Elastic Band)", choose initial and final structures with matching lattice vectors in the periodic directions.**
 

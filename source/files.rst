@@ -48,7 +48,9 @@
 
    Psi4 の入力を直接編集した場合、「Run Job」では ``set_num_threads(...)`` と ``set_memory(...)`` の行だけが、
    実行時のスレッド数とメモリに合わせて書き換えられます。ほかの編集内容は残ります。
-   「ジョブを編集」でパラメータを保存し直すと入力ファイルが作り直されるため、直接編集する場合はその後に行ってください。
+
+   **「ジョブを編集」でパラメータを保存すると、入力ファイルが作り直され、手作業での変更が失われます。**
+   入力ファイルを直接編集するときは、先にパラメータを保存してください。
 
 .. note::
 
@@ -87,7 +89,7 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
 
 |
 
-**Single-Point SCF、Electron Band Structure、Electron DOS の場合**
+**自己無撞着電子状態計算（SCF）、電子バンド構造、状態密度計算（DOS）の場合**
 
 ::
 
@@ -151,13 +153,16 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
     -	nat：モデルに含まれる原子の総数が表示されます。
     -	ntyp：モデルに含まれる原子の種類の総数が表示されます。
     -	ecutwfc：波動関数のエネルギーカットオフを設定します（単位は Ry）。
-    -   ecutrho：電荷密度とポテンシャルのエネルギーカットオフ（Ry）です。Quloud の入力欄の 0 は未指定を表します。両方のカットオフが未指定なら、選んだ擬ポテンシャルの推奨値のうち最大の値を使います。ecutwfc だけを指定すると、ecutrho はその 4 倍になります。
+    -	ecutrho：電荷密度とポテンシャルのエネルギーカットオフ（Ry）です。Quloud の入力欄の 0 は未指定を表します。
+        両方のカットオフが未指定なら、選んだ擬ポテンシャルの推奨値のうち最大の値を使います。
+        ecutwfc だけを指定すると、ecutrho はその 4 倍になります。
     -	ibrav：ブラべ格子の種類を指定します。0 の場合、後述する CELL_PARAMETERS で格子ベクトルを具体的に記述する必要があります。デフォルトでは 0 となっています。
     -	tot_charge：モデル全体の電荷量を設定します。電気的に中性の場合は 0、電子が１つ抜ける場合は +1、電子が１つ追加される場合は -1 とします。デフォルトでは 0 となっています。
     -	occupations：電子の状態数を計算する方法を設定します。デフォルトでは 'smearing' となっています。
     -	smearing：平滑化法の種類を指定します。デフォルトでは 'gauss' となっています。
     -	degauss：ガウシアン平滑化関数の広がりを指定します（単位は Ry）。デフォルトでは 0.01 となっています。
-    -   nspin：1（既定）はスピン分極なし、2 はコリニアなスピン分極を表します。Quloud でノンコリニア磁性を選ぶと、noncolin と lspinorb がともに .true. になり、スピン軌道相互作用を含めて計算します。
+    -	nspin：1（既定）はスピン分極なし、2 はコリニアなスピン分極を表します。
+        Quloud でノンコリニア磁性を選ぶと、noncolin と lspinorb がともに .true. になり、スピン軌道相互作用を含めて計算します。
 
 -	&electrons
 
@@ -165,7 +170,7 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
     -	conv_thr：SCF 計算で、エネルギー誤差がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 1e-10 Ry となっています。
     -	electron_maxstep：SCF 計算での最大繰り返し回数を設定します。デフォルトでは 100 となっています。
 
--   ATOMIC_SPECIES：元素記号、原子量、擬ポテンシャルファイル名を順に記載します。
+-	ATOMIC_SPECIES：元素記号、原子量、擬ポテンシャルファイル名を順に記載します。
 
 -	ATOMIC_POSITIONS：原子の位置を記載します。デフォルトでは、格子ベクトルを基準とした相対座標で表示されています。
 
@@ -175,7 +180,7 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
 
 |
 
-**Atomic Structure Opt. の場合**
+**構造最適化の場合**
 
 ::
     
@@ -229,21 +234,21 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
     K_POINTS {automatic}
     4 4 4 0 0 0
 
-Atomic Structure Opt. では、以下のように設定が変更・追加されています。
+構造最適化では、以下のように設定が変更・追加されています。
 
 -	&control
 
     -   calculation：計算内容を設定します。デフォルトでは 'relax' となっています。
-    -   etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
-    -   forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
+    -	etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
+    -	forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
 
     収束にはエネルギーと力の両方の条件を満たす必要があります。
 
-    -   nstep：最適化ステップ数の上限です。この例では 50 です。
+    -	nstep：最適化ステップ数の上限です。この例では 50 です。
 
 |
 
-**Lattice Opt. の場合**
+**格子定数最適化の場合**
 
 ::
 
@@ -299,19 +304,19 @@ Atomic Structure Opt. では、以下のように設定が変更・追加され�
     K_POINTS {automatic}
     4 4 4 0 0 0
 
-Lattice Opt. では、以下のように設定が変更・追加されています。
+格子定数最適化では、以下のように設定が変更・追加されています。
 
 -	&control
 
     -   calculation：計算内容を設定します。デフォルトでは 'vc-relax' となっています。
-    -   etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
-    -   forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
-    -   nstep：最適化ステップ数の上限です。この例では 50 です。
+    -	etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
+    -	forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
+    -	nstep：最適化ステップ数の上限です。この例では 50 です。
 
 -   &cell
 
     -   press：格子定数の最適化計算で、モデルに加わる圧力の目標値を設定します。デフォルトでは 0.0 Kbar となっています。
-    -   press_conv_thr：可変セル緩和（vc-relax）で使う圧力の収束しきい値です。この例では 0.5 kbar です。
+    -	press_conv_thr：可変セル緩和（vc-relax）で使う圧力の収束しきい値です。この例では 0.5 kbar です。
 
         収束するには、圧力に加えてエネルギー（etot_conv_thr）と力（forc_conv_thr）の条件も満たす必要があります。
 
@@ -326,7 +331,7 @@ SCF 計算により求められたポテンシャルを用いて、電子バン�
 
 |
 
-**Electron Band Structure の場合**
+**電子バンド構造の場合**
 
 ::
 
@@ -406,7 +411,7 @@ SCF 計算により求められたポテンシャルを用いて、電子バン�
 
 |
 
-**Electron DOS の場合**
+**状態密度計算（DOS）の場合**
 
 ::
 
@@ -468,7 +473,7 @@ SCF 計算により求められたポテンシャルを用いて、電子バン�
 QuloudJob.bands.in
 ++++++++++++++++++++++++++++
 
-電子バンド計算（Electron Band Structure）に用いるファイルです。
+電子バンド構造の計算に用いるファイルです。
 
 ::
 
@@ -493,7 +498,7 @@ QuloudJob.bands.in
 QuloudJob.dos.in
 ++++++++++++++++++++++++++++
 
-電子状態密度計算（Electron DOS）に用いるファイルです。
+状態密度計算（DOS）に用いるファイルです。
 
 ::
 
@@ -618,9 +623,9 @@ NEB法によるエネルギー障壁計算の入力ファイルです。
 
 -	BEGIN_PATH_INPUT :math:`\sim` END_PATH_INPUT
 
-    -   num_of_images：初期構造と終期構造を含むイメージの総数です。既定の 5 では、中間イメージは 3 個です。
+    -	num_of_images：初期構造と終期構造を含むイメージの総数です。既定の 5 では、中間イメージは 3 個です。
     -	nstep_path：反復計算回数の上限
-    -   path_thr：経路に垂直な力のノルムに対する収束しきい値（eV/Å）です。
+    -	path_thr：経路に垂直な力のノルムに対する収束しきい値（eV/Å）です。
 
 -	BEGIN_ENGINE_INPUT :math:`\sim` END_ENGINE_INPUT
 
@@ -837,14 +842,14 @@ QuloudJob.scf.out
 
 |
 
-**Single-Point SCF、Electron Band Structure、Electron DOS の場合**
+**自己無撞着電子状態計算（SCF）、電子バンド構造、状態密度計算（DOS）の場合**
 
 -   入力ファイル "QuloudJob.scf.in" の読み込み結果
 -   SCF 計算の各ステップで求められる全エネルギーの値と、その変動の幅（収束状況）
 
 |
 
-**Atomic Structure Opt. の場合**
+**構造最適化の場合**
 
 -   入力ファイル "QuloudJob.scf.in" の読み込み結果
 -   SCF 計算の各ステップで求められる全エネルギーの値と、その変動の幅（収束状況）
@@ -852,7 +857,7 @@ QuloudJob.scf.out
 
 |
 
-**Lattice Opt. の場合**
+**格子定数最適化の場合**
 
 -   入力ファイル "QuloudJob.scf.in" の読み込み結果
 -   SCF 計算の各ステップで求められる全エネルギーの値と、その変動の幅（収束状況）
@@ -869,14 +874,14 @@ QuloudJob.nscf.out
 
 |
 
-**Electron Band Structure の場合**
+**電子バンド構造の場合**
 
 -   入力ファイル "QuloudJob.nscf.in" の読み込み結果
 -   電子バンド計算用の各 k 点でのエネルギーの値 (eV)
 
 |
 
-**Electron DOS の場合**
+**状態密度計算（DOS）の場合**
 
 -   入力ファイル "QuloudJob.nscf.in" の読み込み結果
 -   電子状態密度計算用の各 k 点でのエネルギーの値 (eV)
@@ -888,7 +893,7 @@ QuloudJob.nscf.out
 QuloudJob.bands.out
 ++++++++++++++++++++++++++++
 
-Electron Band Structure の Job が完了したかどうかが確認できます。
+電子バンド構造の Job が完了したかどうかが確認できます。
 
 |
 |
@@ -897,7 +902,7 @@ Electron Band Structure の Job が完了したかどうかが確認できます
 QuloudJob.bands
 ++++++++++++++++++++++++++++
 
-Electron Band Structure での、電子バンド計算結果のデータが出力されます。
+電子バンド構造での、電子バンド計算結果のデータが出力されます。
 
 |
 |
@@ -906,7 +911,7 @@ Electron Band Structure での、電子バンド計算結果のデータが出�
 QuloudJob.bands.gnu
 ++++++++++++++++++++++++++++
 
-Electron Band Structure での、電子バンド図描画用のデータが出力されます。
+電子バンド構造での、電子バンド図描画用のデータが出力されます。
 
 |
 |
@@ -915,7 +920,7 @@ Electron Band Structure での、電子バンド図描画用のデータが出�
 QuloudJob.dos.out
 ++++++++++++++++++++++++++++
 
-Electron DOS の Job が完了したかどうかが確認できます。
+状態密度計算（DOS）の Job が完了したかどうかが確認できます。
 
 |
 |
@@ -924,7 +929,7 @@ Electron DOS の Job が完了したかどうかが確認できます。
 QuloudJob.dos
 ++++++++++++++++++++++++++++
 
-Electron DOS での、電子状態密度計算結果のデータが出力されます。
+状態密度計算（DOS）での、電子状態密度計算結果のデータが出力されます。
 
 |
 |
@@ -978,7 +983,7 @@ X-Spectra の計算結果のデータが出力されます。
 ログ
 ############################
 
-Quantum ESPRESSO では、ログにはほぼ何も出力されませんので、動作状況の確認では出力ファイルをご覧ください。
+Quantum ESPRESSO のログにはほとんど情報が出ません。進行状況は ``.out`` ファイルで確認してください。たとえば SCF 計算では ``QuloudJob.scf.out`` を開きます。
 
 |
 |
@@ -1005,7 +1010,7 @@ openmx.in
 
 |
 
-**Single-Point SCF の場合**
+**自己無撞着電子状態計算（SCF）の場合**
 
 ::
 
@@ -1075,7 +1080,7 @@ openmx.in
 
 -	File Name
 
-    -	System.CurrentDirectory：出力先のディレクトリを指定します。既定は ./ です。Ver.7.0.3 が生成する入力ファイルでは、このキーワードが System.CurrrentDirectory と誤記されています。
+    -	System.CurrentDirectory：出力先のディレクトリを指定します。Ver.7.0.3 が書き出す System.CurrrentDirectory は OpenMX に読み取られず、既定の ./ が使われます。別の出力先を指定するときは、キーワードを System.CurrentDirectory に直してください。
     -	System.Name：出力ファイルのファイル名を指定します。デフォルトでは QuloudJob となっています。
     -	DATA.PATH：VPS および PAO ディレクトリへのパスを指定します。デフォルトでは /usr/local/rsdft/DFT_DATA19 となっています。
 
@@ -1143,7 +1148,7 @@ openmx.in
 
 |
 
-**Atomic Structure Opt. の場合**
+**構造最適化の場合**
 
 ::
 
@@ -1217,7 +1222,7 @@ openmx.in
     MD.Opt.StartDIIS 10
     MD.Opt.DIIS.History 4
 
-Atomic Structure Opt. では、以下の設定が追加されています。
+構造最適化では、以下の設定が追加されています。
 
 -   Opt
 
@@ -1229,7 +1234,7 @@ Atomic Structure Opt. では、以下の設定が追加されています。
 
 |
 
-**Lattice Opt. の場合**
+**格子定数最適化の場合**
 
 ::
 
@@ -1305,7 +1310,7 @@ Atomic Structure Opt. では、以下の設定が追加されています。
     MD.Opt.StartDIIS 10
     MD.Opt.DIIS.History 4
 
-Lattice Opt. では、以下の設定が追加されています。
+格子定数最適化では、以下の設定が追加されています。
 
 -   Lattice Opt
 
@@ -1325,7 +1330,7 @@ Lattice Opt. では、以下の設定が追加されています。
 
 |
 
-**Electron Band Structure の場合**
+**電子バンド構造の場合**
 
 ::
 
@@ -1416,7 +1421,7 @@ Lattice Opt. では、以下の設定が追加されています。
     #KPT  Z  0.0 0.0 0.5 /
     #KPTLABEL   G X M G Z R A Z X R M A  /
 
-Electron Band Structure では、以下の設定が追加されています。
+電子バンド構造では、以下の設定が追加されています。
 
 -   Band
 
@@ -1434,7 +1439,7 @@ Electron Band Structure では、以下の設定が追加されています。
 
 |
 
-**Electron DOS の場合**
+**状態密度計算（DOS）の場合**
 
 ::
 
@@ -1506,7 +1511,7 @@ Electron Band Structure では、以下の設定が追加されています。
     Dos.Erange -20 20
     Dos.Kgrid 4 4 4 
 
-Electron DOS では、以下の設定が追加されています。
+状態密度計算（DOS）では、以下の設定が追加されています。
 
 -   DOS
 
@@ -1516,7 +1521,7 @@ Electron DOS では、以下の設定が追加されています。
 
 |
 
-**Energy Barrier (NEB) の場合**
+**NEB（Nudged Elastic Band）の場合**
 
 ::
 
@@ -1596,7 +1601,7 @@ Electron DOS では、以下の設定が追加されています。
     MD.Opt.StartDIIS 5
     MD.Opt.DIIS.History 3
 
-Energy Barrier (NEB) では、以下の設定が追加されています。
+NEB（Nudged Elastic Band）では、以下の設定が追加されています。
 
 -   Atoms
 
@@ -1614,7 +1619,7 @@ Energy Barrier (NEB) では、以下の設定が追加されています。
 
 |
 
-**First-Principles MD の場合**
+**第一原理分子動力学の場合**
 
 ::
 
@@ -1690,7 +1695,7 @@ Energy Barrier (NEB) では、以下の設定が追加されています。
     <MD.InitVelocity
     MD.InitVelocity>
 
-First-Principles MD では、以下の設定が追加されています。
+第一原理分子動力学では、以下の設定が追加されています。
 
 -   ファイル最下部のパラメータ
 
@@ -1710,7 +1715,7 @@ First-Principles MD では、以下の設定が追加されています。
 
 |
 
-**Exchange Coupling Parameters の場合**
+**交換結合パラメータの場合**
 
 ::
 
@@ -1777,11 +1782,11 @@ First-Principles MD では、以下の設定が追加されています。
     scf.Electric.Field 0 0 0 
     HS.fileout  on
 
-Exchange Coupling Parameters では、以下の設定が追加されています。
+交換結合パラメータでは、以下の設定が追加されています。
 
 -   ファイル最下部のパラメータ
 
-    -   HS.fileout：Exchange Coupling Parameters では、SCF 計算の結果をもとに交換結合パラメータを計算します。SCF 計算の出力ファイル「scfout」を生成するために、ここでは ON に設定します。
+    -   HS.fileout：交換結合パラメータの計算に使う SCF 出力ファイル「scfout」を生成するため、ここでは ON に設定します。
 
 |
 |
@@ -1790,7 +1795,7 @@ Exchange Coupling Parameters では、以下の設定が追加されています
 jx.config
 ++++++++++++++++++++++++++++
 
-Exchange Coupling Parameters で、交換結合パラメータを計算するための設定ファイルです。
+交換結合パラメータで、交換結合パラメータを計算するための設定ファイルです。
 
 ::
 
@@ -1950,7 +1955,7 @@ QuloudJob.vhart.cube
 QuloudJob.Band
 ++++++++++++++++++++++++++++
 
-Electron Band Structure で、Band.Nkpath が 0 以上で、かつ scf.EigenvalueSolver=Band の場合、バンド分散のデータファイルが生成されます。
+電子バンド構造で ``scf.EigenvalueSolver=Band`` とし、``Band.dispersion`` を有効にして ``Band.Nkpath`` に 1 以上を指定すると、バンド分散のデータがこのファイルに出力されます。
 
 |
 |
@@ -1959,7 +1964,7 @@ Electron Band Structure で、Band.Nkpath が 0 以上で、かつ scf.Eigenvalu
 QuloudJob.Dos.val
 ++++++++++++++++++++++++++++
 
-Electron DOS で、Dos.fileout=ON の場合、状態密度を計算するための固有値のデータファイルが生成されます。
+状態密度計算（DOS）で、Dos.fileout=ON の場合、状態密度を計算するための固有値のデータファイルが生成されます。
 
 |
 |
@@ -1968,7 +1973,7 @@ Electron DOS で、Dos.fileout=ON の場合、状態密度を計算するため�
 QuloudJob.Dos.vec
 ++++++++++++++++++++++++++++
 
-Electron DOS で、Dos.fileout=ON の場合、状態密度を計算するための固有ベクトルのデータファイルが生成されます。
+状態密度計算（DOS）で、Dos.fileout=ON の場合、状態密度を計算するための固有ベクトルのデータファイルが生成されます。
 
 |
 |
@@ -1977,7 +1982,7 @@ Electron DOS で、Dos.fileout=ON の場合、状態密度を計算するため�
 jx.log
 ++++++++++++++++++++++++++++
 
-Exchange Coupling Parameters で、交換結合パラメータの計算結果が保存されます。
+交換結合パラメータで、交換結合パラメータの計算結果が保存されます。
 
 |
 |
@@ -2011,7 +2016,7 @@ rsdft.in
 
 |
 
-**Single-Point SCF の場合**
+**自己無撞着電子状態計算（SCF）の場合**
 
 ::
 
@@ -2045,7 +2050,7 @@ rsdft.in
 
 |
 
-**Atomic Structure Opt. の場合**
+**構造最適化の場合**
 
 ::
 
@@ -2064,14 +2069,14 @@ rsdft.in
     ATOMOPT1 100 0.000499865 /
     OC 2 /
 
-Atomic Structure Opt. では、以下の設定が追加されています。
+構造最適化では、以下の設定が追加されています。
 
 -   SWOPT：原子構造最適化計算のアルゴリズムを指定しています。
 -   ATOMOPT1：共役勾配法による原子構造最適化計算の制御を行います。一つ目の数値で CG 反復回数の上限、二つ目の数値で力の収束判定基準（Hartree/Bohr 単位）を指定します。
 
 |
 
-**Lattice Opt. の場合**
+**格子定数最適化の場合**
 
 ::
 
@@ -2091,7 +2096,7 @@ Atomic Structure Opt. では、以下の設定が追加されています。
     SWOPTLAT 1 /
     OC 2 /
 
-Lattice Opt. では、以下の設定が追加されています。
+格子定数最適化では、以下の設定が追加されています。
 
 -   SWOPT：原子構造最適化計算のアルゴリズムを指定しています。
 -   ATOMOPT1：共役勾配法による原子構造最適化計算の制御を行います。一つ目の数値で CG 反復回数の上限、二つ目の数値で力の収束判定基準（Hartree/Bohr 単位）を指定します。
@@ -2099,7 +2104,7 @@ Lattice Opt. では、以下の設定が追加されています。
 
 |
 
-**Electron Band Structure の場合**
+**電子バンド構造の場合**
 
 ::
 
@@ -2125,7 +2130,7 @@ Lattice Opt. では、以下の設定が追加されています。
     KPTLABEL   G X M G Z R A Z X R M A  /
     OC 2 /
 
-Electron Band Structure では、以下の設定が追加されています。
+電子バンド構造では、以下の設定が追加されています。
 
 -   SWBAND：バンド計算を実行するか否かを指定します。デフォルトでは 1（実行する）となっています。
 -   KPT：バンド計算で通過する k 点を指定します。１列目には各 k 点のラベル、２～４列目には各 k 点の座標を入力します。
@@ -2139,7 +2144,7 @@ Electron Band Structure では、以下の設定が追加されています。
 
 |
 
-**Electron DOS の場合**
+**状態密度計算（DOS）の場合**
 
 ::
 
@@ -2157,13 +2162,13 @@ Electron Band Structure では、以下の設定が追加されています。
     SWDOS 1 /
     OC 2 /
 
-Electron DOS では、以下の設定が追加されています。
+状態密度計算（DOS）では、以下の設定が追加されています。
 
 -   SWDOS：状態密度計算を実行する場合は、ここで 1 に設定します。
 
 |
 
-**First-Principles MD の場合**
+**第一原理分子動力学の場合**
 
 ::
 
@@ -2185,13 +2190,13 @@ Electron DOS では、以下の設定が追加されています。
     MDNHC 200 /
     OC 2 /
 
-First-Principles MD では、以下のように設定が変更・追加されています。
+第一原理分子動力学では、以下のように設定が変更・追加されています。
 
 -   SWOPT：分子動力学計算を行う場合、3 に設定します。
 -   MDSTEP：分子動力学計算のステップ数を指定します。デフォルトでは 2000 となっています。
 -   MDDT：分子動力学計算の１ステップあたりの時間を指定します。デフォルトでは 0.5 fs となっています。
 -   MDTEMP：分子動力学計算の温度を指定します。デフォルトでは300 K となっています。
--   MDNHC：分子動力学計算の温度制御で Nose-Hoover Chain 法を選択した場合、振動数を指定します。デフォルトでは 200 cm\ :sup:`-1` となっています。
+-   MDNHC：分子動力学計算で Nose-Hoover Chain 法を用いるときのサーモスタットの振動数です。既定値は 200 cm\ :sup:`-1` です。
 
 |
 |
@@ -2277,7 +2282,7 @@ optconv.csv
 band.json
 ++++++++++++++++++++++++++++
 
-Electron Band Structure での、電子バンド図描画用のデータが出力されます。エネルギーの値は、ファイル内の "Band #1" などにハートリー原子単位で記載されています。なお、電子バンド図の縦軸では、これらのエネルギーの値を、ファイル３行目のフェルミエネルギー "efermi" で差し引いた値が表示されています。
+電子バンド構造での、電子バンド図描画用のデータが出力されます。エネルギーの値は、ファイル内の "Band #1" などにハートリー原子単位で記載されています。なお、電子バンド図の縦軸では、これらのエネルギーの値を、ファイル３行目のフェルミエネルギー "efermi" で差し引いた値が表示されています。
 
 |
 |
@@ -2286,7 +2291,7 @@ Electron Band Structure での、電子バンド図描画用のデータが出�
 dos.json
 ++++++++++++++++++++++++++++
 
-Electron DOS での、電子状態密度計算結果のデータが出力されます。電子状態密度曲線の横軸のエネルギーの値は、ファイル内の "x" にハートリー原子単位で記載されています。
+状態密度計算（DOS）での、電子状態密度計算結果のデータが出力されます。電子状態密度曲線の横軸のエネルギーの値は、ファイル内の "x" にハートリー原子単位で記載されています。
 
 |
 |
@@ -2295,7 +2300,7 @@ Electron DOS での、電子状態密度計算結果のデータが出力され�
 info.dat
 ++++++++++++++++++++++++++++
 
-First-Principles MD での、各ステップにおけるデータが出力されます。出力される項目は下記の通りです。
+第一原理分子動力学での、各ステップにおけるデータが出力されます。出力される項目は下記の通りです。
 
 -   Born-Oppenheimer MD
 
@@ -2330,7 +2335,7 @@ First-Principles MD での、各ステップにおけるデータが出力され
 TRAJECTORY.cif
 ++++++++++++++++++++++++++++
 
-First-Principles MD での、各ステップにおける Material の構造が出力されます。
+第一原理分子動力学での、各ステップにおける Material の構造が出力されます。
 
 |
 |
@@ -2442,7 +2447,7 @@ in.QuloudJob
 
 |
 
-**Atomic Structure Opt. の場合**
+**構造最適化の場合**
 
 ::
 
@@ -2501,7 +2506,7 @@ in.QuloudJob
 
 |
 
-**Molecular Dynamics の場合**
+**古典分子動力学の場合**
 
 ::
 
@@ -2526,7 +2531,7 @@ in.QuloudJob
     run 10000
     write_data QuloudJob.out.lmp
 
-Molecular Dynamics では、以下のように設定が変更・追加されています。
+古典分子動力学では、以下のように設定が変更・追加されています。
 
 -   velocity：温度と速度分布を指定します。上の例では温度は 300 K、速度分布はガウシアンとなっています。
 -   timestep：MD シミュレーションの時間ステップを指定します。上の例では 0.001 ps となっています。
@@ -2543,12 +2548,16 @@ Molecular Dynamics では、以下のように設定が変更・追加されて�
 出力ファイル
 ############################
 
+この計算ソフトの出力ファイルは、章末の `Quloud が登録する入出力ファイル`_ で確認できます。
+
 |
 |
 
 ############################
 ログ
 ############################
+
+Job 詳細画面で「ログ」を開きます。詳しくは :doc:`runjob` の章をご覧ください。
 
 |
 |
@@ -2749,12 +2758,16 @@ On-The-Fly 機械学習、MD 計算、第一原理計算の設定が、この一
 出力ファイル
 ############################
 
+この計算ソフトの出力ファイルは、章末の `Quloud が登録する入出力ファイル`_ で確認できます。
+
 |
 |
 
 ############################
 ログ
 ############################
+
+Job 詳細画面で「ログ」を開きます。詳しくは :doc:`runjob` の章をご覧ください。
 
 |
 |
@@ -2848,6 +2861,8 @@ NEB 計算での構造変化のトラジェクトリーが出力されます。
 ログ
 ############################
 
+Job 詳細画面で「ログ」を開きます。詳しくは :doc:`runjob` の章をご覧ください。
+
 |
 |
 
@@ -2869,7 +2884,7 @@ SPRKKR
 occupation.dat
 ++++++++++++++++++++++++++++
 
-First-Principles SCF で使用するファイルです。モデルの各サイトを、どの原子がどの割合で占有しているかを指定しています。
+自己無撞着電子状態計算（SCF）で使用するファイルです。モデルの各サイトを、どの原子がどの割合で占有しているかを指定しています。
 
 ::
 
@@ -2886,17 +2901,15 @@ First-Principles SCF で使用するファイルです。モデルの各サイ�
 QuloudJob.pot
 ++++++++++++++++++++++++++++
 
-直前の SCF 計算で出力されたポテンシャルデータを保存し、次の計算の入力として使用するためのファイルです。使用手順は下記の通りです。
-
-    １．ダミーのポテンシャルファイル「QuloudJob.pot」を用意して First-Principles SCF の計算を実行する
-
-    ２．First-Principles SCF で出力されたポテンシャルファイル「QuloudJob.pot_new」を、次の Exchange Coupling Parameters の入力ファイル「QuloudJob.pot」として計算を実行する
+自己無撞着電子状態計算（SCF）では、Quloud が Material の構造から初期ポテンシャル ``QuloudJob.pot`` を生成します。
+交換結合パラメータの Job を作るときは、先行する SCF の Job を選びます。Quloud はその出力 ``QuloudJob.pot_new`` を、
+新しい Job の ``QuloudJob.pot`` としてコピーします。
 
 |
 
-**First-Principles SCF の場合**
+**自己無撞着電子状態計算（SCF）の場合**
 
-下記のようなダミーのポテンシャルファイルを用意して SCF 計算を実行します。
+Quloud が生成する初期ポテンシャルの例です。
 
 ::
 
@@ -3098,9 +3111,9 @@ QuloudJob.pot
 
 |
 
-**Exchange Coupling Parameters の場合**
+**交換結合パラメータの場合**
 
-直前の SCF 計算で出力された「QuloudJob.pot_new」ファイルの中身をそのまま使用します。
+Quloud は、選んだ SCF の Job の出力をそのまま使います。
 
 ::
 
@@ -3471,7 +3484,7 @@ SCF 計算実行後は、以下のように設定が変更・追加されてい�
 QuloudJob_SCF.inp
 ++++++++++++++++++++++++++++
 
-First-Principles SCF 用の入力ファイルです。
+自己無撞着電子状態計算（SCF）用の入力ファイルです。
 
 ::
 
@@ -3563,7 +3576,7 @@ First-Principles SCF 用の入力ファイルです。
 QuloudJob_JXC.inp
 ++++++++++++++++++++++++++++
 
-Exchange Coupling Parameters 用の入力ファイルです。
+交換結合パラメータ用の入力ファイルです。
 
 ::
 
@@ -3625,12 +3638,16 @@ Exchange Coupling Parameters 用の入力ファイルです。
 出力ファイル
 ############################
 
+この計算ソフトの出力ファイルは、章末の `Quloud が登録する入出力ファイル`_ で確認できます。
+
 |
 |
 
 ############################
 ログ
 ############################
+
+Job 詳細画面で「ログ」を開きます。詳しくは :doc:`runjob` の章をご覧ください。
 
 |
 |
@@ -3655,7 +3672,7 @@ control.in
 
 |
 
-**Monte Carlo (Quloud-Mag) の場合**
+**モンテカルロ磁性計算の場合**
 
 ::
 
@@ -3667,7 +3684,7 @@ control.in
 
 |
 
-**Micro-Magnetic Simulation (Quloud-Mag-LLG) の場合**
+**LLG ダイナミクスの場合**
 
 ::
 
@@ -3685,7 +3702,7 @@ control.in
 heis.in
 ++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)
+モンテカルロ磁性計算
 
 ::
 
@@ -3805,7 +3822,7 @@ Monte Carlo (Quloud-Mag)
 omp.in
 ++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)、Micro-Magnetic Simulation (Quloud-Mag-LLG)
+モンテカルロ磁性計算、LLG ダイナミクス
 
 ::
 
@@ -3823,7 +3840,7 @@ Monte Carlo (Quloud-Mag)、Micro-Magnetic Simulation (Quloud-Mag-LLG)
 boundary.in
 ++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)
+モンテカルロ磁性計算
 
 ::
 
@@ -3838,7 +3855,7 @@ x、y、z 方向の境界条件を指定します。Periodic の場合は 1、Fr
 structure.in
 ++++++++++++++++++++++++++++
 
-Micro-Magnetic Simulation (Quloud-Mag-LLG)
+LLG ダイナミクス
 
 ::
 
@@ -3885,6 +3902,8 @@ Micro-Magnetic Simulation (Quloud-Mag-LLG)
 出力ファイル
 ############################
 
+この計算ソフトの出力ファイルは、章末の `Quloud が登録する入出力ファイル`_ で確認できます。
+
 |
 |
 
@@ -3928,8 +3947,8 @@ Quloud が登録する入出力ファイル
 
 .. note::
 
-   Quloud が内部で受け渡すファイル（``rsdft.atom``、``parameters.json``、
-   ``sysinfo.json`` など）はこの表に含めていません。利用者が読むものではないためです。
+   ``parameters.json`` や ``sysinfo.json`` など、内部の受け渡し専用のファイルは表から省いています。
+   ``rsdft.atom`` の役割は計算機能によって異なります。RSDFT では、この章の RSDFT の節で説明した入力構造ファイルです。
 
    「内容」が ``-`` の行は、マスタに説明が登録されていないものです。
    ファイル名と役割から判断してください。

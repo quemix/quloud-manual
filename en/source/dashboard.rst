@@ -10,8 +10,8 @@ Home screen
 Overview
 ------------------------------
 
-The home screen opens when you sign in. Use its four tabs to find items in
-your tenant.
+The home screen opens when you sign in. Its four tabs list the Projects
+you belong to and the Materials, Jobs and Properties in those Projects.
 
 .. list-table::
    :header-rows: 1
@@ -28,15 +28,16 @@ your tenant.
    * - "Properties"
      - Calculation results saved with a Material. See :doc:`property`.
 
-Each tab has search and filter controls above the list and a three-dot menu
-(⋮) at the right end of each row.
+All four tabs work the same way. The magnifying glass to the right of the
+tabs opens the search and filter controls, and the three-dot menu (⋮) at the
+right end of each row lists the actions for that item.
 
 ------------------------------
 Projects
 ------------------------------
 
 .. figure:: images/v70/dashboard_projects_tab.png
-   :alt: The Projects tab shows three Projects, their access levels, and their Material and Job counts. Search, refresh and New Project controls appear above the list.
+   :alt: Three Projects are listed with access levels and Material and Job counts. The magnifying glass and refresh icons are to the right of the tabs, beside New Project.
 
    Projects tab on the home screen
 
@@ -76,7 +77,7 @@ menu at the top right of the Project details screen.
    * - "Description"
      - Read the Project description.
    * - "Edit"
-     - Change the name or description. Only an Owner can change who shares the Project.
+     - Change the name or description. An Owner can also change which users share the Project.
    * - "Delete"
      - Delete the Project and any Jobs and Materials that belong only to it.
        Jobs and Materials that also belong to other Projects remain available.
@@ -163,9 +164,9 @@ and the "Filter" button.
 Notes
 ------------------------------
 
-- To see the latest Job status or other changes, click the refresh icon to
-  the right of the tabs or reload the page. **The lists do not refresh automatically.**
-- If you see "The lists could not be loaded", a count of zero may indicate a
-  connection problem. Check your connection, then click "Reload" in the message.
+- **The lists do not refresh automatically.** To see the latest Job status or
+  other changes, click the refresh icon to the right of the tabs or reload the page.
+- If "The lists could not be loaded" appears, a count of zero does not mean
+  that there are no items. Check your connection, then click "Reload" in the message.
 - If your tenant is restricted, a warning appears at the top of the screen
   and you cannot create Projects, Materials or Jobs. See :doc:`runjob`.

@@ -49,7 +49,8 @@ under "Results" for other statuses. See :doc:`runjob`.
    * - Timeout
      - No status message appears.
 
-While a cancellation request is pending, "Results" shows no separate cancellation-in-progress message.
+While a cancellation request is pending, the Job keeps its current status.
+"Results" continues to show the running message in the table above.
 
 ------------------------------
 Procedure
@@ -121,8 +122,8 @@ optimization, also produce a final structure card.
   group and number of symmetry operations.
 - "Final Structure" shows the structure after the calculation in 3D.
 
-Quloud creates these cards automatically for the workflow. The tables in
-"Values extracted for each workflow" cover other results.
+Quloud creates these cards automatically for the workflow. They are not listed in the
+tables under "Values extracted for each workflow".
 
 ##############################
 Plots and animations
@@ -186,7 +187,7 @@ values in "Min (eV)" and "Max (eV)", then click "Apply".
      - Psi4
      - Orbital energies, the HOMO-LUMO gap and the dipole moment.
    * - Exchange Coupling Parameters
-     - OpenMX
+     - OpenMX and SPRKKR
      - Exchange coupling (Jij) as a function of interatomic distance.
    * - Magnetic Monte Carlo
      - Quloud-Mag
@@ -236,8 +237,8 @@ a subset is displayed.
 View results from the new engines
 ---------------------------------
 
-For GROMACS and HybMD MD runs, you can view temperature, total energy,
-potential energy and kinetic energy over time, along with the atomic
+For GROMACS and HybMD MD runs, you can view quantities such as temperature, total
+energy, potential energy and kinetic energy over time, along with the atomic
 trajectory. The HybMD SCF step has no table of result values.
 
 For RadonPy, "Polymer Equilibration MD" shows density over time and the
@@ -288,8 +289,8 @@ Notes
 - Jobs created in Ver.6.1.2 or earlier display different results from those
   created in Ver.7.0. See :doc:`specifications`.
 - **If NEB reaches its step limit before converging, the "NEB (Reaction
-  Path)" card displays a warning.** Treat the activation energy and other
-  values on the card as approximate.
+  Path)" card displays a warning.** Use the activation energy and other values
+  on the card for reference only.
 - To download the output files themselves, select "Files" in the left menu.
   See :doc:`files`.
 

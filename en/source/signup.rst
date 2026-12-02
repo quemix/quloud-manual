@@ -66,3 +66,7 @@ entries. The confirmation screen also appears in Japanese.
 To make a correction, click the button at the bottom left (Back). When the
 details are correct, click the button at the bottom right (Apply). A message
 confirms that your application is complete.
+
+Check the email address you entered for an acknowledgment and, after review,
+the decision. If your application is approved, a separate email gives you
+the information you need to sign in.

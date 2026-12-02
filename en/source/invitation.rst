@@ -43,10 +43,13 @@ To keep the data, select another user to take over the Projects, Materials and J
 .. warning::
 
    If you delete a user without transferring their data, any Collabo Project they created is deleted for all participants.
-   The calculation data is deleted. The Owner keeps only the Job records needed for the point history. This action is permanent.
+   The calculation data is deleted. Quloud transfers the Job records needed for
+   the point history to the remaining Owner whose account was created first.
+   This action is permanent.
 
-When you first sign in to a new tenant, you are its only user. See
-:doc:`signup` and :doc:`signin` for those first steps.
+When you first sign in to your new tenant, you are its only user. See
+:doc:`signup` and :doc:`signin` for those first steps. To add other users,
+send invitations as described below.
 
 ------------------------------
 Invite a new user
@@ -116,7 +119,7 @@ address the Owner registered for you.
    **An invitation link is valid for seven days from the time the email is sent.**
    If it expires, ask an Owner of the tenant to click "Resend".
 
-Complete the following fields in order. All are required.
+The form has six fields, all required. Complete them from top to bottom.
 
 #. Enter your last name, then your first name.
 #. Enter your last and first names again in katakana or Latin letters.
