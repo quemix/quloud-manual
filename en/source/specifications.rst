@@ -156,6 +156,10 @@ settings already use at least two. In advanced settings, keep "MPI processes" at
 Notes on RSDFT
 ++++++++++++++
 
+A calculation can run out of memory if the model is large or contains heavy
+elements. If this happens, increase the number of threads and run the calculation
+again. Using more threads can increase the calculation time.
+
 RSDFT reports "Too many threads" if the region assigned to an MPI process
 is outside the range of every nonlocal pseudopotential projector. In one example
 with a small molecule at the center of a large cell, 3 or 16 processes
