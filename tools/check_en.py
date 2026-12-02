@@ -49,9 +49,11 @@ _EN_NOTE = re.compile(r"Quloud Ver\.([0-9.]+) \(checked on ([A-Z][a-z]+) (\d{1,2
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
            "September", "October", "November", "December"]
 
-JAPANESE = re.compile(r"[぀-ヿ㐀-䶿一-鿿！-｠]+")
-# 英語版の HTML に出てよい日本語。言語の切り替えのリンク（_templates/layout.html）。
-HTML_ALLOWED = {"日本語"}
+JAPANESE = re.compile(r"[\u3000-\u303f぀-ヿ㐀-䶿一-鿿！-｠]+")
+HTML_ALLOWED = {
+    "日本語",  # 言語切り替えリンク
+    "実行中",  # 転送前のファイルには英語の画面でもこのラベルが日本語で表示される。
+}
 HTML_SKIP_NAMES = {"search.html", "genindex.html"}
 HTML_SKIP_DIRS = {"_static", "_sources", ".doctrees", "_images"}
 

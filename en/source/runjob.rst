@@ -67,7 +67,7 @@ For an "Effective Mass" Job, "Run Job" opens the "Submit Job" card. Click
 .. figure:: images/v70/runjob_dialog_inprocess.png
    :alt: The Submit Job card explains that effective mass runs on the Quloud server in seconds and consumes no points. It has Cancel and Run buttons and no resource settings.
 
-   Submit Job card for an effective mass calculation
+   Submit Job card for a Job that does not use compute nodes (Effective Mass)
 
 .. note::
 
@@ -285,8 +285,9 @@ For instructions on viewing results, see :doc:`visualization`.
    the log and the file list all update. Updates pause while you are viewing
    another browser tab.
 
-   **Job lists on the Project details screen and home screen do not refresh
-   automatically.** Reload the page to see status changes there.
+   **List screens, including the Job lists on the Project details screen
+   and the home screen, do not refresh automatically.** Reload the page to
+   see status changes there.
 
 Select "Log" on the Job details screen to see the calculation log. **During a
 run, the end of the log updates about every 20 seconds while you are viewing
@@ -350,7 +351,7 @@ Point consumption
 
 "Effective Mass" consumes no points. The following rules apply to Jobs that
 use compute nodes, including "Electrostatic Potential". Check your balance
-under "Usage information" in the header or on the "Usage Status" screen.
+under "Usage information" (ⓘ) in the header or on the "Usage Status" screen.
 See :doc:`header`.
 
 ##############################
@@ -385,7 +386,7 @@ Notes
   and edit the copy.
 - **You cannot delete a Job while it is active.** "Delete Job" is hidden for
   "Submitted", "Prepared" and "Running" Jobs. You can delete a Job after it ends.
-- If you select "Output Files" as the source in "Copy Job", wait for the
+- If you select "Output files" as the source in "Copy Job", wait for the
   input files to finish copying before running the new Job. The Job details
   screen shows the copy in progress and disables "Run Job". Large outputs
   can take tens of minutes to copy. Deleting the new Job during the copy

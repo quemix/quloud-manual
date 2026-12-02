@@ -57,8 +57,8 @@ For the calculation log, open "Log" on the Job details screen. See :doc:`runjob`
    **The output file list updates while the Job is running.**
    Keep "Files" open on the Job details screen to refresh the list automatically about every
    20 seconds.
-   Files awaiting transfer appear with the "In progress" label, file name, size and last
-   update time.
+   Each file awaiting transfer shows its name, size and last update time alongside
+   the label "実行中" (running). This label appears in Japanese even in the English interface.
    "Show" and "Download" are unavailable until the file arrives.
    You can open the file once the calculation finishes and it appears as a regular file.
 
@@ -1031,28 +1031,28 @@ The following example shows a file created for a Job with BaTiO3 as its Material
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
 
 The input parameters have the following meanings.
 
@@ -1109,7 +1109,7 @@ The input parameters have the following meanings.
         atom. Their sum must equal the atom's valence electron count. With LSDA-CA, LSDA-PW or
         GGA-PBE in a spin-polarized calculation, these columns set the initial spin of each
         atom, allowing calculations of ferromagnetic or antiferromagnetic states, for example.
-        For valence electron counts, see Tables 1 and 2 in the `OpenMX Ver.3.9 user manual
+        For valence electron counts, see Tables 1 and 2 in the `OpenMX Ver.3.9 user manual (in Japanese)
         <https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf>`__.
 
     -   ``Atoms.UnitVectors.Unit`` sets the units for the lattice vectors. The default is
@@ -1131,7 +1131,7 @@ The input parameters have the following meanings.
     -   ``scf.SpinPolarization`` takes ``ON`` for spin-polarized calculations or ``OFF`` (the
         default) for non-spin-polarized calculations. Use ``OFF`` for LDA in ``scf.XcType``.
         For non-collinear DFT, use ``NC``. See the "Non-collinear DFT" chapter in the `OpenMX
-        Ver.3.9 user manual
+        Ver.3.9 user manual (in Japanese)
         <https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf>`__.
     -   ``scf.ElectronicTemperature`` sets the electronic temperature in K. The default is 300
         K.
@@ -1222,29 +1222,29 @@ The input parameters have the following meanings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
-    ###
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
+    ### 
     ### Opt
     ###
     MD.Type RF
@@ -1315,31 +1315,31 @@ Atomic structure optimization adds the following settings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
     level.of.stdout                   1
     level.of.fileout                  1
-    ###
+    ### 
     ### Lattice Opt
     ###
     MD.Type RFC5
@@ -1421,29 +1421,29 @@ Lattice optimization adds the following settings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
-    ###
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
+    ### 
     ### Band
     ###
     Band.dispersion on
@@ -1533,34 +1533,34 @@ An electronic band structure calculation adds the following settings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
-    ###
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
+    ### 
     ### DOS
     ###
     Dos.fileout on
     Dos.Erange -20 20
-    Dos.Kgrid 4 4 4
+    Dos.Kgrid 4 4 4 
 
 An electronic density of states calculation adds the following settings.
 
@@ -1623,28 +1623,28 @@ An electronic density of states calculation adds the following settings.
      4 O 0.5 0.0 0.06422054 3.0 3.0
      5 O 0.0 0.0 0.54897175 3.0 3.0
     NEB.Atoms.SpeciesAndCoordinates>
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
     MD.Type NEB
     MD.NEB.Number.Images 10
     MD.NEB.Spring.Const 0.1
@@ -1721,28 +1721,28 @@ An NEB energy barrier calculation adds the following settings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
     MD.Type NVT_NH
     MD.maxIter 2000
     MD.TimeStep 1
@@ -1824,28 +1824,28 @@ First-principles MD adds the following settings.
      0.0 0.0 4.10265539
     Atoms.UnitVectors>
 
-    #atomic.orbital Standard
+    #atomic.orbital Standard 
     ###
     ### SCF or Electronic System
     ###
 
-    scf.XcType GGA-PBE
-    scf.SpinPolarization off
-    scf.ElectronicTemperature  300
-    scf.energycutoff 224.94602771541878
-    # scf.Ngrid 36 36 36
-    scf.maxIter 100
-    scf.EigenvalueSolver band
-    scf.Kgrid 4 4 4
-    scf.criterion 1e-10
-    scf.system.charge 0
-    scf.Mixing.Type rmm-diisk
-    scf.Init.Mixing.Weight 0.3
-    scf.Min.Mixing.Weight 0.001
-    scf.Max.Mixing.Weight 0.4
-    scf.Mixing.History 30
-    scf.Mixing.StartPulay 6
-    scf.Electric.Field 0 0 0
+    scf.XcType GGA-PBE 
+    scf.SpinPolarization off 
+    scf.ElectronicTemperature  300 
+    scf.energycutoff 224.94602771541878 
+    # scf.Ngrid 36 36 36 
+    scf.maxIter 100 
+    scf.EigenvalueSolver band 
+    scf.Kgrid 4 4 4 
+    scf.criterion 1e-10 
+    scf.system.charge 0 
+    scf.Mixing.Type rmm-diisk 
+    scf.Init.Mixing.Weight 0.3 
+    scf.Min.Mixing.Weight 0.001 
+    scf.Max.Mixing.Weight 0.4 
+    scf.Mixing.History 30 
+    scf.Mixing.StartPulay 6 
+    scf.Electric.Field 0 0 0 
     HS.fileout  on
 
 An exchange coupling calculation adds the following setting.
@@ -1884,7 +1884,7 @@ The input parameters have the following meanings.
 
 -   ``Flag.PeriodicSum`` sets how the calculation evaluates exchange coupling in bulk systems.
     For the formulas for ``on`` and ``off``, see "Exchange Coupling Parameters" in the `OpenMX
-    Ver.3.9 user manual <https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf>`__.
+    Ver.3.9 user manual (in Japanese) <https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf>`__.
     For clusters, both settings use the same formula.
 -   ``Num.Poles`` sets the number of poles Nₚ in the finite-pole approximation to the Fermi
     function when ``Flag.PeriodicSum`` is ``off``. More poles improve accuracy, but
@@ -2931,7 +2931,8 @@ their fractional occupancies.
 QuloudJob.pot
 ++++++++++++++++++++++++++++++
 
-This file carries the potential from one SCF calculation into the next calculation.
+This file stores the potential from the preceding SCF calculation. To use that potential
+as input for the next calculation, follow these steps.
 
     1. Prepare a dummy ``QuloudJob.pot`` file and run First-Principles SCF.
 
@@ -3182,7 +3183,7 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
     *******************************************************************************
     TITLE     'DOS for SCF-start'
     SYSTEM    System:
-    PACKAGE   SPR-KKR
+    PACKAGE   SPR-KKR   
     FORMAT     9 (18.01.2019)
     *******************************************************************************
     GLOBAL SYSTEM PARAMETER
@@ -3192,13 +3193,13 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
     IREL               3
     NSPIN              1
     *******************************************************************************
-    SCF-INFO
+    SCF-INFO  
     INFO      'SPR-KKR-ASA'
     SCFSTATUS 'CONVERGED '
     FULLPOT   F
     BREITINT  F
     NONMAG    F
-    ORBPOL    NONE
+    ORBPOL    NONE      
     EXTFIELD  F
     BLCOUPL   F
     BEXT        0.00000000000000E+00
@@ -3208,8 +3209,8 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
     IBZINT             2
     NKTAB            552
     TETDEPPOT F
-    XC-POT    VWN
-    SCF-ALG   BROYDEN2
+    XC-POT    VWN       
+    SCF-ALG   BROYDEN2  
     SCF-ITER          19
     SCF-MIX     2.00000000000000E-01
     SCF-TOL     1.00000000000000E-05
@@ -3218,7 +3219,7 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
     EF          7.70078753718801E-01
     VMTZ       -7.41852774518500E-01
     *******************************************************************************
-    LATTICE
+    LATTICE   
     SYSDIM    '3D        '
     SYSTYPE   'BULK                          '
     BRAVAIS            8     tetragonal  primitive      4/mmm  D_4h
@@ -3227,7 +3228,7 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
     A(2)        0.00000000000000E+00  1.00000000000000E+00  0.00000000000000E+00
     A(3)        0.00000000000000E+00  0.00000000000000E+00  1.02813671936708E+00
     *******************************************************************************
-    SITES
+    SITES     
     CARTESIAN T
     BASSCALE    1.00000000000000E+00  1.00000000000000E+00  1.00000000000000E+00
             IQ        QBAS(X)               QBAS(Y)               QBAS(Z)
@@ -3278,7 +3279,7 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
             5   4  0.00000000000000E+00
     *******************************************************************************
     CHARGE MOMENTS
-            IQ      CMNTQ
+            IQ      CMNTQ 
     NLMTOP-CHR         4
             1   1  1.30544191044029E-01
             1   2 -1.43264855429539E-19
@@ -3317,7 +3318,7 @@ Use the contents of ``QuloudJob.pot_new`` from the preceding SCF calculation as 
             4  0.00000000000000E+00  0.00000000000000E+00  0.00000000000000E+00
     *******************************************************************************
     MESH INFORMATION
-    MESH-TYPE EXPONENTIAL
+    MESH-TYPE EXPONENTIAL 
     IM       R(1)                  DX              JRMT       RMT             JRWS       RWS
         1  1.00000000000000E-06  2.11226382337071E-02  710  3.19258073545723E+00  721  4.02606297956194E+00
         2  1.00000000000000E-06  2.04358001179938E-02  709  1.94703198558424E+00  721  2.45534069354115E+00
@@ -3796,37 +3797,37 @@ Monte Carlo (Quloud-Mag)
     2
     16 12
     0 0 0 0
-    0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     0 0 1 0
-    0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     0 0 2 0
-    -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+    -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 
     0 0 3 0
-    0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     1 0 0 0
-    0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 0.00000000 -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     1 0 1 0
-    0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     1 0 2 0
-    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0
+    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0 
     1 0 3 0
-    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.0 0.0
+    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.0 0.0 
     2 0 0 0
-    -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000
+    -0.00000000 -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 
     2 0 1 0
-    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0
+    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.0 0.0 
     2 0 2 0
-    -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.0 0.0
+    -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.0 0.0 
     2 0 3 0
-    -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000
+    -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 
     3 0 0 0
-    -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    -0.00000000 -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     3 0 1 0
-    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.0 0.0
+    0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.0 0.0 
     3 0 2 0
-    -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000
+    -0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 -0.00000000 0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 
     3 0 3 0
-    0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0
+    0.00000000 -0.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.0 0.0 0.0 0.0 0.0 0.0 
     0 1200 100
     10000 10000 1
     0 0.1 1
@@ -3834,7 +3835,7 @@ Monte Carlo (Quloud-Mag)
     0 0 0
     0 0 0
     0
-    1 1
+    1 1 
     0 0 0 0
     0 0 0 0 0 0
 
@@ -3850,7 +3851,7 @@ Line 3 gives the total number of atomic site types.
 
 Line 4 gives the number of species that can occupy site type 1. Starting at line 5, enter one
 row for each species. The example has just one. The first value is ``1`` for magnetic or ``0``
-for nonmagnetic. The middle value gives the magnetic moment in Bohr magnetons (μB), and the
+for nonmagnetic. The middle value gives the magnetic moment in Bohr magnetons (μ\ :sub:`B`), and the
 last value gives the concentration in percent.
 In the example, lines 6–7 describe site type 2, lines 8–9 site type 3 and lines 10–11 site
 type 4.
@@ -3907,7 +3908,7 @@ vector components.
 omp.in
 ++++++++++++++++++++++++++++++
 
-Monte Carlo (Quloud-Mag)、Micro-Magnetic Simulation (Quloud-Mag-LLG)
+Monte Carlo (Quloud-Mag), Micro-Magnetic Simulation (Quloud-Mag-LLG)
 
 ::
 
@@ -4023,7 +4024,7 @@ The "Role" column identifies how each file is used.
 .. note::
 
    Quloud also passes files internally, including ``rsdft.atom``, ``parameters.json`` and
-   ``sysinfo.json``. The tables omit these internal files.
+   ``sysinfo.json``. The tables omit these files because users are not meant to read them.
 
    A dash (``-``) under "Contents" means no description is available.
    Use the file name and role to identify the file.

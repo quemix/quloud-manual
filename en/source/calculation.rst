@@ -100,9 +100,10 @@ to see the remaining groups.
 
 .. note::
 
-   Type a number directly or use the ▲ and ▼ buttons to change it one
-   increment at a time. If a button takes the value outside the allowed
-   range, the field keeps the value and displays an error below it.
+   Type a number directly or use the ▲ and ▼ buttons on the right of the
+   field to change the value one increment at a time. If a button takes
+   the value outside the limits in the "Range / constraints" column, the
+   field keeps the value and displays an error below it.
 
    When you leave a field that uses scientific notation, it displays positive
    values within range to two significant figures. Quloud saves the value you
@@ -167,14 +168,14 @@ inputs you supply when creating a Job.
        and file family (BLPS or HQLPP). If you change an element's core width
        yourself, selecting another file preserves your value.
    * - RadonPy
-     - Select a Material with a SMILES string. The form fills in the SMILES
-       from the Material and does not allow edits. A polymer property Job runs
-       "QM Geometry Optimization & RESP Charges", then "Polymer Equilibration
-       MD", then the property calculation you selected.
+     - RadonPy is available only for Materials with a SMILES string. The form
+       fills in the SMILES from the Material and does not allow edits. A
+       polymer property Job runs "QM Geometry Optimization & RESP Charges",
+       then "Polymer Equilibration MD", then the property calculation you selected.
    * - Psi4
-     - Select a molecular Material. Specify the spin multiplicity, reference,
-       calculation method and basis set. Only certain reference and method
-       combinations are available.
+     - Psi4 is available only for molecular Materials. Specify the spin
+       multiplicity, reference, calculation method and basis set. Only certain
+       reference and method combinations are available.
 
 For RadonPy, see "Select a polymer preset" in :doc:`jobs_and_models_atom`.
 For GROMACS, HybMD and Psi4 restrictions and supported combinations, see

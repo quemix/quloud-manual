@@ -190,6 +190,19 @@ class TestFigureOmissions(RepoTestBase):
 
 
 class TestHtmlLeaks(unittest.TestCase):
+    def test_running_label_is_allowed_as_a_whole_word(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "files.html").write_text('<p>"実行中" (running)</p>', encoding="utf-8")
+            (d / "other.html").write_text("<p>実行中です</p>", encoding="utf-8")
+            self.assertEqual(c.html_leaks(d), [("other.html", ["実行中です"])])
+
+    def test_cjk_punctuation_in_english_text_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "files.html").write_text("<p>Monte Carlo、Micro-Magnetic</p>", encoding="utf-8")
+            self.assertEqual(c.html_leaks(d), [("files.html", ["、"])])
+
     def test_japanese_outside_allowed_words_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)

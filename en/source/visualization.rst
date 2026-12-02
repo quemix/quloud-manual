@@ -270,9 +270,10 @@ Click the three-dot menu (⋮) at the top right of a card.
      - Available only on the final structure card. Save the calculated
        structure as a new Material for further calculations.
    * - "Delete"
-     - Confirm to delete the card. **This also removes its Property registration.**
-       The output files remain available. Click "Parse Results" to recreate
-       the card, then register it again if you want to use it as a Property.
+     - Confirm to delete the card. If the card is registered as a Property,
+       deleting it also removes that registration. The output files remain
+       available. Click "Parse Results" to recreate the card, then register
+       it again if you want to use it as a Property.
 
 ------------------------------
 Notes
