@@ -151,13 +151,13 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
     -	nat：モデルに含まれる原子の総数が表示されます。
     -	ntyp：モデルに含まれる原子の種類の総数が表示されます。
     -	ecutwfc：波動関数のエネルギーカットオフを設定します（単位は Ry）。
-    -	ecutrho：電荷密度とポテンシャルのエネルギーカットオフを設定します（単位は Ry）。デフォルトでは ecutwfc の４倍となっています。
+    -   ecutrho：電荷密度とポテンシャルのエネルギーカットオフ（Ry）です。Quloud の入力欄の 0 は未指定を表します。両方のカットオフが未指定なら、選んだ擬ポテンシャルの推奨値のうち最大の値を使います。ecutwfc だけを指定すると、ecutrho はその 4 倍になります。
     -	ibrav：ブラべ格子の種類を指定します。0 の場合、後述する CELL_PARAMETERS で格子ベクトルを具体的に記述する必要があります。デフォルトでは 0 となっています。
     -	tot_charge：モデル全体の電荷量を設定します。電気的に中性の場合は 0、電子が１つ抜ける場合は +1、電子が１つ追加される場合は -1 とします。デフォルトでは 0 となっています。
     -	occupations：電子の状態数を計算する方法を設定します。デフォルトでは 'smearing' となっています。
     -	smearing：平滑化法の種類を指定します。デフォルトでは 'gauss' となっています。
     -	degauss：ガウシアン平滑化関数の広がりを指定します（単位は Ry）。デフォルトでは 0.01 となっています。
-    -	nspin：スピン軌道相互作用を考慮するかどうか設定します。デフォルトでは 1（考慮しない）となっています。
+    -   nspin：1（既定）はスピン分極なし、2 はコリニアなスピン分極を表します。Quloud でノンコリニア磁性を選ぶと、noncolin と lspinorb がともに .true. になり、スピン軌道相互作用を含めて計算します。
 
 -	&electrons
 
@@ -165,7 +165,7 @@ SCF 計算を行うためのファイルです。例えば Material を BaTiO3 �
     -	conv_thr：SCF 計算で、エネルギー誤差がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 1e-10 Ry となっています。
     -	electron_maxstep：SCF 計算での最大繰り返し回数を設定します。デフォルトでは 100 となっています。
 
--	ATOMIC_SPECIES：元素記号、質量数、擬ポテンシャルファイル名を記載します。
+-   ATOMIC_SPECIES：元素記号、原子量、擬ポテンシャルファイル名を順に記載します。
 
 -	ATOMIC_POSITIONS：原子の位置を記載します。デフォルトでは、格子ベクトルを基準とした相対座標で表示されています。
 
@@ -234,12 +234,12 @@ Atomic Structure Opt. では、以下のように設定が変更・追加され�
 -	&control
 
     -   calculation：計算内容を設定します。デフォルトでは 'relax' となっています。
-    -	etot_conv_thr：（原子構造または格子定数の）最適化計算で、エネルギー値の変動がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 0.00001 Ry となっています。
-    -   forc_conv_thr：最適化計算で、力の値の変動がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 0.0001 Ry/Bohr となっています。
+    -   etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
+    -   forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
 
-    なお、上記２つの条件がともに満たされた場合にのみ、計算は収束したと判定されます。
+    収束にはエネルギーと力の両方の条件を満たす必要があります。
 
-    -   nstep：最適化計算のステップ数を設定します。デフォルトでは 50 となっています。
+    -   nstep：最適化ステップ数の上限です。この例では 50 です。
 
 |
 
@@ -304,19 +304,16 @@ Lattice Opt. では、以下のように設定が変更・追加されていま�
 -	&control
 
     -   calculation：計算内容を設定します。デフォルトでは 'vc-relax' となっています。
-    -	etot_conv_thr：（原子構造または格子定数の）最適化計算で、エネルギー値の変動がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 0.00001 Ry となっています。
-    -   forc_conv_thr：最適化計算で、力の値の変動がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 0.0001 Ry/Bohr となっています。
-
-    なお、上記２つの条件がともに満たされた場合にのみ、計算は収束したと判定されます。
-
-    -   nstep：最適化計算のステップ数を設定します。デフォルトでは 50 となっています。
+    -   etot_conv_thr：連続するステップ間の全エネルギーの変化量に対するしきい値です。この例では 0.00001 Ry です。
+    -   forc_conv_thr：すべての原子で、力の各成分の絶対値がこのしきい値を下回る必要があります。この例では 0.0001 Ry/Bohr です。
+    -   nstep：最適化ステップ数の上限です。この例では 50 です。
 
 -   &cell
 
     -   press：格子定数の最適化計算で、モデルに加わる圧力の目標値を設定します。デフォルトでは 0.0 Kbar となっています。
-    -   press_conv_thr：格子定数の最適化計算で、圧力の値の変動がこの数値より小さくなったら、収束したと判定されます。デフォルトでは 0.5 Kbar となっています。
+    -   press_conv_thr：可変セル緩和（vc-relax）で使う圧力の収束しきい値です。この例では 0.5 kbar です。
 
-        なお、上記２つの条件（etot_conv_thr と forc_conv_thr）も併せて満たされた場合にのみ、計算は収束したと判定されます。
+        収束するには、圧力に加えてエネルギー（etot_conv_thr）と力（forc_conv_thr）の条件も満たす必要があります。
 
 |
 |
@@ -621,9 +618,9 @@ NEB法によるエネルギー障壁計算の入力ファイルです。
 
 -	BEGIN_PATH_INPUT :math:`\sim` END_PATH_INPUT
 
-    -	num_of_images：Initial と Final の構造間に何点構造を配置するか
+    -   num_of_images：初期構造と終期構造を含むイメージの総数です。既定の 5 では、中間イメージは 3 個です。
     -	nstep_path：反復計算回数の上限
-    -	path_thr：収束判定条件（Ry/bohr）
+    -   path_thr：経路に垂直な力のノルムに対する収束しきい値（eV/Å）です。
 
 -	BEGIN_ENGINE_INPUT :math:`\sim` END_ENGINE_INPUT
 
@@ -1016,7 +1013,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1078,7 +1075,7 @@ openmx.in
 
 -	File Name
 
-    -	System.CurrrentDirectory：出力ファイルを置くディレクトリを指定します。デフォルトでは ./ となっています。
+    -	System.CurrentDirectory：出力先のディレクトリを指定します。既定は ./ です。Ver.7.0.3 が生成する入力ファイルでは、このキーワードが System.CurrrentDirectory と誤記されています。
     -	System.Name：出力ファイルのファイル名を指定します。デフォルトでは QuloudJob となっています。
     -	DATA.PATH：VPS および PAO ディレクトリへのパスを指定します。デフォルトでは /usr/local/rsdft/DFT_DATA19 となっています。
 
@@ -1154,7 +1151,7 @@ openmx.in
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1240,7 +1237,7 @@ Atomic Structure Opt. では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1336,7 +1333,7 @@ Lattice Opt. では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1445,7 +1442,7 @@ Electron Band Structure では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1527,7 +1524,7 @@ Electron DOS では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1592,7 +1589,7 @@ Electron DOS では、以下の設定が追加されています。
     scf.Mixing.StartPulay 6 
     scf.Electric.Field 0 0 0 
     MD.Type NEB
-    MD.NEB.Number.Images 10
+    MD.NEB.Number.Images 3
     MD.NEB.Spring.Const 0.1
     MD.maxIter 100
     MD.Opt.criterion 0.01
@@ -1608,7 +1605,7 @@ Energy Barrier (NEB) では、以下の設定が追加されています。
 -   ファイル最下部のパラメータ
 
     -   MD.Type：NEB 計算を行う場合、NEB に設定します。
-    -   MD.NEB.Number.Images：エネルギー経路中のイメージ数を指定します。ただし、２つの終端構造（反応物と生成物）はイメージの数から除きます。デフォルトでは 10 となっています。
+    -   MD.NEB.Number.Images：初期構造と終期構造の間に置く中間イメージの数です。Quloud の既定は両端を含めて 5 個なので、OpenMX の入力には 3 と書き出します。
     -   MD.NEB.Spring.Const：バネ定数を設定します。デフォルトでは 0.1 となっています。
     -   MD.maxIter：エネルギー経路の最適化計算における最大の反復回数を指定します。デフォルトでは 100 となっています。
     -   MD.Opt.criterion：エネルギー経路の最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.01 Hartree/Bohr となっています。
@@ -1625,7 +1622,7 @@ Energy Barrier (NEB) では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1721,7 +1718,7 @@ First-Principles MD では、以下の設定が追加されています。
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -2409,9 +2406,9 @@ QuloudJob.lmp
     -   a = 3.84 Å
     -   b = 3.84 Å
     -   c = 3.84 Å
-    -   α（ab 間の角度）= 60°
-    -   β（bc 間の角度）= 60°
-    -   γ（ca 間の角度）= 60°
+    -   α（b と c の間の角度）= 60°
+    -   β（a と c の間の角度）= 60°
+    -   γ（a と b の間の角度）= 60°
 
 これを入力ファイルで表現すると、次のようになります。
 
@@ -2430,7 +2427,7 @@ QuloudJob.lmp
 
 詳しくは LAMMPS のドキュメント（https://docs.lammps.org/create_box.html）をご参照ください。
 
-「Masses」の項目では、質量数により原子の種類を指定し、それに番号づけを行います。上の例では１番が Ba、２番が Ti、３番が O です。
+「Masses」には、原子タイプの番号とその元素の原子量を記載します。上の例では 1 が Ba、2 が Ti、3 が O です。
 
 「Atoms」の項目では、「Masses」の項目でつけた番号を使って原子の種類を指定し、各原子の座標を入力します。
 
@@ -2468,7 +2465,7 @@ in.QuloudJob
 
 -   units：単位系を指定します。metal の場合、以下の単位系が使用されます。
 
-    -   質量数：g/mol
+    -   モル質量（原子量に対応）：g/mol
     -   距離：Å
     -   時間：ps
     -   エネルギー：eV
@@ -2704,11 +2701,11 @@ On-The-Fly 機械学習、MD 計算、第一原理計算の設定が、この一
   -   kernels
 
     -   name：カーネル関数のタイプを指定します。
-    -   power：NormalizedDotPrduct のべきを指定します。有効な値の範囲は ≦2 です。
+    -   power：NormalizedDotProduct のべきを指定します。有効な値の範囲は ≦2 です。
     -   sigma：variance を指定します。
 
   -   max_iterations：ハイパーパラメータ最適化のための反復計算上限を指定します。
-  -   species：原子の種類を質量数により指定します。
+  -   species：元素を原子番号で指定します。この例では Ba が 56、Ti が 22、O が 8 です。
   -   stress_noise：ストレスを確率分布とするためのばらつきの程度を指定します。
   -   use_mapping：true の場合、LAMMPS 用の coefficients ファイルを出力します。
   -   variance_type：local の場合、誤差評価に local energy variance を用います。
@@ -2730,11 +2727,11 @@ On-The-Fly 機械学習、MD 計算、第一原理計算の設定が、この一
       前の Job の出力をコピーして用意します。DFT 計算には今回の Quantum ESPRESSO の設定が使われます。
   -   number_of_steps：MD の通算ステップ数です。再開時は前の Job が到達したステップ数より大きい値を指定します。
   -   output_name：出力ファイルの名前を指定します。
-  -   std_tolerance_factor：DFT 計算を実行する誤差の閾値を指定します。
+  -   std_tolerance_factor：いずれかの原子で力の予測の不確かさがしきい値を超えると、DFT 計算を呼び出します。この値が負なら、その絶対値がしきい値です。
   -   store_dft_output：DFT 計算のデータを保存するためのパラメータを指定します。
   -   train_hyps：指定した DFT 計算のタイミングでハイパーパラメータの最適化を行います。
-  -   update_style：threshold の場合、全ての原子が誤差の基準を超えたら DFT 計算を実行して更新します。
-  -   update_threshold：update_style=threshold のときの誤差評価基準を指定します。
+  -   update_style：threshold を選ぶと、DFT 計算後に原子ごとの不確かさから、訓練データに加える原子環境を選びます。
+  -   update_threshold：threshold モードで原子環境を追加するためのしきい値です。
   -   wandb_log：ログデータを WandB のリモートサーバーにアップロードすることもできますが、Quloud ではこの機能は利用しません。
   -   write_model：ログおよびファイルの出力量を指定します。推奨値は 4 です。
 
@@ -3761,7 +3758,7 @@ Monte Carlo (Quloud-Mag)
 
 入力ファイルの詳細は以下の通りです。
 
-１行目では、ユニットセルのサイズと形状を指定します。ます格子ベクトルの長さ（Å）を記入し、次にベクトル間の角度（°）を記入します。
+１行目では、ユニットセルのサイズと形状を指定します。まず格子ベクトルの長さ（Å）を記入し、次にベクトル間の角度（°）を記入します。
 
 ２行目では、シミュレーションのモデルのサイズを指定します。例えば 2 2 2 と記すと、１行目で指定したユニットセルが x, y, z 各方向に２個ずつ配置され、モデルのサイズは８倍になります。デフォルトでは 10 10 10 となっています。
 

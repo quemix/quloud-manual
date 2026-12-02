@@ -48,7 +48,7 @@
     -   Changed the exchange-correlation options to make "Hybrid (HSE06)" available again after it was unavailable in Ver.7.0.0. See the Specifications chapter for supported workflows and conditions. Also fixed an issue where selecting GGA-PBEsol ran the calculation with GGA-PBE.
     -   Changed the result code and message on the Job details screen to identify a failure to converge in NEB, the phonon step of Phonon Band Dispersion or Phonon DOS, and X-ray Absorption Spectrum (XSpectra). Previously, the results reported an abnormal termination without a reason. The Job status stays "Failed".
     -   Fixed an issue where Phonon Band Dispersion and Phonon DOS results omitted the time for step 4 (matdyn), and Density of States results omitted the time for the DOS step.
-    -   Fixed an issue where you could select a different Material with the same atomic positions as the initial structure and create a NEB Job. The Job then failed when run. The form now shows an error when you create the Job or save changes in "Edit Job".
+    -   The NEB form now checks the final structure when you create a Job or save changes in "Edit Job". If the final Material has the same atomic positions as the initial structure, the form reports an error. Previously, you could save a different Material with identical positions as the final structure, and the Job would fail at run time.
     -   Fixed an issue where creating a Quantum ESPRESSO Job failed without explanation if the structure file could not be read as a crystal, for example for a molecular Material. The form now explains why creation failed.
 
     |

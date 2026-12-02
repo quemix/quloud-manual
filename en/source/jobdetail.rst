@@ -184,7 +184,7 @@ Open "File" to view or download files for this Material or one of its Jobs.
 - Under "Select Job", choose ``initial`` for the Material's own files, or
   select a Job to see its files.
 - For a Job, switch between "Input Files" and "Output Files".
-- Click "Show" to preview a text file. For output text larger than 2 MB, the
+- Click the icon in the "Show" column to preview a text file. For output text larger than 2 MB, the
   preview shows only the beginning and end. Click "Download" to save one
   file or "Batch Download" to save a ZIP archive in your browser.
 

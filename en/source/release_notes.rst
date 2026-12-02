@@ -17,5 +17,4 @@ Release notes
 
 .. include:: _generated/release_notes_v70.rst
 
-For release notes for Ver.6.1.2 and earlier, see the
-`Japanese edition <../../source/release_notes.html>`_.
+See the `Japanese edition <../../source/release_notes.html>`_ for release notes through Ver.6.1.2.

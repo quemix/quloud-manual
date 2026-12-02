@@ -150,8 +150,9 @@ The input parameters have the following meanings.
     -   ``nat`` gives the total number of atoms in the model.
     -   ``ntyp`` gives the number of distinct atomic species in the model.
     -   ``ecutwfc`` sets the wavefunction energy cutoff in Ry.
-    -   ``ecutrho`` sets the energy cutoff for charge density and potential in Ry. The default
-        is four times ``ecutwfc``.
+    -   ``ecutrho`` sets the cutoff for charge density and potential in Ry. In the Quloud form, zero means unspecified.
+        If you leave both cutoffs unspecified, Quloud uses the highest recommended value among the selected pseudopotentials.
+        If you specify only ``ecutwfc``, Quloud sets ``ecutrho`` to four times that value.
     -   ``ibrav`` specifies the Bravais lattice. With the default value of ``0``, specify the
         lattice vectors explicitly in ``CELL_PARAMETERS``.
     -   ``tot_charge`` sets the total charge. Use ``0`` for a neutral model (the default),
@@ -160,8 +161,8 @@ The input parameters have the following meanings.
         ``'smearing'``.
     -   ``smearing`` specifies the smearing method. The default is ``'gauss'``.
     -   ``degauss`` sets the Gaussian smearing width in Ry. The default is ``0.01``.
-    -   ``nspin`` specifies whether to include spin-orbit coupling. The default is ``1``
-        (off).
+    -   For ``nspin``, ``1`` (the default) means no spin polarization and ``2`` means collinear spin polarization.
+        For noncollinear magnetism, Quloud sets both ``noncolin`` and ``lspinorb`` to true to include spin-orbit coupling.
 
 -   ``&electrons``
 
@@ -172,7 +173,7 @@ The input parameters have the following meanings.
     -   ``electron_maxstep`` sets the maximum number of SCF iterations. The default is
         ``100``.
 
--   ``ATOMIC_SPECIES`` lists the element symbol, mass number and pseudopotential file name.
+-   ``ATOMIC_SPECIES`` lists the element symbol, atomic weight and pseudopotential file name.
 
 -   ``ATOMIC_POSITIONS`` lists the atomic positions. By default, the coordinates are relative
     to the lattice vectors.
@@ -244,14 +245,12 @@ Atomic structure optimization changes or adds the following settings.
 -   ``&control``
 
     -   ``calculation`` sets the calculation type. The default is ``'relax'``.
-    -   ``etot_conv_thr`` sets the energy-change threshold for geometry or lattice
-        optimization. The default is 0.00001 Ry.
-    -   ``forc_conv_thr`` sets the force-change threshold for optimization. The default is
-        0.0001 Ry/Bohr.
+    -   ``etot_conv_thr`` sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.
+    -   ``forc_conv_thr`` sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.
 
-    The calculation converges only when both changes fall below their respective thresholds.
+    Convergence requires both the energy and force criteria to be met.
 
-    -   ``nstep`` sets the number of optimization steps. The default is ``50``.
+    -   ``nstep`` limits the number of optimization steps. This example uses ``50``.
 
 
 **Lattice Opt.**
@@ -315,21 +314,15 @@ Lattice optimization changes or adds the following settings.
 -   ``&control``
 
     -   ``calculation`` sets the calculation type. The default is ``'vc-relax'``.
-    -   ``etot_conv_thr`` sets the energy-change threshold for geometry or lattice
-        optimization. The default is 0.00001 Ry.
-    -   ``forc_conv_thr`` sets the force-change threshold for optimization. The default is
-        0.0001 Ry/Bohr.
-
-    The calculation converges only when both changes fall below their respective thresholds.
-
-    -   ``nstep`` sets the number of optimization steps. The default is ``50``.
+    -   ``etot_conv_thr`` sets the threshold for the change in total energy between consecutive steps. This example uses 0.00001 Ry.
+    -   ``forc_conv_thr`` sets the force threshold. Every force component on every atom must be smaller in magnitude than this value. This example uses 0.0001 Ry/Bohr.
+    -   ``nstep`` limits the number of optimization steps. This example uses ``50``.
 
 -   ``&cell``
 
     -   ``press`` sets the target pressure on the model during lattice optimization. The
         default is 0.0 kbar.
-    -   ``press_conv_thr`` sets the pressure-change threshold for convergence during lattice
-        optimization. The default is 0.5 kbar.
+    -   ``press_conv_thr`` sets the pressure threshold for variable-cell relaxation (``vc-relax``). This example uses 0.5 kbar.
 
         Convergence also requires both the ``etot_conv_thr`` and ``forc_conv_thr`` criteria to
         be met.
@@ -639,10 +632,10 @@ The main input parameters are listed below.
 
 -   BEGIN_PATH_INPUT :math:`\sim` END_PATH_INPUT
 
-    -   ``num_of_images`` sets how many images to place between the initial and final
-        structures.
+    -   ``num_of_images`` counts all images, including the initial and final structures.
+        The default of five gives three intermediate images.
     -   ``nstep_path`` sets the maximum number of iterations.
-    -   ``path_thr`` sets the convergence threshold in Ry/bohr.
+    -   ``path_thr`` sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å.
 
 -   BEGIN_ENGINE_INPUT :math:`\sim` END_ENGINE_INPUT
 
@@ -996,7 +989,7 @@ The following example shows a file created for a Job with BaTiO3 as its Material
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1058,7 +1051,7 @@ The input parameters have the following meanings.
 
 -   File Name
 
-    -   ``System.CurrrentDirectory`` specifies the output directory. The default is ``./``.
+    -   ``System.CurrentDirectory`` specifies the output directory. The default is ``./``. Input files generated by Quloud Ver.7.0.3 misspell this keyword as ``System.CurrrentDirectory``.
     -   ``System.Name`` specifies the output file name. The default is ``QuloudJob``.
     -   ``DATA.PATH`` specifies the path to the VPS and PAO directories. The default is
         ``/usr/local/rsdft/DFT_DATA19``.
@@ -1187,7 +1180,7 @@ The input parameters have the following meanings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1280,7 +1273,7 @@ Atomic structure optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1386,7 +1379,7 @@ Lattice optimization adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1498,7 +1491,7 @@ An electronic band structure calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1581,7 +1574,7 @@ An electronic density of states calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1646,7 +1639,7 @@ An electronic density of states calculation adds the following settings.
     scf.Mixing.StartPulay 6 
     scf.Electric.Field 0 0 0 
     MD.Type NEB
-    MD.NEB.Number.Images 10
+    MD.NEB.Number.Images 3
     MD.NEB.Spring.Const 0.1
     MD.maxIter 100
     MD.Opt.criterion 0.01
@@ -1664,8 +1657,8 @@ An NEB energy barrier calculation adds the following settings.
 -   Parameters at the end of the file
 
     -   ``MD.Type`` must be ``NEB`` for an NEB calculation.
-    -   ``MD.NEB.Number.Images`` sets the number of images along the energy path, excluding
-        the two endpoint structures (reactant and product). The default is ``10``.
+    -   ``MD.NEB.Number.Images`` counts only the intermediate images. Quloud's default of five images includes both
+        endpoints, so Quloud writes ``3`` to the OpenMX input file.
     -   ``MD.NEB.Spring.Const`` sets the spring constant. The default is ``0.1``.
     -   ``MD.maxIter`` sets the maximum number of energy path optimization iterations. The
         default is ``100``.
@@ -1686,7 +1679,7 @@ An NEB energy barrier calculation adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -1789,7 +1782,7 @@ First-principles MD adds the following settings.
     #    File Name
     #
 
-    System.CurrrentDirectory ./
+    System.CurrentDirectory ./
     System.Name QuloudJob
     DATA.PATH /usr/local/rsdft/DFT_DATA19
 
@@ -2447,9 +2440,9 @@ primitive cell of diamond-structure Si requires a tilted box. Its dimensions are
     -   a = 3.84 Å
     -   b = 3.84 Å
     -   c = 3.84 Å
-    -   α (angle between a and b) = 60°
-    -   β (angle between b and c) = 60°
-    -   γ (angle between c and a) = 60°
+    -   α (angle between b and c) = 60°
+    -   β (angle between a and c) = 60°
+    -   γ (angle between a and b) = 60°
 
 The input file expresses this cell as follows.
 
@@ -2469,8 +2462,7 @@ The box dimensions and tilt factors satisfy the following relations.
 For details, see the `LAMMPS documentation for create_box
 <https://docs.lammps.org/create_box.html>`__.
 
-The ``Masses`` section identifies the atomic species by mass number and assigns each a type
-number. In the example, 1 is Ba, 2 is Ti and 3 is O.
+The ``Masses`` section lists each atom type number and the corresponding atomic weight. In the example, 1 is Ba, 2 is Ti and 3 is O.
 
 The ``Atoms`` section uses the type numbers from ``Masses`` and gives the coordinates of each
 atom.
@@ -2507,7 +2499,7 @@ The input parameters have the following meanings.
 
 -   ``units`` selects the unit system. The ``metal`` setting uses the following units.
 
-    -   Mass number in g/mol
+    -   Molar mass in g/mol (numerically equal to the atomic weight)
     -   Distance in Å
     -   Time in ps
     -   Energy in eV
@@ -2761,7 +2753,7 @@ The input parameters have the following meanings.
         -   ``sigma`` sets the variance.
 
     -   ``max_iterations`` sets the maximum number of hyperparameter optimization iterations.
-    -   ``species`` specifies the atomic species by mass number.
+    -   ``species`` lists atomic numbers. In this example, Ba is 56, Ti is 22 and O is 8.
     -   ``stress_noise`` sets the noise level for the probability distribution of stress.
     -   ``use_mapping`` writes a coefficients file for LAMMPS when set to ``true``.
     -   ``variance_type`` uses the local energy variance to estimate error when set to
@@ -2790,13 +2782,12 @@ The input parameters have the following meanings.
     -   ``number_of_steps`` sets the cumulative MD step count. For a restart, enter a value
         greater than the step reached by the previous Job.
     -   ``output_name`` sets the output file name.
-    -   ``std_tolerance_factor`` sets the error threshold that triggers a DFT calculation.
+    -   ``std_tolerance_factor`` determines when FLARE calls DFT. A call is triggered if the force uncertainty for any atom exceeds the threshold. A negative value sets the threshold to its absolute value.
     -   ``store_dft_output`` specifies the parameters for saving DFT output.
     -   ``train_hyps`` schedules hyperparameter optimization at the specified DFT
         calculations.
-    -   ``update_style`` with the value ``threshold`` runs DFT and updates the model when all
-        atoms exceed the error criterion.
-    -   ``update_threshold`` sets the error criterion for ``update_style=threshold``.
+    -   With ``update_style`` set to ``threshold``, FLARE uses each atom's uncertainty to select atomic environments for training after a DFT calculation.
+    -   ``update_threshold`` sets the uncertainty threshold for adding an atomic environment to the training set in this mode.
     -   ``wandb_log`` can upload log data to a remote WandB server. Quloud does not use this
         feature.
     -   ``write_model`` controls the amount written to logs and files. The recommended value

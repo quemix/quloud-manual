@@ -29,8 +29,8 @@ Mass" card appears automatically when the calculation succeeds.
 Prerequisites
 ------------------------------
 
-- The Job must have the status "Succeeded". For other statuses, "Results"
-  explains why cards cannot be created. See :doc:`runjob`.
+To create result cards, the Job must have the status "Succeeded". The table shows what appears
+under "Results" for other statuses. See :doc:`runjob`.
 
 .. list-table::
    :header-rows: 1
@@ -46,6 +46,10 @@ Prerequisites
      - The job was cancelled.
    * - Failed
      - The job failed.
+   * - Timeout
+     - No status message appears.
+
+While a cancellation request is pending, "Results" shows no separate cancellation-in-progress message.
 
 ------------------------------
 Procedure
@@ -84,8 +88,7 @@ Their tabs display "There are no results for this step."
 ##############################
 
 At the bottom of a card, ``source`` identifies the file the values came from.
-The ``parsed`` timestamp shows when Quloud parsed the file. Use it to tell
-whether the values have been recalculated.
+The ``parsed`` timestamp shows when Quloud last parsed the output. Parsing the same output again updates this timestamp.
 
 ------------------------------
 Types of result cards

@@ -89,7 +89,7 @@
 
 -   Quantum ESPRESSO
 
-    -   Added the "Effective Mass" workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. It runs on the Quloud server and typically takes seconds, sometimes more than ten. It uses no compute node and consumes no points.
+    -   Added the "Effective Mass" workflow. Select a successful Electronic Band Structure Job for the same Material to calculate the effective mass at the band edges. The result card shows a table and an overlay on the band plot. The calculation usually takes a few seconds to just over ten seconds on the Quloud server. It uses no compute node and consumes no points.
     -   Added the "Electrostatic Potential" workflow. Select a successful Single-Point SCF, Geometry Optimization or Lattice Optimization Job for the same Material. The calculation outputs the sum of the local ionic and Hartree potentials. The result card plots averages over planes perpendicular to each lattice axis. The three-dimensional values are available in a cube file.
     -   Fixed an issue where "Input" on the Job details screen showed the default NSCF k-grid for Jobs such as DOS and PDOS using "Hybrid (HSE06)". These calculations used the SCF k-grid.
     -   Fixed an issue where Electronic Band Structure results had no band plot if the input specified tot\_magnetization or if SCF used fixed occupations without smearing.
@@ -132,7 +132,7 @@
 
 -   HybMD
 
-    -   Changed the default core width from 1.88973 bohr (1 Å) for all elements to the recommended value for each element and pseudopotential family (BLPS or HQLPP). Selecting a pseudopotential file sets the default for that family. The old default could assign Bader charges to the wrong elements and produce incorrect force corrections in calculations with an electric field.
+    -   Changed the default "Core Width" from 1.88973 bohr (1 Å) for all elements to the recommended value for each element and pseudopotential family (BLPS or HQLPP). When you select a pseudopotential file, the form uses the recommendation for that family unless you have entered your own value. The old default could assign Bader charges to the wrong elements and produce incorrect force corrections in calculations with an electric field.
     -   Fixed an issue where "Continue Job" carried over atom positions but restarted the calculation with the original Job's initial velocities. A continuation now also adds one to the original random seed unless it is zero or blank.
 
     |

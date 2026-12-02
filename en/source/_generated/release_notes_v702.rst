@@ -84,7 +84,7 @@
 
 -   RadonPy
 
-    -   Added the option to select the "Solubility Parameter" workflow for up to 31 polymer chains.
+    -   The "Solubility Parameter" workflow is now available for systems with up to 31 polymer chains.
     -   Fixed an issue where the Polymer Equilibration MD result card could show only the density or no values at all.
     -   Fixed an issue where the property calculation in step 3 could fail immediately in the CPU category for Jobs with a large target atom count and many polymer chains.
     -   Fixed an issue where a glass transition temperature calculation could report a value outside the cooling range. It now reports that the temperature could not be determined in that case. Also fixed an error that could occur during analysis after the calculation finished.

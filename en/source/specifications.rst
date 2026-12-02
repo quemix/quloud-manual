@@ -17,7 +17,7 @@ Workflows available under "Create Job"
 ---------------------------------------
 
 In "Create Job", choose one item from "ENGINES" and one from "WORKFLOWS".
-The table lists the 48 available combinations. "Steps run" shows the
+The table lists the available combinations. "Steps run" shows the
 calculations in the order they run for each combination.
 
 .. include:: _generated/calc_list.rst
@@ -30,10 +30,10 @@ Notes
 General notes on running Jobs
 ################################
 
-If AWS runs out of compute resources, a Job may stay in the "Prepared" status
-for several hours after you click "Run".
+A Job with the status "Prepared" is waiting to resume after a compute node failure. After three node failures,
+or if the Job has not resumed 30 minutes after the last failure, Quloud stops it and sets its status to "Failed". See :doc:`runjob`.
 
-**A Job may show "Succeeded" even if the calculation failed.**
+A Job may show "Succeeded" even if the calculation failed.
 
 ###################
 Changes in Ver.7.0
@@ -154,8 +154,7 @@ of memory. Increase the thread count and run the calculation again. More
 threads can also increase calculation time. **Too many threads can cause an
 error, so choose a count appropriate for your calculation.**
 
-**When running a Job by uploading the input files directly, you cannot
-upload the initial spin file** ``fort.980``.
+When creating an RSDFT Job from input files, you can upload the initial spin file ``fort.980`` along with ``rsdft.in`` and ``rsdft.atom``.
 
 +++++++++++++++
 Notes on LAMMPS
@@ -255,8 +254,7 @@ with few molecules. In "Add Cell", you can set the padding around the
 molecule. The default is 35 Å. Materials created with "Add Cell" before
 Ver.7.0.2 have 10 Å of padding and may have a cell that is too small.
 
-If the structure contains an unsupported element, the error appears when
-you run the Job, after Job creation.
+If the structure contains an unsupported element, GROMACS reports the error when you run the Job.
 
 Automatic topology generation can take up to about 10 minutes per molecular
 species. Wait for it to finish even if you see no progress indicator.
@@ -295,8 +293,7 @@ Notes on ASE
 **If you select fairchem as the machine-learning potential provider, use
 more than one MPI process. The default of one MPI process gives an error.**
 
-**For Energy Barrier (NEB), the cell data for the initial and final
-structures must match exactly or the calculation fails.**
+**For "NEB (Nudged Elastic Band)", choose initial and final structures with matching lattice vectors in the periodic directions.**
 
 ++++++++++++++
 Notes on FLARE
@@ -315,8 +312,7 @@ disabled. The calculation uses the values from the previous Job's checkpoint.
 Specify the Quantum ESPRESSO settings for the reference calculation in the
 new Job.
 
-**On-the-fly MD ignores the per-atom initial spins and constraints you set
-under "spin" and "constraints" in the site property settings.**
+**Per-atom constraints and initial spin are unavailable for "On-the-fly Machine-Learning Potential Generation".**
 
 ++++++++++++++
 Notes on HybMD

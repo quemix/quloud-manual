@@ -24,7 +24,7 @@ and consumes no points.
 
    In Ver.6.1.2, you entered the MPI process count, thread count, node count
    and time limit as numbers. In Ver.7.0, select a configuration from the
-   cards or tables. The dialog displays the hourly point rate and the estimated
+   cards or tables. The dialog displays the point rate and the estimated
    points for your time limit. To enter values directly, click "Open Advanced Settings".
 
 ------------------------------
@@ -212,12 +212,12 @@ To enter the MPI process count, thread count and memory directly, click
 "Open Advanced Settings" at the top right of the dialog.
 
 .. figure:: images/v70/runjob_dialog_advanced.png
-   :alt: Computer Setting & Run shows a CPU badge and a link back to simple settings. The parallelism limit is MPI × Threads = 64. The form lists MPI, threads, nodes, required vCPUs, memory and a time limit set to 60 minutes (3600 seconds). Nodes and required vCPUs are read-only.
+   :alt: A CPU badge appears beside Computer Setting & Run. MPI × Threads is limited to 64. Nodes and Required VCPUs are read-only. Memory is in GiB. The time limit is set to 60 minutes in Minute-based mode, with a maximum of 4315 minutes and an Hour-based option.
 
    Advanced compute resource settings
 
 - The form starts with values from the category you just selected. The
-  badge identifies the category.
+  badge beside the title identifies the category.
 - Quloud calculates "Required VCPUs" from the MPI process count, threads
   and memory. You cannot enter it directly.
 - Set the time limit in hours or minutes. The maxima are the same as in
@@ -272,7 +272,7 @@ the compute server and retrieval of results, so the two times differ.
 Select "Compute" in the left menu to see the resources used for the Job.
 
 .. figure:: images/v70/runjob_compute_resource.png
-   :alt: The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours (86400 seconds). The Log section appears below.
+   :alt: The Compute card shows Small Test, CPU type graviton, one node, four MPI processes, one OpenMP thread, 8 GB of memory and a time limit of 24 hours. The Log section appears below.
 
    Compute resources used for the Job
 

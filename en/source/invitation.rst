@@ -36,7 +36,14 @@ delete users.
    * - "Edit User"
      - Change the user's role to Owner or Member.
    * - "Delete User"
-     - Delete the user. You cannot delete yourself or another Owner.
+     - Choose whether to transfer the user's data. You cannot delete yourself or another Owner.
+
+To keep the data, select another user to take over the Projects, Materials and Jobs.
+
+.. warning::
+
+   If you delete a user without transferring their data, any Collabo Project they created is deleted for all participants.
+   The calculation data is deleted. The Owner keeps only the Job records needed for the point history. This action is permanent.
 
 When you first sign in to a new tenant, you are its only user. See
 :doc:`signup` and :doc:`signin` for those first steps.

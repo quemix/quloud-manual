@@ -253,7 +253,7 @@ headings, "Physical Model", "Experimental Parameters" and "Instrument Parameters
 
    Two parameters in the tables have dedicated editors.
 
-   - "Temperature Schedule" appears for LAMMPS molecular dynamics with the
+   - **"Temperature Schedule"** appears for LAMMPS molecular dynamics with the
      "NVT (canonical)" or "NPT (isothermal-isobaric)" ensemble. In each row,
      set the temperature, pressure (NPT only) and number of steps. Click
      "Add row" to add a row or use the button on the right to remove one.
@@ -262,7 +262,7 @@ headings, "Physical Model", "Experimental Parameters" and "Instrument Parameters
      row sets the number of steps over which the system moves to the values
      in the next row. With "NVE (microcanonical)", the schedule is hidden.
      Enter one temperature and one step count as before.
-   - "Site Occupancy" appears for SPRKKR single-point SCF. For each atomic
+   - **"Site Occupancy"** appears for SPRKKR single-point SCF. For each atomic
      site, edit the elements and their occupancies in the table. Open the
      periodic table with the button at the top right to add elements. You
      can also remove elements you have added. **Occupancies at each site

@@ -53,8 +53,7 @@ See :doc:`jobdetail`.
 2. Edit the structure
 ##############################
 
-The controls depend on the structure you opened, what you have added and
-whether you opened the Modeler from a Material or a Job form.
+The structure controls depend on the structure you opened and what you have added.
 
 .. list-table::
    :header-rows: 1
@@ -68,10 +67,6 @@ whether you opened the Modeler from a Material or a Job form.
      - Repeat the unit cell along a, b and c. After you edit the atoms or cell, the edited structure becomes the new unit cell.
    * - "Atomic Coordinates"
      - Edit each atom's coordinates numerically.
-   * - "spin"
-     - Set the initial spin by element or by atom when preparing Job inputs.
-   * - "constraints"
-     - When preparing Job inputs, choose the directions (x, y or z) in which to hold atoms fixed. Set constraints by element or by atom.
    * - "Cell Transform"
      - Switch between the primitive and conventional cells.
    * - "Relative atomic position"
@@ -170,6 +165,10 @@ Click the save icon at the left end of the right panel's toolbar to open
    * - "Overwrite"
      - Leave this box clear to create a new Material. **Selecting it replaces the original Material when you save.**
 
+"Overwrite" is disabled if a Job uses the original Material, if the edit history contains a change to the structure,
+or if you opened an interface structure. The checkbox is hidden in the add-molecule and add-cell modes
+and when there is no original Material to overwrite.
+
 Click "Save", then "OK" to confirm. **The Modeler tab closes, and the
 original tab opens the details of the saved Material.** If Quloud cannot
 convert the structure to a file during an overwrite, it displays an error
@@ -192,8 +191,8 @@ click "Set Constraints and Initial Spin". See :doc:`calculation`.
 
    Per-element and per-atom settings for a Job
 
-- This mode shows "spin", "constraints" or both, depending on the Job.
-  The atomic structure is read-only.
+- Only the Job input form opens the "spin" and "constraints" panels. Depending on the Job, you can set one or both.
+  Enter the initial spin or choose which directions (x, y or z) to hold fixed, by element or by atom. The structure is read-only.
 - Click the save icon ("Save & Back") to return the settings to the Job
   form. **The settings become inputs for this Job. Saving here does not
   create a Material.**

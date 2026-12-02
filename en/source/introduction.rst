@@ -4,7 +4,7 @@ Introduction
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.1 (checked on October 6, 2026).
+   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
 
 Use Quloud in your browser to run materials simulations, including first-principles
 and molecular dynamics calculations, and to store and compare results. Register
@@ -117,7 +117,7 @@ The table lists the calculation capabilities that each engine supports.
 
 When you create a calculation Job, the fields are labeled "Engine" and
 "Workflow". **Only combinations with a predefined workflow are available.**
-See :doc:`specifications` for the list.
+See the table in :doc:`specifications` for the available combinations.
 
 A workflow can run several steps in one Job. For example, the Quantum ESPRESSO
 "Electronic Band Structure" workflow runs "Single-Point SCF", then

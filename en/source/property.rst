@@ -18,7 +18,7 @@ compare results from different Jobs on the same Material details screen.
 - Find the original result card on the details screen of the Job that
   produced it. See :doc:`visualization`.
 - Save the card as a Property to display it in the Material's "Property" pane.
-- Choose a group for each Property. The group name becomes a heading above
+- Choose a **group** for each Property. The group name becomes a heading above
   its cards.
 
 .. note::

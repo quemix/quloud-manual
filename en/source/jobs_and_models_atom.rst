@@ -246,7 +246,8 @@ The Job starts with the status "Registered". To run it, see :doc:`runjob`.
 Notes
 ------------------------------
 
-- **A Material belongs to one Project at a time.** To use it in another Project,
-  choose "Move to another Project" on the Material details screen. See :doc:`jobdetail`.
-- If any Jobs use the Material, check the deletion conditions in :doc:`jobdetail`.
+- A Material can be linked to more than one Project. On the Material details screen,
+  "Move to another Project" replaces the link to the source Project with a link to the destination. See :doc:`jobdetail`.
+- If Jobs use the Material, review the list in the deletion dialog and confirm that you want to delete those Jobs too.
+  If any of those Jobs is outside all the Projects you belong to, you cannot delete the Material. See :doc:`jobdetail`.
 - If Materials Project or PubChem does not respond to a search, try again later.
