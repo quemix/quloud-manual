@@ -1,7 +1,10 @@
 """tools/check_en.py のテスト。"""
+import csv
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
@@ -111,6 +114,7 @@ class RepoTestBase(unittest.TestCase):
             mock.patch.object(c, "JA_DIR", root / "source"),
             mock.patch.object(c, "EN_DIR", root / "en" / "source"),
             mock.patch.object(c, "SYNC_CSV", root / "meta" / "en_sync.csv"),
+            mock.patch.object(c, "OMISSIONS_CSV", root / "meta" / "omissions.csv"),
         ]
         for p in self._patches:
             p.start()
@@ -143,6 +147,46 @@ class TestCheckAndMark(RepoTestBase):
         c.mark(["index", "calculation"])
         (self.root / "en" / "index.rst").write_text("Index\n=====\n", encoding="utf-8")
         self.assertEqual(c.check(), 1)
+
+
+class TestFigureOmissions(RepoTestBase):
+    def write_omissions(self, *figures):
+        with c.OMISSIONS_CSV.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["章", "画像", "理由"])
+            writer.writerows(("calculation", figure, "本文で説明する") for figure in figures)
+
+    def add_japanese_figures(self, *figures):
+        with (c.JA_DIR / "calculation.rst").open("a", encoding="utf-8") as f:
+            for figure in figures:
+                f.write(f"\n.. figure:: images/v70/{figure}\n")
+
+    def test_declared_omissions_pass_after_mark(self):
+        self.add_japanese_figures("detail.png", "example.png")
+        self.write_omissions("detail.png", "example.png")
+        self.assertEqual(c.mark(["index", "calculation"]), 0)
+        self.assertEqual(c.check(), 0)
+
+    def test_undeclared_omission_fails(self):
+        self.add_japanese_figures("detail.png")
+        c.mark(["index", "calculation"])
+        self.assertEqual(c.check(), 1)
+
+    def test_omitted_figure_still_in_english_is_reported(self):
+        self.write_omissions("calculation_a.png")
+        c.mark(["index", "calculation"])
+        with redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(c.check(), 1)
+        self.assertIn("calculation: 英語版で外すと台帳にある図が残っている: ['calculation_a.png']",
+                      errors.getvalue())
+
+    def test_omitted_figure_missing_from_japanese_is_reported(self):
+        self.write_omissions("unknown.png")
+        c.mark(["index", "calculation"])
+        with redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(c.check(), 1)
+        self.assertIn("calculation: 英語版で外すと台帳にある図が日本語版に無い: ['unknown.png']",
+                      errors.getvalue())
 
 
 class TestHtmlLeaks(unittest.TestCase):

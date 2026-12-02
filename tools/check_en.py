@@ -8,7 +8,8 @@
 
 台帳は meta/en_sync.csv。章ごとに「訳した時点の日本語版の原稿の sha256」を持つ。
 日本語版の章を直すとハッシュが変わり、check がその章を古いと報告する。
-構造（節の階層・図・include・:ref: ラベル・冒頭の版数と確認日）は台帳を使わず毎回突き合わせる。
+構造（節の階層・図・include・:ref: ラベル・冒頭の版数と確認日）は毎回突き合わせる。
+英語版で省く図は章ごとに台帳で指定する。
 文の中身の食い違いは構造からは分からないので、ハッシュで拾う。
 章の名前は index.rst の toctree の名前（例 calculation）。index.rst 自体は「index」。
 """
@@ -31,6 +32,7 @@ EN_INDEX = REPO / "en" / "index.rst"
 JA_DIR = REPO / "source"
 EN_DIR = REPO / "en" / "source"
 SYNC_CSV = REPO / "meta" / "en_sync.csv"
+OMISSIONS_CSV = REPO / "meta" / "en_figure_omissions.csv"
 HTML_DIR = REPO / "_build" / "html" / "en"
 
 SYNC_FIELDS = ["章", "日本語版のsha256", "訳した日", "備考"]
@@ -133,6 +135,15 @@ def _read_sync() -> dict[str, dict[str, str]]:
         return {row["章"]: row for row in csv.DictReader(f)}
 
 
+def load_omissions() -> dict[str, set[str]]:
+    omissions: dict[str, set[str]] = {}
+    if OMISSIONS_CSV.exists():
+        with OMISSIONS_CSV.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                omissions.setdefault(row["章"], set()).add(row["画像"])
+    return omissions
+
+
 def _write_sync(rows: dict[str, dict[str, str]]) -> None:
     order = {name: i for i, name in enumerate(_chapters())}
     SYNC_CSV.parent.mkdir(parents=True, exist_ok=True)
@@ -158,14 +169,23 @@ def check(only: list[str] | None = None) -> int:
         names = [n for n in names if n in only]
 
     sync = _read_sync()
+    omissions = load_omissions()
     for chapter in names:
         if chapter != INDEX:
+            ja_s = structure(_ja_path(chapter).read_text(encoding="utf-8"), "ja")
+            omitted = omissions.get(chapter, set())
+            missing = sorted(omitted.difference(ja_s.figures))
+            if missing:
+                problems.append(f"{chapter}: 英語版で外すと台帳にある図が日本語版に無い: {missing}")
             en = _en_path(chapter)
             if not en.exists():
                 problems.append(f"{chapter}: 英語版の原稿が無い（{en.relative_to(REPO) if en.is_relative_to(REPO) else en}）")
                 continue
-            ja_s = structure(_ja_path(chapter).read_text(encoding="utf-8"), "ja")
             en_s = structure(en.read_text(encoding="utf-8"), "en")
+            remaining = sorted(omitted.intersection(en_s.figures))
+            if remaining:
+                problems.append(f"{chapter}: 英語版で外すと台帳にある図が残っている: {remaining}")
+            ja_s.figures = [figure for figure in ja_s.figures if figure not in omitted]
             problems += [f"{chapter}: {p}" for p in compare(ja_s, en_s)]
         row = sync.get(chapter)
         digest = _sha256(_ja_path(chapter))
