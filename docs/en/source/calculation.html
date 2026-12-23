@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T15:42:07+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -494,6 +494,13 @@ collinear or non-collinear magnetism under “Spin”, use the element’s
 Under “Pseudopotential”, the table lists the atoms in structure order
 and identifies each element. Enter the corresponding index in “Absorber Atom Index”.</p></li>
 </ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Ver.7.0.4, NEB with OpenMX or Quantum ESPRESSO uses the “Spring Constant” value in
+hartree/bohr², not in the eV/Å² shown on the form and in the tables below. To convert a
+value, see the notes for each engine in <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>. For NEB with ASE, the
+unit is eV/Å² as shown.</p>
 </div>
 <section id="ase-md">
 <h3><span class="section-number">9.6.1. </span>ASE-MD<a class="headerlink" href="#ase-md" title="Link to this heading"></a></h3>

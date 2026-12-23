@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T15:42:07+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -483,6 +483,10 @@
 再計算でバンド数が足りた場合は、計算結果のメッセージに元のバンド数と変更後の値が表示されます。
 2 回増やしても足りない場合は、エラーで終了します。</p>
 <p>Ver.7.0.1 より前に、交換相関汎関数を GGA-PBEsol として作成した Job は、入力ファイルに PBEsol の指定が無く、GGA-PBE で計算されます（実行済みの結果も GGA-PBE によるものです）。PBEsol で計算する場合は、Job を作成し直してください。</p>
+<p><strong>Ver.7.0.4 では、NEB の「スプリング定数」は、画面の単位（eV/Å²）ではなく、hartree/bohr² の値として計算に使われます。</strong>
+1 hartree/bohr² は約 97.17 eV/Å² なので、既定値の 0.5 は約 48.6 eV/Å² にあたります。
+eV/Å² で決めた値を使うときは、97.17 で割って入力してください。入力できる最小値は 0.01（約 1 eV/Å²）です。
+この値は、イメージの間隔と収束のしやすさに影響します。収束した計算の活性化エネルギーは、原理的には変わりません。</p>
 <p><strong>コリニア磁性 / ノンコリニア磁性計算での初期スピンは、Quantum ESPRESSO の場合、元素ごとにしか設定できません。</strong> 「スピン」でコリニア磁性またはノンコリニア磁性を選ぶと、「擬ポテンシャル」の節に元素ごとの「初期スピン（starting_magnetization）」欄が表示されますので、そこで指定してください。Ver.6.1.2 以前に作成した Job で、同じ元素の原子ごとに異なる値を設定していた場合には、その平均値が採用されますのでご注意ください。</p>
 <p>金属的な物質では、価電子帯上端が伝導帯下端より高く表示されることがあります。
 Quloud はバンドの占有数から価電子帯上端と伝導帯下端を求め、半導体・絶縁体と同じ形式で表示します。
@@ -519,6 +523,10 @@ CPU・HPC 区分の簡易設定でカードを選ぶと、2 以上に設定さ�
 </ul>
 <p>構造最適化・格子定数最適化・NEB が「最適化最大ステップ数」までに収束しないと、Job の Status は「Failed」になります。
 構造最適化と格子定数最適化では、収束しなかったことが画面に表示されません。Status が「Failed」のときは、最大ステップ数が足りているかも確認してください。</p>
+<p><strong>Ver.7.0.4 では、NEB の「スプリング定数」は、画面の単位（eV/Å²）ではなく、hartree/bohr² の値として計算に使われます。</strong>
+1 hartree/bohr² は約 97.17 eV/Å² なので、既定値の 0.5 は約 48.6 eV/Å² にあたります。
+eV/Å² で決めた値を使うときは、97.17 で割って入力してください。入力できる最小値は 0.01（約 1 eV/Å²）です。
+この値は、イメージの間隔と収束のしやすさに影響します。収束した計算の活性化エネルギーは、原理的には変わりません。</p>
 <p><strong>Ver.7.0.4 では、スピン偏極の状態密度計算（DOS）のグラフで、総状態密度（tdos）が 0 の水平線として表示されます。</strong>
 アップスピン（<code class="docutils literal notranslate"><span class="pre">dos1</span></code>）とダウンスピン（<code class="docutils literal notranslate"><span class="pre">dos2</span></code>。負の値で表示）の線は正しい値です。総状態密度が必要な場合は、<code class="docutils literal notranslate"><span class="pre">dos1</span></code> から <code class="docutils literal notranslate"><span class="pre">dos2</span></code> を引いて求めてください。</p>
 <div class="line-block">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-23T15:30:53+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T15:42:07+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -333,6 +333,11 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 一覧があります。</p>
 <p>Quantum ESPRESSO でスメアリングを使った計算では、「SCF」カードに「スメアリングの寄与（−TS）」と「内部エネルギー U（F+TS）」も表示されます。
 占有数を固定した計算では表示されません。Ver.7.0.3 以前に実行した Job では、「結果を解析」を押すと追加されます。</p>
+<p><strong>Ver.7.0.4 では、Quantum ESPRESSO の「構造最適化」カードの「力の最大値」は、最大値ではありません。</strong>
+全原子の力の各成分（位置を固定した成分を除く）を二乗して足し、平方根をとった値です。1 つの原子にかかる力の最大値と同じか、それより大きくなります。
+単位（Ry/Bohr）が「力の収束閾値」（eV/Å）と異なるうえ、換算した値が閾値を超えていても、未収束とは限りません。
+各原子の力は、カードの <code class="docutils literal notranslate"><span class="pre">source</span></code> に表示されるファイルで、最後の「Forces acting on atoms」の欄を確認してください。
+OpenMX の「力の最大値」は、名前のとおり最大値です。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
