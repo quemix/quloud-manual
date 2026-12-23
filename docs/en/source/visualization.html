@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T15:30:53+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -286,7 +286,7 @@ recreates the card for each group of results, including any cards you deleted.</
 <p>In a multistep workflow, select a step’s tab to see only the results from
 the calculation performed in that step.</p>
 <figure class="align-default" id="id74">
-<img alt="Below Parse Results are tabs for Single-Point SCF, Fixed-Potential Electronic Structure (Band) and Electronic Band Structure. Step 1 shows SCF, Structure Optimization, Electronic Structure and Stress / Pressure cards, with a source and a parsed time below each table." src="../_images/visualization_results_step1.png" />
+<img alt="Below Parse Results are tabs for Single-Point SCF, Fixed-Potential Electronic Structure (Band) and Electronic Band Structure. Step 1 shows SCF, Structure Optimization, Electronic Structure and Stress / Pressure cards, with a source and a parsed time below each table. The SCF card includes the smearing contribution (−TS) and the internal energy U (F+TS)." src="../_images/visualization_results_step1.png" />
 <figcaption>
 <p><span class="caption-number">Fig. 12.1 </span><span class="caption-text">Results for step 1</span><a class="headerlink" href="#id74" title="Link to this image"></a></p>
 </figcaption>
@@ -475,9 +475,16 @@ calculations with OpenMX or RSDFT</p></li>
 <p>For GROMACS and HybMD MD runs, you can view quantities such as temperature, total
 energy, potential energy and kinetic energy over time, along with the atomic
 trajectory. The HybMD SCF step has no table of result values.</p>
-<p>GROMACS also shows pressure, volume and density over time. In the NVE and NVT ensembles,
+<p>GROMACS also shows pressure, volume and density over time. Choose the quantity under
+“Select Data” below the plot. In the NVE and NVT ensembles,
 the cell is fixed, so volume and density stay constant. To add these plots to a Job run in
 Ver.7.0.3 or earlier, click “Parse Results”.</p>
+<figure class="align-default" id="id79">
+<img alt="The Time Evolution Data (MD) card plots Density (g/cm^3) against Time (ps). Below the plot, Density is chosen under Select Data, followed by the source file and the parsed time." src="../_images/visualization_results_gromacs_md.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12.6 </span><span class="caption-text">Density over time in a GROMACS NPT run</span><a class="headerlink" href="#id79" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>For RadonPy, “Polymer Equilibration MD” shows density over time and the
 trajectory. Other polymer property calculations have no dedicated result
 cards. See <a class="reference internal" href="files.html"><span class="doc">Input/output files and logs</span></a> to view their output files.</p>
@@ -489,10 +496,10 @@ to inspect the resulting structure.</p>
 <section id="actions-on-a-card">
 <h2><span class="section-number">12.6. </span>Actions on a card<a class="headerlink" href="#actions-on-a-card" title="Link to this heading"></a></h2>
 <p>Click the three-dot menu (⋮) at the top right of a card.</p>
-<figure class="align-default" id="id79">
+<figure class="align-default" id="id80">
 <img alt="The SCF card's three-dot menu shows Add to Property and, in red, Delete." src="../_images/visualization_card_menu.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 12.6 </span><span class="caption-text">Result card menu</span><a class="headerlink" href="#id79" title="Link to this image"></a></p>
+<p><span class="caption-number">Fig. 12.7 </span><span class="caption-text">Result card menu</span><a class="headerlink" href="#id80" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">

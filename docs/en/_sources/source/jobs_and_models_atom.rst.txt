@@ -217,6 +217,11 @@ and upload the files. **Quloud creates both the Material and a Job that uses
 those files directly.** Database searches are unavailable while an engine is
 selected. To use them, set "Software" back to "None".
 
+.. figure:: images/v70/jobs_and_models_atom_create_software.png
+   :alt: The Create Material dialog with OpenMX selected under Software. The crystal and molecule search buttons are dimmed and only File Upload is available. A message below says to set Software to None to use a database search.
+
+   Create Material dialog with software selected
+
 .. list-table::
    :header-rows: 1
    :widths: 40 60

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T15:30:53+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -299,7 +299,7 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 <p>複数ステップの計算機能では、ステップごとにタブが分かれます。
 結果はそのステップで実行された計算のものだけが表示されます。</p>
 <figure class="align-default" id="id118">
-<img alt="Job 詳細画面の「Results」。右上に「結果を解析」ボタン、その下に「ステップ 1：自己無撞着電子状態計算（SCF）」「ステップ 2：固定ポテンシャル電子状態計算（バンド）」「ステップ 3：電子バンド構造」のタブが並ぶ。ステップ 1 が選択され、SCF・構造最適化・電子構造・応力・圧力の 4 枚のカードに数値が表で並んでいる。各カードの下に source と parsed の行がある。" src="../_images/visualization_results_step1.png" />
+<img alt="Job 詳細画面の「Results」。右上に「結果を解析」ボタン、その下に「ステップ 1：自己無撞着電子状態計算（SCF）」「ステップ 2：固定ポテンシャル電子状態計算（バンド）」「ステップ 3：電子バンド構造」のタブが並ぶ。ステップ 1 が選択され、SCF・構造最適化・電子構造・応力・圧力の 4 枚のカードに数値が表で並んでいる。「SCF」カードには、スメアリングの寄与（−TS）と内部エネルギー U（F+TS）の行がある。各カードの下に source と parsed の行がある。" src="../_images/visualization_results_step1.png" />
 <figcaption>
 <p><span class="caption-number">図 12.1 </span><span class="caption-text">「Results」（ステップ 1）</span><a class="headerlink" href="#id118" title="Link to this image"></a></p>
 </figcaption>
@@ -492,8 +492,15 @@ Property を選んで見る形でした。Ver.7.0 では、結果はまず Job �
 <p>GROMACS と HybMD の MD 計算では、温度・全エネルギー・ポテンシャルエネルギー・運動
 エネルギーなどの時間発展と、原子構造トラジェクトリを確認できます。HybMD の自己無撞着
 電子状態計算のステップには、数値の一覧として表示される結果はありません。</p>
-<p>GROMACS では、圧力・体積・密度の時間発展も確認できます。セルの大きさが変わらない NVE と NVT では、体積と密度は一定です。
+<p>GROMACS では、圧力・体積・密度の時間発展も確認できます。表示する量は、グラフの下の「データを選択」で切り替えます。
+セルの大きさが変わらない NVE と NVT では、体積と密度は一定です。
 Ver.7.0.3 以前に実行した Job では、「結果を解析」を押すと追加されます。</p>
+<figure class="align-default" id="id123">
+<img alt="「時間発展データ（MD）」のカード。横軸が Time (ps)、縦軸が Density (g/cm^3) の折れ線グラフがあり、その下の「データを選択」で Density が選ばれている。最下部に source と parsed の行がある。" src="../_images/visualization_results_gromacs_md.png" />
+<figcaption>
+<p><span class="caption-number">図 12.6 </span><span class="caption-text">時間発展データのカード（GROMACS の NPT の計算で、密度を表示した例）</span><a class="headerlink" href="#id123" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>RadonPy では、高分子平衡化MDで密度の時間発展とトラジェクトリを確認できます。それ以外の
 高分子物性計算は、専用の結果カードを表示しません。出力ファイルを確認する方法は
 <a class="reference internal" href="files.html"><span class="doc">入出力ファイルとログ</span></a> の章をご参照ください。</p>
@@ -508,10 +515,10 @@ Ver.7.0.3 以前に実行した Job では、「結果を解析」を押すと�
 <section id="id13">
 <h2><span class="section-number">12.6. </span>カードからできること<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
 <p>各カードの右上にある「⋮」からメニューが開きます。</p>
-<figure class="align-default" id="id123">
+<figure class="align-default" id="id124">
 <img alt="「SCF」カードの右上の「⋮」を押して開いたメニュー。「Propertyに登録」と赤い文字の「削除」の 2 項目が表示されている。" src="../_images/visualization_card_menu.png" />
 <figcaption>
-<p><span class="caption-number">図 12.6 </span><span class="caption-text">結果カードのメニュー</span><a class="headerlink" href="#id123" title="Link to this image"></a></p>
+<p><span class="caption-number">図 12.7 </span><span class="caption-text">結果カードのメニュー</span><a class="headerlink" href="#id124" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <table class="docutils align-default">
