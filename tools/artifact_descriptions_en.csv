@@ -126,6 +126,7 @@ xspectra.x 標準出力（収束状況・計算時間）,"xspectra.x standard ou
 全エネルギーループ生データ（大容量、ダウンロード専用）,Raw data of the total-energy loop (large; download only)
 全サイト出力（NOSYM）での NKTAB の換算の記録,Record of the NKTAB conversion for all-site output (NOSYM)
 全フレームトラジェクトリ,All-frame trajectory
+全精度トラジェクトリ（速度の保存間隔を指定したときに出る）,Full-precision trajectory (written when Velocity Output Frequency is set)
 初期構造ファイル（GROMACSフォーマット）,Initial structure file (GROMACS format)
 初期構造（LAMMPS data 形式）,Initial structure (LAMMPS data format)
 制御パラメータ,Control parameters

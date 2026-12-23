@@ -4,7 +4,7 @@ Visualizing calculation results
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 ------------------------------
 Overview
@@ -103,6 +103,11 @@ These cards show values extracted from output files. The "SCF", "Electronic
 Structure" and "Stress / Pressure" cards in the example above are tables of
 values. See "Values extracted for each workflow" below for the values
 available for each calculation.
+
+For Quantum ESPRESSO calculations with smearing, the "SCF" card also shows "Smearing
+contribution (−TS)" and "Internal energy U (F+TS)". These values do not appear for
+calculations with fixed occupations. To add them to a Job run in Ver.7.0.3 or earlier,
+click "Parse Results".
 
 ##############################
 Structures
@@ -233,6 +238,15 @@ Select a physical quantity in the first and a component in the second.
 When there are many data points, a note above the plot indicates that only
 a subset is displayed.
 
+.. note::
+
+   In Ver.7.0.4, the following values are not displayed correctly. For details, see the
+   notes for each engine in :doc:`specifications`.
+
+   - The total density of states (tdos) from spin-polarized Density of States (DOS)
+     calculations with OpenMX or RSDFT
+   - The total energy from Magnetic Monte Carlo with Quloud-Mag
+
 ---------------------------------
 View results from the new engines
 ---------------------------------
@@ -240,6 +254,10 @@ View results from the new engines
 For GROMACS and HybMD MD runs, you can view quantities such as temperature, total
 energy, potential energy and kinetic energy over time, along with the atomic
 trajectory. The HybMD SCF step has no table of result values.
+
+GROMACS also shows pressure, volume and density over time. In the NVE and NVT ensembles,
+the cell is fixed, so volume and density stay constant. To add these plots to a Job run in
+Ver.7.0.3 or earlier, click "Parse Results".
 
 For RadonPy, "Polymer Equilibration MD" shows density over time and the
 trajectory. Other polymer property calculations have no dedicated result
@@ -288,9 +306,10 @@ Notes
   Job. Click "Parse Results" to see the reason.
 - Jobs created in Ver.6.1.2 or earlier display different results from those
   created in Ver.7.0. See :doc:`specifications`.
-- **If NEB reaches its step limit before converging, the "NEB (Reaction
+- **If NEB with ASE reaches its step limit before converging, the "NEB (Reaction
   Path)" card displays a warning.** Use the activation energy and other values
-  on the card for reference only.
+  on the card for reference only. If NEB with OpenMX does not converge, the Job
+  status changes to "Failed".
 - To download the output files themselves, select "Files" in the left menu.
   See :doc:`files`.
 

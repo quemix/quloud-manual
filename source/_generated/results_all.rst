@@ -1,6 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. マスタ取得日時（dump 実行）: 2026-12-01T08:52:06Z
-.. マスタ同期日時: 2026-12-01T08:51:04Z
+.. マスタ取得日時（dump 実行）: 2026-12-23T04:50:01Z
+.. マスタ同期日時: 2026-12-23T04:49:48Z
 .. 再生成: make dump && make generate
 
 
@@ -50,8 +50,16 @@ NEB（反応経路）
      - ``neb_saddle_index``
      - 整数
      - -
-   * - 活性化エネルギー（障壁）
+   * - 活性化エネルギー（順方向）
      - ``neb_barrier_ev``
+     - 数値
+     - eV
+   * - 活性化エネルギー（逆方向）
+     - ``neb_reverse_barrier_ev``
+     - 数値
+     - eV
+   * - 反応エネルギー（終状態 − 始状態）
+     - ``neb_reaction_energy_ev``
      - 数値
      - eV
    * - 収束したか
@@ -572,7 +580,31 @@ SCF
 NEB（Nudged Elastic Band）
 ++++++++++++++++++++++++++
 
-この計算には、数値の一覧として表示される結果の登録はありません。
+~~~~~~~~~~~~~~~
+NEB（反応経路）
+~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 30 18 18
+
+   * - 項目名
+     - キー
+     - 型
+     - 単位
+   * - イメージ数
+     - ``neb_nimages``
+     - 整数
+     - -
+   * - 鞍点イメージ番号
+     - ``neb_saddle_index``
+     - 整数
+     - -
+   * - 活性化エネルギー（障壁）
+     - ``neb_barrier_ev``
+     - 数値
+     - eV
+
 
 ++++++++++++++++++
 交換結合パラメータ
@@ -626,6 +658,14 @@ SCF
      - 単位
    * - 全エネルギー
      - ``total_energy``
+     - 数値
+     - Ry
+   * - スメアリングの寄与（−TS）
+     - ``smearing_contribution``
+     - 数値（指数表記）
+     - Ry
+   * - 内部エネルギー U（F+TS）
+     - ``internal_energy``
      - 数値
      - Ry
    * - SCF 収束性（エネルギー）
@@ -739,6 +779,14 @@ SCF
      - 単位
    * - 全エネルギー
      - ``total_energy``
+     - 数値
+     - Ry
+   * - スメアリングの寄与（−TS）
+     - ``smearing_contribution``
+     - 数値（指数表記）
+     - Ry
+   * - 内部エネルギー U（F+TS）
+     - ``internal_energy``
      - 数値
      - Ry
    * - SCF 収束性（エネルギー）
@@ -872,6 +920,14 @@ SCF
      - 単位
    * - 全エネルギー
      - ``total_energy``
+     - 数値
+     - Ry
+   * - スメアリングの寄与（−TS）
+     - ``smearing_contribution``
+     - 数値（指数表記）
+     - Ry
+   * - 内部エネルギー U（F+TS）
+     - ``internal_energy``
      - 数値
      - Ry
    * - SCF 収束性（エネルギー）
@@ -1178,6 +1234,14 @@ SCF
      - 単位
    * - 全エネルギー
      - ``total_energy``
+     - 数値
+     - Ry
+   * - スメアリングの寄与（−TS）
+     - ``smearing_contribution``
+     - 数値（指数表記）
+     - Ry
+   * - 内部エネルギー U（F+TS）
+     - ``internal_energy``
      - 数値
      - Ry
    * - SCF 収束性（エネルギー）

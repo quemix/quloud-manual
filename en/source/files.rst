@@ -4,7 +4,7 @@ Input/output files and logs
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 Use this chapter to identify Job input files, output files and calculation logs for each
 engine.
@@ -636,8 +636,8 @@ The main input parameters are listed below.
 
     -   ``num_of_images`` counts all images, including the initial and final structures.
         The default of five gives three intermediate images.
-    -   ``nstep_path`` sets the maximum number of iterations.
-    -   ``path_thr`` sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å.
+    -   ``nstep_path`` sets the maximum number of iterations. Set it with "Max Path Optimization Steps" in the form. The default is 50.
+    -   ``path_thr`` sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å. Set it with "Path Convergence Threshold" in the form. The default is 0.05.
 
 -   BEGIN_ENGINE_INPUT :math:`\sim` END_ENGINE_INPUT
 
@@ -1244,9 +1244,9 @@ The input parameters have the following meanings.
     ###
     MD.Type RF
     MD.maxIter 100
-    MD.Opt.criterion 0.00029953
-    MD.Opt.StartDIIS 10
-    MD.Opt.DIIS.History 4
+    MD.Opt.criterion 0.00029947
+    MD.Opt.StartDIIS 5
+    MD.Opt.DIIS.History 3
 
 Geometry optimization adds the following settings.
 
@@ -1260,11 +1260,11 @@ Geometry optimization adds the following settings.
         default is ``100``.
     -   ``MD.Opt.criterion`` sets the geometry convergence threshold. Optimization ends when
         the largest absolute force on an atom falls below this value. The default is
-        0.00029953 Hartree/Bohr.
+        0.00029947 Hartree/Bohr ("Force Convergence Threshold" of 0.0154 eV/Å in the form).
     -   ``MD.Opt.StartDIIS`` sets the step at which DIIS, BFGS, RF or EF geometry optimization
-        begins. Earlier steps use steepest descent. The default is ``10``.
+        begins. Earlier steps use steepest descent. The default is ``5``.
     -   ``MD.Opt.DIIS.History`` sets the number of previous steps used for geometry
-        optimization. The default is ``4``.
+        optimization. The default is ``3``.
 
 
 **Lattice Optimization**
@@ -1339,9 +1339,9 @@ Geometry optimization adds the following settings.
     ###
     MD.Type RFC5
     MD.maxIter 100
-    MD.Opt.criterion 0.00029953
-    MD.Opt.StartDIIS 10
-    MD.Opt.DIIS.History 4
+    MD.Opt.criterion 0.00029947
+    MD.Opt.StartDIIS 5
+    MD.Opt.DIIS.History 3
 
 Lattice optimization adds the following settings.
 
@@ -1352,6 +1352,11 @@ Lattice optimization adds the following settings.
 
             -   ``OptC1`` holds the atomic coordinates fixed and optimizes the lattice vectors
                 without constraints, using steepest descent.
+            -   ``OptC2`` holds the fractional atomic coordinates and initial cell angles fixed.
+                Steepest descent optimizes the three lattice vector lengths independently.
+            -   ``OptC3`` holds the fractional atomic coordinates and initial cell angles fixed.
+                Steepest descent optimizes the lattice vector lengths subject to ``|a1| = |a2| =
+                |a3|``.
             -   ``OptC4`` holds the atomic coordinates and initial cell angles fixed. Steepest
                 descent optimizes the lattice vector lengths subject to ``|a1| = |a2| ≠
                 |a3|``.
@@ -1366,11 +1371,11 @@ Lattice optimization adds the following settings.
         is ``100``.
     -   ``MD.Opt.criterion`` sets the lattice convergence threshold. Optimization ends when
         the largest absolute force on an atom falls below this value. The default is
-        0.00029953 Hartree/Bohr.
+        0.00029947 Hartree/Bohr ("Force Convergence Threshold" of 0.0154 eV/Å in the form).
     -   ``MD.Opt.StartDIIS`` sets the step at which RF, DIIS or BFGS lattice optimization
-        begins. Earlier steps use steepest descent. The default is ``10``.
+        begins. Earlier steps use steepest descent. The default is ``5``.
     -   ``MD.Opt.DIIS.History`` sets the number of previous steps used for lattice
-        optimization. The default is ``4``.
+        optimization. The default is ``3``.
 
 
 **Electronic Band Structure**
@@ -1642,9 +1647,9 @@ An electronic density of states calculation adds the following settings.
     scf.Electric.Field 0 0 0 
     MD.Type NEB
     MD.NEB.Number.Images 3
-    MD.NEB.Spring.Const 0.1
+    MD.NEB.Spring.Const 0.5
     MD.maxIter 100
-    MD.Opt.criterion 0.01
+    MD.Opt.criterion 0.00029947
     MD.Opt.StartDIIS 5
     MD.Opt.DIIS.History 3
 
@@ -1661,12 +1666,12 @@ An NEB energy barrier calculation adds the following settings.
     -   ``MD.Type`` must be ``NEB`` for an NEB calculation.
     -   ``MD.NEB.Number.Images`` counts only the intermediate images. Quloud's default of five images includes both
         endpoints, so Quloud writes ``3`` to the OpenMX input file.
-    -   ``MD.NEB.Spring.Const`` sets the spring constant. The default is ``0.1``.
+    -   ``MD.NEB.Spring.Const`` sets the spring constant. The default is ``0.5``.
     -   ``MD.maxIter`` sets the maximum number of energy path optimization iterations. The
         default is ``100``.
     -   ``MD.Opt.criterion`` sets the energy path convergence threshold. Optimization ends
-        when the largest absolute force on an atom falls below this value. The default is 0.01
-        Hartree/Bohr.
+        when the largest absolute force on an atom falls below this value. The default is
+        0.00029947 Hartree/Bohr ("Force Convergence Threshold" of 0.0154 eV/Å in the form).
     -   ``MD.Opt.StartDIIS`` sets the step at which hybrid optimization (DIIS + BFGS) starts
         for the energy path. Earlier steps use steepest descent. The default is ``5``.
     -   ``MD.Opt.DIIS.History`` sets the number of previous steps used for energy path
@@ -3988,6 +3993,10 @@ Log
 ##############################
 
 Quloud-Mag writes very little to the log. Check the output files to follow the calculation.
+
+Magnetic Monte Carlo writes the results of each finished set (one temperature, one magnetic
+field and one sample) to ``heis_progress.log``. Quloud-Mag uses this file to continue a Job
+that stopped partway. See "Notes on Quloud-Mag" in :doc:`specifications`.
 
 
 -------------------------------------------

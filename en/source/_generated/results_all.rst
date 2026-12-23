@@ -1,6 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. マスタ取得日時（dump 実行）: 2026-12-01T23:10:23Z
-.. マスタ同期日時: 2026-12-01T08:51:04Z
+.. マスタ取得日時（dump 実行）: 2026-12-23T04:50:01Z
+.. マスタ同期日時: 2026-12-23T04:49:48Z
 .. 再生成: make dump && make generate
 
 
@@ -50,8 +50,16 @@ NEB (Reaction Path)
      - ``neb_saddle_index``
      - Integer
      - -
-   * - Activation energy (barrier)
+   * - Activation energy (forward)
      - ``neb_barrier_ev``
+     - Number
+     - eV
+   * - Activation energy (backward)
+     - ``neb_reverse_barrier_ev``
+     - Number
+     - eV
+   * - Reaction energy (final − initial)
+     - ``neb_reaction_energy_ev``
      - Number
      - eV
    * - Converged
@@ -572,7 +580,31 @@ SCF
 NEB (Nudged Elastic Band)
 +++++++++++++++++++++++++
 
-This calculation registers no results shown as a list of values.
+~~~~~~~~~~~~~~~~~~~
+NEB (Reaction Path)
+~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 30 18 18
+
+   * - Name
+     - Key
+     - Type
+     - Unit
+   * - Number of images
+     - ``neb_nimages``
+     - Integer
+     - -
+   * - Saddle point image index
+     - ``neb_saddle_index``
+     - Integer
+     - -
+   * - Activation energy (barrier)
+     - ``neb_barrier_ev``
+     - Number
+     - eV
+
 
 ++++++++++++++++++++++++++++
 Exchange Coupling Parameters
@@ -626,6 +658,14 @@ SCF
      - Unit
    * - Total Energy
      - ``total_energy``
+     - Number
+     - Ry
+   * - Smearing contribution (−TS)
+     - ``smearing_contribution``
+     - Number (exponential notation)
+     - Ry
+   * - Internal energy U (F+TS)
+     - ``internal_energy``
      - Number
      - Ry
    * - SCF convergence (Energy)
@@ -739,6 +779,14 @@ SCF
      - Unit
    * - Total Energy
      - ``total_energy``
+     - Number
+     - Ry
+   * - Smearing contribution (−TS)
+     - ``smearing_contribution``
+     - Number (exponential notation)
+     - Ry
+   * - Internal energy U (F+TS)
+     - ``internal_energy``
      - Number
      - Ry
    * - SCF convergence (Energy)
@@ -872,6 +920,14 @@ SCF
      - Unit
    * - Total Energy
      - ``total_energy``
+     - Number
+     - Ry
+   * - Smearing contribution (−TS)
+     - ``smearing_contribution``
+     - Number (exponential notation)
+     - Ry
+   * - Internal energy U (F+TS)
+     - ``internal_energy``
      - Number
      - Ry
    * - SCF convergence (Energy)
@@ -1178,6 +1234,14 @@ SCF
      - Unit
    * - Total Energy
      - ``total_energy``
+     - Number
+     - Ry
+   * - Smearing contribution (−TS)
+     - ``smearing_contribution``
+     - Number (exponential notation)
+     - Ry
+   * - Internal energy U (F+TS)
+     - ``internal_energy``
      - Number
      - Ry
    * - SCF convergence (Energy)

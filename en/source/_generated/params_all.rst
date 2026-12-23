@@ -1,6 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. マスタ取得日時（dump 実行）: 2026-12-01T23:10:23Z
-.. マスタ同期日時: 2026-12-01T08:51:04Z
+.. マスタ取得日時（dump 実行）: 2026-12-23T04:50:01Z
+.. マスタ同期日時: 2026-12-23T04:49:48Z
 .. 再生成: make dump && make generate
 
 
@@ -742,7 +742,7 @@ Physical Model
      - -
      - ``xyz``
      - required
-     - xyz (all directions) (``xyz``) / xy (z non-periodic) (``xy``) / no (non-periodic) (``False``)
+     - xyz (all directions) (``xyz``)
      - -
    * - Water model
      - ``water_model``
@@ -854,7 +854,7 @@ Physical Model
      - -
      - ``xyz``
      - required
-     - xyz (all directions) (``xyz``) / xy (z non-periodic) (``xy``) / no (non-periodic) (``False``)
+     - xyz (all directions) (``xyz``)
      - -
    * - Water model
      - ``water_model``
@@ -967,7 +967,31 @@ Instrument Parameters
      - Integer
      - steps
      - ``100``
-     - at least 1, required
+     - 1 to 2147483647, required
+     - -
+     - -
+   * - Energy Output Frequency (blank: same as Output Frequency)
+     - ``gromacs_energy_freq``
+     - Integer
+     - steps
+     - -
+     - 1 to 2147483647
+     - -
+     - -
+   * - Velocity Output Frequency (blank: not saved)
+     - ``gromacs_velocity_freq``
+     - Integer
+     - steps
+     - -
+     - 1 to 2147483647
+     - -
+     - -
+   * - Random Seed (blank: random each run)
+     - ``gromacs_random_seed``
+     - Integer
+     - -
+     - -
+     - 0 to 2147483647
      - -
      - -
 
@@ -2552,9 +2576,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -2563,7 +2587,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -2579,7 +2603,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 ~~~~~~~~~~~~~~~~~~~~~
 Instrument Parameters
@@ -2857,7 +2881,7 @@ Instrument Parameters
      - Integer
      - -
      - ``3``
-     - at least 1, required
+     - 1 to 19, required
      - -
      - -
    * - Start DIIS
@@ -2977,9 +3001,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -2988,7 +3012,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -3004,7 +3028,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 
 ++++++++++++++++++++
@@ -3202,14 +3226,14 @@ Instrument Parameters
      - -
      - ``RFC5``
      - required
-     - Lattice Only, Steepest Descent (OptC1) (``OptC1``) / \|a1\|=\|a2\|≠\|a3\|, Steepest Descent (OptC4) (``OptC4``) / Lattice+Internal, Steepest Descent (OptC5) (``OptC5``) / Lattice+Internal, RF/DIIS/BFGS (RFC5) (``RFC5``)
+     - Lattice Only, Steepest Descent (OptC1) (``OptC1``) / Lattice Only, Fixed Cell Angles, Steepest Descent (OptC2) (``OptC2``) / \|a1\|=\|a2\|=\|a3\|, Fixed Cell Angles, Steepest Descent (OptC3) (``OptC3``) / \|a1\|=\|a2\|≠\|a3\|, Fixed Cell Angles, Steepest Descent (OptC4) (``OptC4``) / Lattice+Internal, Steepest Descent (OptC5) (``OptC5``) / Lattice+Internal, RF/DIIS/BFGS (RFC5) (``RFC5``)
      - -
    * - DIIS History
      - ``openmx_diis_history``
      - Integer
      - -
      - ``3``
-     - at least 1, required
+     - 1 to 19, required
      - -
      - -
    * - Start DIIS
@@ -3329,9 +3353,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -3340,7 +3364,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -3356,7 +3380,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 
 +++++++++++++++++++++++++
@@ -3576,9 +3600,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -3587,7 +3611,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -3603,7 +3627,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 ~~~~~~~~~~~~~~~~~~~~~
 Instrument Parameters
@@ -3934,9 +3958,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -3945,7 +3969,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -3961,7 +3985,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 ~~~~~~~~~~~~~~~~~~~~~
 Instrument Parameters
@@ -4286,9 +4310,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -4297,7 +4321,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -4313,7 +4337,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 ~~~~~~~~~~~~~~~~~~~~~
 Instrument Parameters
@@ -4594,6 +4618,22 @@ Experimental Parameters
      - 1 to 1000
      - -
      - -
+   * - Max Optimization Steps
+     - ``opt_max_steps``
+     - Integer
+     - -
+     - ``100``
+     - 1 to 2000, required
+     - -
+     - -
+   * - Force Convergence Threshold
+     - ``opt_force_convergence``
+     - Number (exponential notation)
+     - eV/Å
+     - ``0.0154``
+     - at least 1e-06
+     - -
+     - -
    * - SCF Convergence Threshold (Energy)
      - ``scf_convergence_ene``
      - Number (exponential notation)
@@ -4622,9 +4662,9 @@ Experimental Parameters
      - ``openmx_ncspin``
      - Selection
      - -
-     - Disabled
+     - ``off``
      - -
-     - True (``True``) / False (``False``)
+     - On (``on``) / Off (``off``)
      - "Spin" is "Non-collinear (Spin-Orbit Interaction)"
    * - NC Spin Constraint Potential
      - ``openmx_ncv``
@@ -4633,7 +4673,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "NC Spin Constraint" is "on"
+     - "Spin" is "Non-collinear (Spin-Orbit Interaction)" and "NC Spin Constraint" is "On"
    * - ESM Direction
      - ``openmx_esm_dir``
      - Selection
@@ -4649,7 +4689,7 @@ Experimental Parameters
      - ``0.0``
      - required
      - -
-     - "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
+     - "Effective Screening Medium" is "Enabled" and "ESM Boundary Condition" is "on4 (metal-z-metal with E field)"
 
 ~~~~~~~~~~~~~~~~~~~~~
 Instrument Parameters
@@ -4667,6 +4707,22 @@ Instrument Parameters
      - Range / constraints
      - Options
      - Shown when
+   * - DIIS History
+     - ``openmx_diis_history``
+     - Integer
+     - -
+     - ``3``
+     - 1 to 19, required
+     - -
+     - -
+   * - Start DIIS
+     - ``openmx_start_diis``
+     - Integer
+     - -
+     - ``5``
+     - at least 1, required
+     - -
+     - -
    * - Mixing Type
      - ``openmx_mixing_type``
      - Selection
@@ -6139,6 +6195,22 @@ Experimental Parameters
      - at least 0.01
      - -
      - -
+   * - Max Path Optimization Steps
+     - ``nstep_path``
+     - Integer
+     - -
+     - ``50``
+     - 1 to 500
+     - -
+     - -
+   * - Path Convergence Threshold
+     - ``path_thr``
+     - Number
+     - eV/Å
+     - ``0.05``
+     - 0.005 to 0.1
+     - -
+     - -
 
 
 ++++++
@@ -6705,7 +6777,7 @@ Experimental Parameters
      - -
      - ``simple``
      - -
-     - None (``no``) / Simple (``simple``) / Crystal (``crystal``) / One-dim (``one-dim``) / Zero-dim (``zero-dim``)
+     - No (``no``) / Simple (``simple``) / Crystal (``crystal``) / One-dim (``one-dim``) / Zero-dim (``zero-dim``)
      - -
 
 

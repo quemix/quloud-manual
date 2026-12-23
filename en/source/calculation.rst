@@ -6,7 +6,7 @@ Creating calculation Jobs
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 ------------------------------
 Overview
@@ -158,8 +158,10 @@ requirements for the Material or the inputs you supply when creating a Job.
    * - GROMACS
      - GROMACS generates the force field, charges and topology from the input
        structure. The form has no topology file upload field. For molecular
-       dynamics, set the periodic boundary conditions, ensemble, temperature,
-       pressure (for NPT) and output interval. If the system contains charged
+       dynamics, set the ensemble, temperature, pressure (for NPT) and output
+       interval. You can also set the energy and velocity output intervals and
+       the random seed. Velocities are saved only if you enter an interval. The
+       only periodic boundary condition is "xyz (all directions)". If the system contains charged
        molecules, enter the charge for each species in "Net Charge per Species".
        See :doc:`specifications`.
    * - HybMD

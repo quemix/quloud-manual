@@ -9,7 +9,7 @@
 project = 'Quloud Manual'
 copyright = '2026, Quemix Inc'
 author = 'Quemix inc'
-version = 'ver.7.0.3'
+version = 'ver.7.0.4'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

@@ -88,6 +88,7 @@ release-notes:
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.1
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.2
 	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.3
+	$(PYTHON) tools/gen_release_notes_v70.py --version 7.0.4
 	$(MAKE) release-notes-en
 
 # Ver.7.0 以降の英語版。載せる行の 掲載文_en が空なら生成を止める。
@@ -96,6 +97,7 @@ release-notes-en:
 	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.1
 	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.2
 	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.3
+	$(PYTHON) tools/gen_release_notes_v70.py --lang en --version 7.0.4
 
 # 画面キャプチャ。撮影対象はローカル Docker の Nuxt（http://localhost:3000）で、
 # 保存先は source/images/v70/。撮影直前に meta/shots_redactions.json で識別情報を

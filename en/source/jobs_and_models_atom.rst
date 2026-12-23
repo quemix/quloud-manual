@@ -6,7 +6,7 @@ Registering a Material
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 ------------------------------
 Overview
@@ -72,9 +72,9 @@ In the "Create Material" dialog, enter the details below.
    * - "Description"
      - Optional. The description appears on the Material details screen.
    * - "Software"
-     - Leave the default, "None", to register just the Material. **Selecting software also creates a calculation Job.** See `Create a Job together with a Material from input files`_ below.
+     - Leave the default, "None", to register just the Material. **Selecting software also creates a calculation Job.** See `Create a Job together with a Material from input files`_ below. While a structure from a database search is selected, this field is fixed at "None".
    * - "Atomic Structures"
-     - Use one of the three buttons to choose a structure or upload files. The names of your selections appear below the buttons.
+     - Use one of the three buttons to choose a structure or upload files. The names of your selections appear below the buttons. You can use either database searches or uploaded files, not both. To switch, remove the structures or files you selected.
 
 **Choose at least one structure or upload a file to enable "Create".**
 
@@ -214,7 +214,8 @@ Create a Job together with a Material from input files
 To calculate with input files you prepared yourself, instead of setting the
 conditions in "Create Job", choose the corresponding option under "Software"
 and upload the files. **Quloud creates both the Material and a Job that uses
-those files directly.**
+those files directly.** Database searches are unavailable while an engine is
+selected. To use them, set "Software" back to "None".
 
 .. list-table::
    :header-rows: 1

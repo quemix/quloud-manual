@@ -1,6 +1,6 @@
 .. これは tools/gen_master_tables.py が生成したファイルです。手で編集しないでください。
-.. マスタ取得日時（dump 実行）: 2026-12-01T23:10:23Z
-.. マスタ同期日時: 2026-12-01T08:51:04Z
+.. マスタ取得日時（dump 実行）: 2026-12-23T04:50:01Z
+.. マスタ同期日時: 2026-12-23T04:49:48Z
 .. 再生成: make dump && make generate
 
 
@@ -263,6 +263,10 @@ Classical MD
    * - Auxiliary output
      - ``nvt.edr``
      - Energy data (binary)
+     - binary
+   * - Trajectory
+     - ``nvt.trr``
+     - Full-precision trajectory (written when the velocity output interval is set)
      - binary
    * - Trajectory
      - ``nvt.xtc``

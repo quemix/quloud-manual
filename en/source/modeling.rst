@@ -6,7 +6,7 @@ Modeling
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 ------------------------------
 Overview
@@ -78,10 +78,15 @@ depend on the structure you opened and what you have added.
    * - "Add Molecule", "Interface", "Add Cell", "Packmol"
      - Combine structures. The available controls depend on the starting structure and what you add. In "Add Cell", each cell edge equals the molecule's extent in that direction plus the padding you specify. The default padding is 35 Å.
 
-If "Interface", "Surface" or "Cell Transform" cannot generate the structure,
-the Modeler displays the reason. If "Interface" finds no matching lattices,
-increase the maximum size or tolerance, or change the Miller indices, then
-try again.
+If "Interface", "Surface", "Cell Transform" or "Packmol" cannot generate the
+structure, the Modeler displays the reason. If "Interface" finds no matching
+lattices, increase the maximum size or tolerance, or change the Miller indices,
+then try again. If "Packmol" cannot pack the molecules, follow the message. For
+example, use fewer molecules, lower the tolerance or increase the vacuum spacing
+around the slab.
+
+If the Material you select in "Add Molecule" has no structure file, the Modeler
+displays a message and does not add the molecule. Select another Material.
 
 When you build an "Interface" with a crystal from "Add Crystal", the
 "Substrate" is **the structure as it was when you opened the Modeler**.
