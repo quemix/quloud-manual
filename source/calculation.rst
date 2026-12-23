@@ -290,4 +290,10 @@ RadonPy で使う Material の登録方法は :doc:`jobs_and_models_atom` の「
        原子の並び順と元素を対応付けた表が参考として表示されます。「吸収原子
        インデックス」欄には、この表のインデックス番号を入力します。
 
+.. note::
+
+   Ver.7.0.4 では、OpenMX と Quantum ESPRESSO の NEB の「スプリング定数」は、hartree/bohr² の値として計算に使われます。
+   画面と次の表にある単位（eV/Å²）とは異なります。換算の方法は :doc:`specifications` の各ソフトウェアの注意事項をご覧ください。
+   ASE の NEB では、表示どおり eV/Å² です。
+
 .. include:: _generated/params_all.rst

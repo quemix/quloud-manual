@@ -109,6 +109,15 @@ contribution (−TS)" and "Internal energy U (F+TS)". These values do not appear
 calculations with fixed occupations. To add them to a Job run in Ver.7.0.3 or earlier,
 click "Parse Results".
 
+**In Ver.7.0.4, "Total force" on the "Structure Optimization" card means different things
+for different engines.** For Quantum ESPRESSO, it is the square root of the sum of the
+squares of the force components on all atoms, excluding fixed components. It is
+therefore never smaller than the largest force on a single atom. It is in Ry/Bohr, while the force convergence threshold is in
+eV/Å. Even after conversion, a value above the threshold does not necessarily mean that
+the calculation has not converged. For the force on each atom, see the last "Forces acting
+on atoms" section in the file shown as ``source``. For OpenMX, "Total force" is the
+largest force on a single atom.
+
 ##############################
 Structures
 ##############################

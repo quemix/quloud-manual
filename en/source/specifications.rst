@@ -103,6 +103,13 @@ Jobs created with GGA-PBEsol before Ver.7.0.1 omit the PBEsol setting from
 the input file and run with GGA-PBE. Any results already obtained used
 GGA-PBE as well. To calculate with PBEsol, create a new Job.
 
+**In Ver.7.0.4, NEB uses the "Spring Constant" value in hartree/bohr², not in the eV/Å²
+shown on the form.** One hartree/bohr² is about 97.17 eV/Å², so the default of 0.5 means
+about 48.6 eV/Å². To use a value in eV/Å², divide it by 97.17 before you enter it. The
+smallest value you can enter is 0.01 (about 1 eV/Å²). The spring constant affects the
+spacing of the images and how easily the calculation converges. In principle, it does
+not change the activation energy of a converged calculation.
+
 **For collinear and noncollinear magnetism in Quantum ESPRESSO, you can set
 the initial spin only by element.** Choose collinear or noncollinear
 magnetism under "Spin". Under "Pseudopotential", set "Initial Magnetic Moment
@@ -189,6 +196,13 @@ If Geometry Optimization, Lattice Optimization or NEB does not converge within "
 Optimization Steps", the Job status changes to "Failed". For Geometry Optimization and
 Lattice Optimization, no message says that the calculation did not converge. If one of
 these Jobs fails, check whether the maximum number of steps was large enough.
+
+**In Ver.7.0.4, NEB uses the "Spring Constant" value in hartree/bohr², not in the eV/Å²
+shown on the form.** One hartree/bohr² is about 97.17 eV/Å², so the default of 0.5 means
+about 48.6 eV/Å². To use a value in eV/Å², divide it by 97.17 before you enter it. The
+smallest value you can enter is 0.01 (about 1 eV/Å²). The spring constant affects the
+spacing of the images and how easily the calculation converges. In principle, it does
+not change the activation energy of a converged calculation.
 
 **In Ver.7.0.4, the total density of states (tdos) appears as a horizontal line at zero
 in plots from spin-polarized Density of States (DOS) calculations.** The curves for up

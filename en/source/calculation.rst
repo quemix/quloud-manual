@@ -287,4 +287,11 @@ headings, "Physical Model", "Experimental Parameters" and "Instrument Parameters
      Under "Pseudopotential", the table lists the atoms in structure order
      and identifies each element. Enter the corresponding index in "Absorber Atom Index".
 
+.. note::
+
+   In Ver.7.0.4, NEB with OpenMX or Quantum ESPRESSO uses the "Spring Constant" value in
+   hartree/bohr², not in the eV/Å² shown on the form and in the tables below. To convert a
+   value, see the notes for each engine in :doc:`specifications`. For NEB with ASE, the
+   unit is eV/Å² as shown.
+
 .. include:: _generated/params_all.rst
