@@ -43,6 +43,8 @@ const LABELS = {
   'master.resultGroup.electrostatic_potential': {
     ja: '静電ポテンシャル（平面平均）', en: 'Electrostatic Potential (Planar Average)',
   },
+  'master.resultGroup.md_timeseries': { ja: '時間発展データ（MD）', en: 'Time Evolution Data (MD)' },
+  'master.property.smearing_contribution': { ja: 'スメアリングの寄与（−TS）', en: 'Smearing contribution (−TS)' },
   'applicant.agree': { ja: '同意する', en: '同意する' },
   'applicant.confirm': { ja: '確認', en: '確認' },
   'applicant.submit': { ja: '申込', en: '申込' },

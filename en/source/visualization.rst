@@ -77,7 +77,7 @@ In a multistep workflow, select a step's tab to see only the results from
 the calculation performed in that step.
 
 .. figure:: images/v70/visualization_results_step1.png
-   :alt: Below Parse Results are tabs for Single-Point SCF, Fixed-Potential Electronic Structure (Band) and Electronic Band Structure. Step 1 shows SCF, Structure Optimization, Electronic Structure and Stress / Pressure cards, with a source and a parsed time below each table.
+   :alt: Below Parse Results are tabs for Single-Point SCF, Fixed-Potential Electronic Structure (Band) and Electronic Band Structure. Step 1 shows SCF, Structure Optimization, Electronic Structure and Stress / Pressure cards, with a source and a parsed time below each table. The SCF card includes the smearing contribution (−TS) and the internal energy U (F+TS).
 
    Results for step 1
 
@@ -255,9 +255,15 @@ For GROMACS and HybMD MD runs, you can view quantities such as temperature, tota
 energy, potential energy and kinetic energy over time, along with the atomic
 trajectory. The HybMD SCF step has no table of result values.
 
-GROMACS also shows pressure, volume and density over time. In the NVE and NVT ensembles,
+GROMACS also shows pressure, volume and density over time. Choose the quantity under
+"Select Data" below the plot. In the NVE and NVT ensembles,
 the cell is fixed, so volume and density stay constant. To add these plots to a Job run in
 Ver.7.0.3 or earlier, click "Parse Results".
+
+.. figure:: images/v70/visualization_results_gromacs_md.png
+   :alt: The Time Evolution Data (MD) card plots Density (g/cm^3) against Time (ps). Below the plot, Density is chosen under Select Data, followed by the source file and the parsed time.
+
+   Density over time in a GROMACS NPT run
 
 For RadonPy, "Polymer Equilibration MD" shows density over time and the
 trajectory. Other polymer property calculations have no dedicated result

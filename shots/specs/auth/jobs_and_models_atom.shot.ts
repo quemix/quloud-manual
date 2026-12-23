@@ -7,6 +7,7 @@
 // 外部データベースの検索は読み取りだけなので実行してよい。
 import { defineShots, settle } from '../../lib/shot'
 import { L } from '../../lib/labels'
+import { expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 /** psi4-verify（表示名「サンプルプロジェクト」）。 */
@@ -52,6 +53,23 @@ defineShots([
     // nth=-1 は最後に開いたオーバーレイ＝いちばん手前のダイアログ。
     clip: '.v-overlay__content >> nth=-1',
     prepare: openCreateDialog,
+  },
+  {
+    name: 'jobs_and_models_atom_create_software',
+    chapter: 'jobs_and_models_atom',
+    feature: '「マテリアルを作成」ダイアログ',
+    state: 'ソフトウェアを選んだ状態（データベースの検索が無効）',
+    expectUrl: /\/projects\//,
+    // 選択欄のメニューも overlay として残るので、ダイアログの中身を直接指す。
+    clip: '.v-dialog > .v-overlay__content',
+    prepare: async (page) => {
+      await openCreateDialog(page)
+      await page.getByRole('dialog').locator('.v-select').first().click()
+      await page.getByRole('option', { name: 'OpenMX', exact: true }).click()
+      await expect(page.getByRole('button', { name: L('material.crystalSearch.trigger') })).toBeDisabled()
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+      await settle(page, 600)
+    },
   },
   {
     name: 'jobs_and_models_atom_crystal_search',

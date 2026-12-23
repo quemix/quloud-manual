@@ -5,6 +5,9 @@
 //
 // **「結果を解析」は押さない。** 押すと ParsedResult を作り直して開発 DB を
 // 書き換える。既にある解析済みの結果を撮る。
+// Ver.7.0.4 で増えた項目（SCF のスメアリングの寄与、GROMACS の圧力・体積・密度）は、
+// 開発 DB とファイルの写しを使う環境で解析し直してから撮った。解析し直していない DB では
+// 項目が無く、撮影は失敗する（古い表示を黙って撮らないため）。
 import { defineShots, settle } from '../../lib/shot'
 import { L, stepTab } from '../../lib/labels'
 import type { Page } from '@playwright/test'
@@ -38,6 +41,11 @@ const QID_EFFMASS = '41104380-3ca1-4eff-a6d9-85f64a11f0ef'
 const SI_SEMINAR = 'mt-eb863c9d-5e58-4178-bdb8-ac87f3edd2e0'
 const QID_POTENTIAL = '02856433-b47f-43f4-91d8-3014b4bbc234'
 
+/** 古典 MD（GROMACS・NPT・1000 ステップ・succeeded）。 */
+const GMX_MATERIAL = 'mt-a2914ae9-e774-4996-9a15-0d05b7957653'
+const QID_GMX_NPT = 'e8d84b05-d045-47f8-89c9-479f44026698'
+const MD_CARD = `.v-card--variant-outlined:has(> .text-subtitle-2:text-is("${L('master.resultGroup.md_timeseries')}"))`
+
 const openResultsOf = async (page: Page, material: string, qid: string) => {
   await page.goto(`/materials/${material}?m=job&qid=${qid}`)
   await settle(page, 2000)
@@ -57,7 +65,11 @@ defineShots([
     feature: '計算結果（Results）',
     state: 'ステップ 1（SCF）のカード',
     expectUrl: /\/materials\/.*m=job/,
-    prepare: openResults,
+    prepare: async (page) => {
+      await openResults(page)
+      await page.locator('#section-results-summary')
+        .getByText(L('master.property.smearing_contribution')).waitFor({ timeout: 10_000 })
+    },
   },
   {
     name: 'visualization_results_band',
@@ -121,5 +133,25 @@ defineShots([
     expectUrl: /\/materials\/.*m=job/,
     clip: `.v-card--variant-outlined:has(> .text-subtitle-2:text-is("${L('master.resultGroup.electrostatic_potential')}"))`,
     prepare: (page) => openResultsOf(page, SI_SEMINAR, QID_POTENTIAL),
+  },
+  {
+    name: 'visualization_results_gromacs_md',
+    chapter: 'visualization',
+    feature: '計算結果（Results）',
+    state: '時間発展データ（GROMACS の古典 MD・密度）',
+    expectUrl: /\/materials\/.*m=job/,
+    // カードだけを切り出す（ジョブ名とヘッダーを写さない）。
+    clip: MD_CARD,
+    prepare: async (page) => {
+      await openResultsOf(page, GMX_MATERIAL, QID_GMX_NPT)
+      const card = page.locator(MD_CARD)
+      await card.locator('.v-select').click()
+      await page.getByRole('option', { name: 'Density', exact: true }).click()
+      // グラフは iframe で、量を切り替えると読み込み直す。描き終わる前に撮ると空白になる。
+      await card.frameLocator('iframe').getByText('Density (g/cm^3)').waitFor({ timeout: 30_000 })
+      await page.addStyleTag({ content: '.v-app-bar, header.v-toolbar { visibility: hidden !important; }' })
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+      await settle(page, 800)
+    },
   },
 ])
