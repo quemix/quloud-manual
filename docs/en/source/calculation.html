@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T14:43:48+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -38,7 +38,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -209,7 +209,7 @@
 <span id="job-section"></span><h1><span class="section-number">9. </span>Creating calculation Jobs<a class="headerlink" href="#creating-calculation-jobs" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).</p>
 </div>
 <section id="overview">
 <h2><span class="section-number">9.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
@@ -351,8 +351,10 @@ requirements for the Material or the inputs you supply when creating a Job.</p>
 <tr class="row-even"><td><p>GROMACS</p></td>
 <td><p>GROMACS generates the force field, charges and topology from the input
 structure. The form has no topology file upload field. For molecular
-dynamics, set the periodic boundary conditions, ensemble, temperature,
-pressure (for NPT) and output interval. If the system contains charged
+dynamics, set the ensemble, temperature, pressure (for NPT) and output
+interval. You can also set the energy and velocity output intervals and
+the random seed. Velocities are saved only if you enter an interval. The
+only periodic boundary condition is “xyz (all directions)”. If the system contains charged
 molecules, enter the charge for each species in “Net Charge per Species”.
 See <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p></td>
 </tr>
@@ -1836,7 +1838,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xyz</span></code></p></td>
 <td><p>required</p></td>
-<td><p>xyz (all directions) (<code class="docutils literal notranslate"><span class="pre">xyz</span></code>) / xy (z non-periodic) (<code class="docutils literal notranslate"><span class="pre">xy</span></code>) / no (non-periodic) (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>xyz (all directions) (<code class="docutils literal notranslate"><span class="pre">xyz</span></code>)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2043,7 +2045,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xyz</span></code></p></td>
 <td><p>required</p></td>
-<td><p>xyz (all directions) (<code class="docutils literal notranslate"><span class="pre">xyz</span></code>) / xy (z non-periodic) (<code class="docutils literal notranslate"><span class="pre">xy</span></code>) / no (non-periodic) (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>xyz (all directions) (<code class="docutils literal notranslate"><span class="pre">xyz</span></code>)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2260,7 +2262,64 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <td><p>Integer</p></td>
 <td><p>steps</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
-<td><p>at least 1, required</p></td>
+<td><p>1 to 2147483647, required</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Energy Output Frequency (blank: same as Output Frequency)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_energy_freq</span></code></p></td>
+<td><p>Integer</p></td>
+<td><p>steps</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>1 to 2147483647</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Velocity Output Frequency (blank: not saved)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_velocity_freq</span></code></p></td>
+<td><p>Integer</p></td>
+<td><p>steps</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>1 to 2147483647</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Random Seed (blank: random each run)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_random_seed</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>0 to 2147483647</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -5471,12 +5530,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC Spin Constraint Potential</p></td>
@@ -5489,7 +5548,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -5516,7 +5575,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -6060,7 +6119,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p>at least 1, required</p></td>
+<td><p>1 to 19, required</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -6309,12 +6368,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC Spin Constraint Potential</p></td>
@@ -6327,7 +6386,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -6354,7 +6413,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -6736,7 +6795,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RFC5</span></code></p></td>
 <td><p>required</p></td>
-<td><p>Lattice Only, Steepest Descent (OptC1) (<code class="docutils literal notranslate"><span class="pre">OptC1</span></code>) / |a1|=|a2|≠|a3|, Steepest Descent (OptC4) (<code class="docutils literal notranslate"><span class="pre">OptC4</span></code>) / Lattice+Internal, Steepest Descent (OptC5) (<code class="docutils literal notranslate"><span class="pre">OptC5</span></code>) / Lattice+Internal, RF/DIIS/BFGS (RFC5) (<code class="docutils literal notranslate"><span class="pre">RFC5</span></code>)</p></td>
+<td><p>Lattice Only, Steepest Descent (OptC1) (<code class="docutils literal notranslate"><span class="pre">OptC1</span></code>) / Lattice Only, Fixed Cell Angles, Steepest Descent (OptC2) (<code class="docutils literal notranslate"><span class="pre">OptC2</span></code>) / |a1|=|a2|=|a3|, Fixed Cell Angles, Steepest Descent (OptC3) (<code class="docutils literal notranslate"><span class="pre">OptC3</span></code>) / |a1|=|a2|≠|a3|, Fixed Cell Angles, Steepest Descent (OptC4) (<code class="docutils literal notranslate"><span class="pre">OptC4</span></code>) / Lattice+Internal, Steepest Descent (OptC5) (<code class="docutils literal notranslate"><span class="pre">OptC5</span></code>) / Lattice+Internal, RF/DIIS/BFGS (RFC5) (<code class="docutils literal notranslate"><span class="pre">RFC5</span></code>)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -6750,7 +6809,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p>at least 1, required</p></td>
+<td><p>1 to 19, required</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -6999,12 +7058,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC Spin Constraint Potential</p></td>
@@ -7017,7 +7076,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -7044,7 +7103,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -7478,12 +7537,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-even"><td><p>NC Spin Constraint Potential</p></td>
@@ -7496,7 +7555,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -7523,7 +7582,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -8172,12 +8231,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-even"><td><p>NC Spin Constraint Potential</p></td>
@@ -8190,7 +8249,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -8217,7 +8276,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -8853,12 +8912,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-even"><td><p>NC Spin Constraint Potential</p></td>
@@ -8871,7 +8930,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -8898,7 +8957,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -9455,6 +9514,39 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </ul>
 </td>
 </tr>
+<tr class="row-even"><td><p>Max Optimization Steps</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_max_steps</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>1 to 2000, required</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Force Convergence Threshold</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_force_convergence</span></code></p></td>
+<td><p>Number (exponential notation)</p></td>
+<td><p>eV/Å</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0154</span></code></p></td>
+<td><p>at least 1e-06</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 <tr class="row-even"><td><p>SCF Convergence Threshold (Energy)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
 <td><p>Number (exponential notation)</p></td>
@@ -9513,12 +9605,12 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>Disabled</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True (<code class="docutils literal notranslate"><span class="pre">True</span></code>) / False (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p></td>
+<td><p>On (<code class="docutils literal notranslate"><span class="pre">on</span></code>) / Off (<code class="docutils literal notranslate"><span class="pre">off</span></code>)</p></td>
 <td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)”</p></td>
 </tr>
 <tr class="row-even"><td><p>NC Spin Constraint Potential</p></td>
@@ -9531,7 +9623,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“NC Spin Constraint” is “on”</p></td>
+<td><p>“Spin” is “Non-collinear (Spin-Orbit Interaction)” and “NC Spin Constraint” is “On”</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM Direction</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -9558,7 +9650,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>“ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
+<td><p>“Effective Screening Medium” is “Enabled” and “ESM Boundary Condition” is “on4 (metal-z-metal with E field)”</p></td>
 </tr>
 </tbody>
 </table>
@@ -9588,6 +9680,42 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </tr>
 </thead>
 <tbody>
+<tr class="row-even"><td><p>DIIS History</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_diis_history</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>1 to 19, required</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Start DIIS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_start_diis</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>at least 1, required</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 <tr class="row-even"><td><p>Mixing Type</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_mixing_type</span></code></p></td>
 <td><p>Selection</p></td>
@@ -12456,6 +12584,39 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 </ul>
 </td>
 </tr>
+<tr class="row-odd"><td><p>Max Path Optimization Steps</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nstep_path</span></code></p></td>
+<td><p>Integer</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>1 to 500</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>Path Convergence Threshold</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code></p></td>
+<td><p>Number</p></td>
+<td><p>eV/Å</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>0.005 to 0.1</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -13569,7 +13730,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 <li></li>
 </ul>
 </td>
-<td><p>None (<code class="docutils literal notranslate"><span class="pre">no</span></code>) / Simple (<code class="docutils literal notranslate"><span class="pre">simple</span></code>) / Crystal (<code class="docutils literal notranslate"><span class="pre">crystal</span></code>) / One-dim (<code class="docutils literal notranslate"><span class="pre">one-dim</span></code>) / Zero-dim (<code class="docutils literal notranslate"><span class="pre">zero-dim</span></code>)</p></td>
+<td><p>No (<code class="docutils literal notranslate"><span class="pre">no</span></code>) / Simple (<code class="docutils literal notranslate"><span class="pre">simple</span></code>) / Crystal (<code class="docutils literal notranslate"><span class="pre">crystal</span></code>) / One-dim (<code class="docutils literal notranslate"><span class="pre">one-dim</span></code>) / Zero-dim (<code class="docutils literal notranslate"><span class="pre">zero-dim</span></code>)</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17678,7 +17839,7 @@ and identifies each element. Enter the corresponding index in “Absorber Atom I
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

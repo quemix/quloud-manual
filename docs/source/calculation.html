@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -39,7 +39,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -210,7 +210,7 @@
 <span id="job-section"></span><h1><span class="section-number">9. </span>計算 Job の登録<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
+<p>本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -362,7 +362,7 @@ Material では選択できません。テナントに割り当てられてい�
 </thead>
 <tbody>
 <tr class="row-even"><td><p>GROMACS</p></td>
-<td><p>力場・電荷・トポロジーは入力構造から自動で作成されます。トポロジーファイルをアップロードする欄はありません。分子動力学では、周期境界条件、アンサンブル、温度、圧力（NPT のとき）、出力間隔を指定します。電荷を持つ分子を含む系では「正味電荷（分子種ごと）」で分子種ごとの電荷を指定します（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章）。</p></td>
+<td><p>力場・電荷・トポロジーは入力構造から自動で作成されます。トポロジーファイルをアップロードする欄はありません。分子動力学では、アンサンブル、温度、圧力（NPT のとき）、出力間隔を指定します。必要に応じて、エネルギーと速度の保存間隔、乱数のシードも指定できます（速度は、保存間隔を入力したときだけ保存されます）。周期境界条件は「xyz（全方向周期）」だけです。電荷を持つ分子を含む系では「正味電荷（分子種ごと）」で分子種ごとの電荷を指定します（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の章）。</p></td>
 </tr>
 <tr class="row-odd"><td><p>HybMD</p></td>
 <td><p>「元素ごとの擬ポテンシャル / Core Width」で、元素ごとにファイルを選びます。
@@ -1849,7 +1849,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xyz</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>xyz（全方向周期）（<code class="docutils literal notranslate"><span class="pre">xyz</span></code>） / xy（z方向非周期）（<code class="docutils literal notranslate"><span class="pre">xy</span></code>） / no（非周期）（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>xyz（全方向周期）（<code class="docutils literal notranslate"><span class="pre">xyz</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2056,7 +2056,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xyz</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>xyz（全方向周期）（<code class="docutils literal notranslate"><span class="pre">xyz</span></code>） / xy（z方向非周期）（<code class="docutils literal notranslate"><span class="pre">xy</span></code>） / no（非周期）（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>xyz（全方向周期）（<code class="docutils literal notranslate"><span class="pre">xyz</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -2273,7 +2273,64 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>整数</p></td>
 <td><p>steps</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
-<td><p>1 以上、必須</p></td>
+<td><p>1 以上 2147483647 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>エネルギーの保存間隔（空欄なら出力間隔と同じ）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_energy_freq</span></code></p></td>
+<td><p>整数</p></td>
+<td><p>steps</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>1 以上 2147483647 以下</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>速度の保存間隔（空欄なら保存しない）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_velocity_freq</span></code></p></td>
+<td><p>整数</p></td>
+<td><p>steps</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>1 以上 2147483647 以下</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>乱数のシード（空欄なら毎回変える）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gromacs_random_seed</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>0 以上 2147483647 以下</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -5484,12 +5541,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -5502,7 +5559,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -5529,7 +5586,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -6073,7 +6130,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p>1 以上、必須</p></td>
+<td><p>1 以上 19 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -6322,12 +6379,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -6340,7 +6397,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -6367,7 +6424,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -6749,7 +6806,7 @@ Job を登録する前にご確認ください。</p></li>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RFC5</span></code></p></td>
 <td><p>必須</p></td>
-<td><p>格子のみ・最急降下（OptC1）（<code class="docutils literal notranslate"><span class="pre">OptC1</span></code>） / |a1|=|a2|≠|a3|・最急降下（OptC4）（<code class="docutils literal notranslate"><span class="pre">OptC4</span></code>） / 格子＋内部座標・最急降下（OptC5）（<code class="docutils literal notranslate"><span class="pre">OptC5</span></code>） / 格子＋内部座標・RF/DIIS/BFGS（RFC5）（<code class="docutils literal notranslate"><span class="pre">RFC5</span></code>）</p></td>
+<td><p>格子のみ・最急降下（OptC1）（<code class="docutils literal notranslate"><span class="pre">OptC1</span></code>） / 格子のみ・格子角を固定・最急降下（OptC2）（<code class="docutils literal notranslate"><span class="pre">OptC2</span></code>） / |a1|=|a2|=|a3|・格子角を固定・最急降下（OptC3）（<code class="docutils literal notranslate"><span class="pre">OptC3</span></code>） / |a1|=|a2|≠|a3|・格子角を固定・最急降下（OptC4）（<code class="docutils literal notranslate"><span class="pre">OptC4</span></code>） / 格子＋内部座標・最急降下（OptC5）（<code class="docutils literal notranslate"><span class="pre">OptC5</span></code>） / 格子＋内部座標・RF/DIIS/BFGS（RFC5）（<code class="docutils literal notranslate"><span class="pre">RFC5</span></code>）</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -6763,7 +6820,7 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
-<td><p>1 以上、必須</p></td>
+<td><p>1 以上 19 以下、必須</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -7012,12 +7069,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -7030,7 +7087,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -7057,7 +7114,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -7491,12 +7548,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -7509,7 +7566,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -7536,7 +7593,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -8185,12 +8242,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -8203,7 +8260,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -8230,7 +8287,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -8866,12 +8923,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -8884,7 +8941,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -8911,7 +8968,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -9468,6 +9525,39 @@ Job を登録する前にご確認ください。</p></li>
 </ul>
 </td>
 </tr>
+<tr class="row-even"><td><p>最適化最大ステップ数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_max_steps</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>1 以上 2000 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>力の収束閾値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt_force_convergence</span></code></p></td>
+<td><p>数値（指数表記）</p></td>
+<td><p>eV/Å</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0154</span></code></p></td>
+<td><p>1e-06 以上</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 <tr class="row-even"><td><p>SCF 収束閾値（エネルギー）</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">scf_convergence_ene</span></code></p></td>
 <td><p>数値（指数表記）</p></td>
@@ -9526,12 +9616,12 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>無効</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
 </td>
-<td><p>True（<code class="docutils literal notranslate"><span class="pre">True</span></code>） / False（<code class="docutils literal notranslate"><span class="pre">False</span></code>）</p></td>
+<td><p>On（<code class="docutils literal notranslate"><span class="pre">on</span></code>） / Off（<code class="docutils literal notranslate"><span class="pre">off</span></code>）</p></td>
 <td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」のとき</p></td>
 </tr>
 <tr class="row-even"><td><p>NC スピン拘束ポテンシャル</p></td>
@@ -9544,7 +9634,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「NC スピン拘束」が「on」のとき</p></td>
+<td><p>「スピン」が「ノンコリニア（スピン軌道相互作用）」、かつ「NC スピン拘束」が「On」のとき</p></td>
 </tr>
 <tr class="row-odd"><td><p>ESM 方向</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_esm_dir</span></code></p></td>
@@ -9571,7 +9661,7 @@ Job を登録する前にご確認ください。</p></li>
 <li></li>
 </ul>
 </td>
-<td><p>「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
+<td><p>「有効遮蔽媒質」が「有効」、かつ「ESM境界条件」が「on4 (metal-z-metal with E field)」のとき</p></td>
 </tr>
 </tbody>
 </table>
@@ -9601,6 +9691,42 @@ Job を登録する前にご確認ください。</p></li>
 </tr>
 </thead>
 <tbody>
+<tr class="row-even"><td><p>DIIS 履歴数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_diis_history</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>1 以上 19 以下、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>DIIS 開始ステップ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmx_start_diis</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>1 以上、必須</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
 <tr class="row-even"><td><p>ミキシング手法</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">openmx_mixing_type</span></code></p></td>
 <td><p>選択</p></td>
@@ -12460,6 +12586,39 @@ Job を登録する前にご確認ください。</p></li>
 <td><p>eV/Å²</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
 <td><p>0.01 以上</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>経路の最適化の最大反復数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nstep_path</span></code></p></td>
+<td><p>整数</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span></code></p></td>
+<td><p>1 以上 500 以下</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>経路の収束の閾値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code></p></td>
+<td><p>数値</p></td>
+<td><p>eV/Å</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>0.005 以上 0.1 以下</p></td>
 <td><ul class="simple">
 <li></li>
 </ul>
@@ -17691,7 +17850,7 @@ Job を登録する前にご確認ください。</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 02, 2026
+      <span class="lastupdated">最終更新: 12月 23, 2026
       </span></p>
   </div>
 

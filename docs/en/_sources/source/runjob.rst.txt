@@ -6,7 +6,7 @@ Running calculation Jobs
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 ------------------------------
 Overview
@@ -353,6 +353,11 @@ A positive random seed normally increases by 1. A zero or blank seed stays
 as it was. See "Notes on HybMD" in :doc:`specifications`.
 
 "Continue Job" appears only for eligible Jobs.
+
+Magnetic Monte Carlo in Quloud-Mag has no "Continue Job". Instead, you may be able to continue a
+"Timeout" or "Cancelled" Job by copying it with "Copy Job" (choose "Output files" as the
+source) and running the copy. For the conditions, see "Notes on Quloud-Mag" in
+:doc:`specifications`.
 
 ------------------------------
 Point consumption

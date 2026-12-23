@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -38,7 +38,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -121,7 +121,7 @@
 <span id="material-create"></span><h1><span class="section-number">6. </span>Registering a Material<a class="headerlink" href="#registering-a-material" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).</p>
 </div>
 <section id="overview">
 <h2><span class="section-number">6.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
@@ -186,10 +186,10 @@ and <code class="docutils literal notranslate"><span class="pre">MOL</span></cod
 <td><p>Optional. The description appears on the Material details screen.</p></td>
 </tr>
 <tr class="row-even"><td><p>“Software”</p></td>
-<td><p>Leave the default, “None”, to register just the Material. <strong>Selecting software also creates a calculation Job.</strong> See <a class="reference internal" href="#create-a-job-together-with-a-material-from-input-files">Create a Job together with a Material from input files</a> below.</p></td>
+<td><p>Leave the default, “None”, to register just the Material. <strong>Selecting software also creates a calculation Job.</strong> See <a class="reference internal" href="#create-a-job-together-with-a-material-from-input-files">Create a Job together with a Material from input files</a> below. While a structure from a database search is selected, this field is fixed at “None”.</p></td>
 </tr>
 <tr class="row-odd"><td><p>“Atomic Structures”</p></td>
-<td><p>Use one of the three buttons to choose a structure or upload files. The names of your selections appear below the buttons.</p></td>
+<td><p>Use one of the three buttons to choose a structure or upload files. The names of your selections appear below the buttons. You can use either database searches or uploaded files, not both. To switch, remove the structures or files you selected.</p></td>
 </tr>
 </tbody>
 </table>
@@ -345,7 +345,8 @@ the structure, Material registration fails with an error.</p>
 <p>To calculate with input files you prepared yourself, instead of setting the
 conditions in “Create Job”, choose the corresponding option under “Software”
 and upload the files. <strong>Quloud creates both the Material and a Job that uses
-those files directly.</strong></p>
+those files directly.</strong> Database searches are unavailable while an engine is
+selected. To use them, set “Software” back to “None”.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40.0%" />
@@ -413,7 +414,7 @@ If you cannot view one of those Jobs from any Project you belong to, you cannot 
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -38,7 +38,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -124,7 +124,7 @@
 <h1><span class="section-number">15. </span>Specifications<a class="headerlink" href="#specifications" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).</p>
 </div>
 <section id="engines-and-workflows">
 <h2><span class="section-number">15.1. </span>Engines and workflows<a class="headerlink" href="#engines-and-workflows" title="Link to this heading"></a></h2>
@@ -533,7 +533,31 @@ elements. When creating or running a Job, check Tables 1 and 2 in the
 <a class="reference external" href="https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf">OpenMX Ver.3.9 User’s Manual (Japanese)</a>.</p>
 <p><strong>For Exchange Coupling Parameters, use at least two MPI processes.</strong>
 The calculation gives an error with one process. The CPU and HPC cards in simple
-settings already use at least two. In advanced settings, keep “MPI processes” at 2 or more.</p>
+settings already use at least two. In advanced settings, keep “MPI processes” at 2 or more.
+In Step 1 (SCF), set “Spin” to “Spin-Polarized (Non-degenerate)” or “Non-collinear
+(Spin-Orbit Interaction)”. You cannot create the Job with “Non-magnetic (Degenerate)”.</p>
+<p>Note the following when you fill in the form.</p>
+<ul class="simple">
+<li><p>For Electronic Band Structure, set “Eigenvalue Solver” to “Band”. “Cluster” cannot
+calculate bands along a k-point path.</p></li>
+<li><p>For Density of States (DOS), set each “DOS k-grid” value to at least the “SCF k-grid”
+value for the same axis. “DOS Energy Range (max)” must be greater than
+“DOS Energy Range (min)”.</p></li>
+<li><p>For Lattice Optimization, use the “OptC3” algorithm only for structures whose three
+lattice vectors are equivalent, such as cubic crystals. With other structures, the
+calculation stops partway or does not converge. Use “OptC4” for structures in which
+a1 and a2 are equivalent.</p></li>
+<li><p>Setting “NC Spin Constraint” to “On” applies no constraint. There is no field yet for
+the constraint direction of each atom, so the calculation runs unconstrained.</p></li>
+</ul>
+<p>If Geometry Optimization, Lattice Optimization or NEB does not converge within “Max
+Optimization Steps”, the Job status changes to “Failed”. For Geometry Optimization and
+Lattice Optimization, no message says that the calculation did not converge. If one of
+these Jobs fails, check whether the maximum number of steps was large enough.</p>
+<p><strong>In Ver.7.0.4, the total density of states (tdos) appears as a horizontal line at zero
+in plots from spin-polarized Density of States (DOS) calculations.</strong> The curves for up
+spin (<code class="docutils literal notranslate"><span class="pre">dos1</span></code>) and down spin (<code class="docutils literal notranslate"><span class="pre">dos2</span></code>, plotted as negative values) are correct. To
+obtain the total, subtract <code class="docutils literal notranslate"><span class="pre">dos2</span></code> from <code class="docutils literal notranslate"><span class="pre">dos1</span></code>.</p>
 </section>
 <section id="notes-on-rsdft">
 <h4><span class="section-number">15.3.3.3. </span>Notes on RSDFT<a class="headerlink" href="#notes-on-rsdft" title="Link to this heading"></a></h4>
@@ -548,6 +572,15 @@ gave this error. The calculation ran with 4 processes (2×2×1) and with
 least one projector. For more parallelism, keep that process count and increase
 the number of OpenMP threads.</p>
 <p>When creating an RSDFT Job from input files, you can upload the initial spin file <code class="docutils literal notranslate"><span class="pre">fort.980</span></code> along with <code class="docutils literal notranslate"><span class="pre">rsdft.in</span></code> and <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code>.</p>
+<p>For First-Principles MD, “CPMD (Car-Parrinello)” under “MD Method” requires a 1×1×1
+k-grid (the Γ point only). You cannot create the Job with any other k-grid. Set every
+k-grid value to 1 or choose “BOMD (Born-Oppenheimer)”. The default “Timestep” is
+0.5 fs for BOMD and 0.01 fs for CPMD.</p>
+<p><strong>In Ver.7.0.4, the total density of states (tdos) is incorrect in plots from
+spin-polarized Density of States (DOS) calculations.</strong> The plot shows the difference
+between the up-spin and down-spin densities instead of their sum, so values can be
+negative. The curves for up spin (<code class="docutils literal notranslate"><span class="pre">dos1</span></code>) and down spin (<code class="docutils literal notranslate"><span class="pre">dos2</span></code>, plotted as negative
+values) are correct. To obtain the total, subtract <code class="docutils literal notranslate"><span class="pre">dos2</span></code> from <code class="docutils literal notranslate"><span class="pre">dos1</span></code>.</p>
 </section>
 <section id="notes-on-lammps">
 <h4><span class="section-number">15.3.3.4. </span>Notes on LAMMPS<a class="headerlink" href="#notes-on-lammps" title="Link to this heading"></a></h4>
@@ -631,6 +664,9 @@ also prevent the electrostatic energy from converging in a sparse system
 with few molecules. In “Add Cell”, you can set the padding around the
 molecule. The default is 35 Å. Materials created with “Add Cell” before
 Ver.7.0.2 have 10 Å of padding and may have a cell that is too small.</p>
+<p>“Periodic Boundary Conditions” offers only “xyz (all directions)”. A Job saved with xy
+or no in Ver.7.0.3 or earlier fails if you run it as it is. In “Edit Job”, select
+“xyz (all directions)” and save the Job before you run it.</p>
 <p>If the structure contains an unsupported element, you can still create the Job, but
 it fails with an error when you run it.</p>
 <p>Automatic topology generation can take up to about 10 minutes per molecular
@@ -663,7 +699,18 @@ more nodes in the HPC category, it uses only the first.</p>
 process. In the CPU category, if you leave the thread count at its default
 of 1, the MPI process setting determines the number of OpenMP threads.
 The GPU category sets the MPI process count to 1.</p>
+<p>For Machine-Learning Potential MD with the NVT ensemble, use a structure with at least
+two atoms. You cannot create the Job for a structure with a single atom because the
+Langevin method, which controls the temperature, cannot handle it.</p>
+<p>“Timestep” is in fs, with a default of 1.0. In Ver.6.1.2 it was in ps, with a default of
+0.001. To reuse an earlier value, multiply it by 1000.</p>
 <p><strong>For “NEB (Nudged Elastic Band)”, choose initial and final structures with matching lattice vectors in the periodic directions.</strong></p>
+<p><strong>In Ver.7.0.4, the “Saddle point image index” and the activation energies from NEB can
+refer to different images.</strong> This happens when the initial or final state has a higher
+energy than every intermediate image. Quloud selects the saddle point from the
+intermediate images only, but calculates the activation energies from the highest energy
+among all images, including both ends. To check the energy of each image, see
+<code class="docutils literal notranslate"><span class="pre">energies_eV</span></code> in the output file <code class="docutils literal notranslate"><span class="pre">neb_summary.json</span></code>.</p>
 <p>ASE reads the structure file <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> as a CIF file. If it lists
 symmetry operations (<code class="docutils literal notranslate"><span class="pre">_symmetry_equiv_pos_as_xyz</span></code>) but gives neither the
 space group name (<code class="docutils literal notranslate"><span class="pre">_symmetry_space_group_name_H-M</span></code>) nor its number
@@ -676,10 +723,14 @@ that new Material.</p>
 </section>
 <section id="notes-on-flare">
 <h4><span class="section-number">15.3.3.8. </span>Notes on FLARE<a class="headerlink" href="#notes-on-flare" title="Link to this heading"></a></h4>
-<p>To select “Restart”, open the previous FLARE Job with “Copy Job” and choose
-“Output files” as the copy source. If any required restart checkpoint files
-are missing from the inputs, the form explains why when you create or edit
-the Job.</p>
+<p>To restart a previous calculation, follow these steps.</p>
+<ol class="arabic simple">
+<li><p>Copy the previous FLARE Job with “Copy Job”. Choose “Output files” as the source.</p></li>
+<li><p>Open “Edit Job” for the copy and select “Restart” under “OTF Mode”.</p></li>
+</ol>
+<p>“Restart” is available only when you edit a Job that has the restart checkpoint. You
+cannot select it when creating a new Job. If any required checkpoint files are missing,
+the form explains why when you save the Job.</p>
 <p>For “Number of Steps”, enter the total including steps already completed.
 It must exceed the step reached in the previous Job. Of the on-the-fly
 (OTF) settings, you can change the step count and “Write Model Verbosity”.
@@ -687,6 +738,8 @@ Fields such as the time step, temperature and uncertainty threshold are
 disabled. The calculation uses the values from the previous Job’s checkpoint.
 Specify the Quantum ESPRESSO settings for the reference calculation in the
 new Job.</p>
+<p>If “MD Engine” is “Langevin” (the default), use a structure with at least two atoms. With
+a single atom, an error appears when you create the Job or save it in “Edit Job”.</p>
 <p><strong>Per-atom constraints and initial spin are unavailable for “On-the-fly Machine-Learning Potential Generation”.</strong></p>
 <p>FLARE also uses ASE to read <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code>. If the log shows
 <code class="docutils literal notranslate"><span class="pre">SpacegroupValueError</span></code> because space group information is missing,
@@ -697,6 +750,10 @@ follow the steps in <a class="reference internal" href="#notes-on-ase">Notes on 
 <p>Increasing the thread count does not shorten calculation time and can make
 the calculation take longer. To shorten the run, increase the MPI process
 count.</p>
+<p>MD calculations need a structure with at least two atoms. With a single atom, as in the
+primitive cell of face-centered cubic Ni, an error appears when you create the Job, save
+it in “Edit Job” or continue it with “Continue Job”. In the Modeler, convert the
+structure to a conventional cell or a supercell and use that Material.</p>
 <p>The only supported choice under “MLIP Device” is the CPU. You cannot select a GPU.</p>
 <p>In “Edit Job”, if you replace just one of the continuation files (trajectory
 or density), the other field does not show which file is already attached.
@@ -788,8 +845,36 @@ relativistic (FREL) JXC calculation. This also enables “Simulation cell”,
 which defaults to “Same cell as JXC”. Select the option beginning
 “Conventional cell” to apply the supercell replication factors n1 through n3
 to the conventional cell.</p>
-<p>LLG Dynamics can run directly from the Material’s structure without a prior
-SPRKKR calculation. Set “Time Step” to at most the simulation time. Set
+<p><strong>If a Magnetic Monte Carlo Job run in Ver.7.0.4 or later ends as “Timeout” or
+“Cancelled”, you can continue it from where it stopped under the conditions below.</strong>
+Copy the Job with “Copy Job”, choose “Output files” as the
+source, and run the copy without changing its inputs. The calculation proceeds in sets,
+each a combination of one temperature, one magnetic field and one sample. The copy
+calculates only the sets that did not finish.</p>
+<ul class="simple">
+<li><p>“Number of Samples” is the only input you can change. If you increase it, the copy
+calculates only the added sets. If you change any other input, the calculation starts
+from the beginning.</p></li>
+<li><p>If the total number of sets (temperatures × magnetic fields × samples) does not exceed
+the number of MPI processes, a Job that stops partway leaves no results to continue
+from. The default inputs give 13 sets (13 temperatures, one field and one sample).</p></li>
+<li><p>To keep files with averages up to the point where the Job stopped, set “Number of
+Samples” to 2 or more and make the total number of sets several times the number of
+MPI processes. Result cards appear only for Jobs with the status “Succeeded”.</p></li>
+<li><p>When a Job continues an earlier calculation, its log shows
+<code class="docutils literal notranslate"><span class="pre">heis_progress:</span> <span class="pre">resume:</span> <span class="pre">done=&lt;finished</span> <span class="pre">sets&gt;/&lt;total</span> <span class="pre">sets&gt;</span></code>.</p></li>
+<li><p>To start over, choose “Input files” as the source in “Copy Job”. If the inputs of the
+copy include the progress record <code class="docutils literal notranslate"><span class="pre">heis_progress.log</span></code>, delete it in “Files” before you
+run the Job. The record is included when you copy a Job that itself continued an
+earlier calculation.</p></li>
+</ul>
+<p><strong>In Ver.7.0.4, the total energy from Magnetic Monte Carlo is always zero.</strong> This applies
+to the output files as well as the plot.</p>
+<p>LLG Dynamics uses only the physical quantities you enter, such as M0, A0, the anisotropy
+constants and alpha, and the mesh. <strong>It does not use the structure or composition of the
+selected Material.</strong> With the default values, every Material gives the same result. Enter
+values that suit your Material. You can also derive them from SPR-KKR results.</p>
+<p>Set “Time Step” to at most the simulation time. Set
 “Thermalization Time” to zero to skip thermalization or to at least one
 time step to use it. For an alternating magnetic field, choose a time step
 that gives more than two steps per period.</p>
@@ -810,7 +895,7 @@ that gives more than two steps per period.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

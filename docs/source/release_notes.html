@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -38,7 +38,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -100,14 +100,119 @@
 <h1><span class="section-number">16. </span>変更履歴<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 2 日です。
-Ver.7.0.3 の項には、Ver.7.0.2 と比べて利用者から見える変更を記載しています。
-Ver.7.0.2 と Ver.7.0.1 の各項もそれぞれ直前の版と比較し、Ver.7.0 の項は Ver.6.1.2 と比較しています。</p>
+<p>本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。
+Ver.7.0.4 の項には、Ver.7.0.3 と比べて利用者から見える変更を記載しています。
+Ver.7.0.3、Ver.7.0.2、Ver.7.0.1 の各項もそれぞれ直前の版と比較し、Ver.7.0 の項は Ver.6.1.2 と比較しています。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
 </div>
+<p><strong>Ver.7.0.4</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>招待画面</p>
+<ul class="simple">
+<li><p>招待メールを送れなかった場合に、「承認」を押しても何も起きないように見える問題を解消。送れなかった理由を表示し、招待を承認前の状態に戻すよう変更（時間をおいて、もう一度「承認」を押せる）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Material の登録</p>
+<ul class="simple">
+<li><p>Material の作成で、データベースの検索と、ソフトウェアの選択・ファイルのアップロードを同時に指定できないよう変更（以前は両方を指定できたが、検索で選んだ構造は使われなかった）</p></li>
+<li><p>「結晶を検索」で、検索語が空白や「,」だけのときに検索が始まり、いつまでも結果が返らないことがある問題を解消（空白だけのときは「検索」を押せず、「,」だけのときなどはエラーを表示）</p></li>
+<li><p>「結晶を検索」で「サイト数」を × で消してから検索すると、読み込み中の表示のまま終わらない問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>モデリング画面</p>
+<ul class="simple">
+<li><p>「分子を追加」で構造のファイルが無い Material を選ぶとエラーになる問題を解消（追加できない理由を表示）</p></li>
+<li><p>「Packmol」で分子を詰められなかったとき、画面に何も表示されない問題を解消（理由と、分子数や許容差などの直し方を表示）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>計算 Job の登録</p>
+<ul class="simple">
+<li><p>数値の入力欄の ▲▼ で増減する幅を、値の大きさと項目に合わせるよう変更（以前は小さい値の欄でも 1 や 0.1 ずつ変わる欄があった）。増減したときに端数の誤差が出ないようにした</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>ヘッダーメニュー</p>
+<ul class="simple">
+<li><p>プロフィールのパスワード変更ダイアログと、変更後に表示されるメッセージが英語のままだった問題を解消（日本語の画面では日本語で表示）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>全般</p>
+<ul class="simple">
+<li><p>計算ソフト OpenMX・RSDFT・ASE（構造最適化・格子定数最適化・機械学習ポテンシャル MD・NEB）を利用できるよう変更</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>NEB で「経路の最適化の最大反復数」と「経路の収束の閾値」を設定できるよう変更（既定値はこれまで使われていた 50 と 0.05 eV/Å）</p></li>
+<li><p>スメアリングを使った計算の「SCF」カードに、「スメアリングの寄与（−TS）」と「内部エネルギー U（F+TS）」を追加（占有数を固定した計算では表示されない。既存の Job では「結果を解析」を押すと追加される）</p></li>
+<li><p>英語の画面で、フォノン計算の音響和則補正の選択肢「なし」の名前が正しく表示されない問題を解消</p></li>
+<li><p>スピン偏極なしの状態密度計算（DOS）のグラフで、同じ値の線が 2 本重なって表示される問題を解消</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>古典分子動力学の結果に、圧力・体積・密度の時間発展のグラフを追加（既存の Job では「結果を解析」を押すと追加される）</p></li>
+<li><p>古典分子動力学で、乱数のシードと、エネルギー・速度の保存間隔を設定できるよう変更（空欄の場合、シードは実行のたびに変わり、エネルギーは出力間隔ごとに保存され、速度は保存されない）</p></li>
+<li><p>「周期境界条件」の選択肢を「xyz（全方向周期）」だけに変更（xy と no を選んだ計算は必ず失敗していた）。xy または no で保存した Job は、「ジョブを編集」で xyz を選び直して保存すると実行できる</p></li>
+<li><p>「出力間隔」に極端に大きい値を入力すると、別の値で計算される問題を解消（2147483647 を超える値を入力できないよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>FLARE</p>
+<ul class="simple">
+<li><p>再開用のファイルが無い Job でも「再開（Restart）」を選べる問題を解消（「ジョブをコピー」で前の Job の出力ファイルを写した Job の編集でだけ選べるよう変更）</p></li>
+<li><p>原子が 1 個の構造で「MD エンジン」に「Langevin」を選ぶと、計算が必ず失敗する問題に対応（Job の作成時や編集の保存時にエラーを表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quloud-Mag</p>
+<ul class="simple">
+<li><p>モンテカルロ磁性計算が時間切れやキャンセルで止まっても、それまでの結果を残すよう変更。「ジョブをコピー」（コピー元は「出力ファイル」）で写した Job を実行すると、続きから計算できる（組の総数〔温度の点数 × 磁場の点数 × サンプル数〕が MPI プロセス数以下の場合を除く。「仕様」の章を参照）</p></li>
+<li><p>LLG ダイナミクスの Job 作成画面に、選んだ Material の構造・組成は計算に使われないという注意書きを追加（計算の方法は変わらない）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>hybmd</p>
+<ul class="simple">
+<li><p>原子が 1 個の構造で分子動力学を実行すると、計算が必ず失敗するか、初期速度が正しくならない問題に対応（Job の作成、編集の保存、「Continue Job」の時点でエラーを表示するよう変更）</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
 <p><strong>Ver.7.0.3</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -1471,7 +1576,7 @@ Ver.7.0.2 と Ver.7.0.1 の各項もそれぞれ直前の版と比較し、Ver.7
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 02, 2026
+      <span class="lastupdated">最終更新: 12月 23, 2026
       </span></p>
   </div>
 

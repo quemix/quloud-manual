@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -39,7 +39,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -337,7 +337,7 @@
 <h1><span class="section-number">13. </span>Input/output files and logs<a class="headerlink" href="#input-output-files-and-logs" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).</p>
 </div>
 <p>Use this chapter to identify Job input files, output files and calculation logs for each
 engine.</p>
@@ -941,8 +941,8 @@ method.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">num_of_images</span></code> counts all images, including the initial and final structures.
 The default of five gives three intermediate images.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nstep_path</span></code> sets the maximum number of iterations.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code> sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nstep_path</span></code> sets the maximum number of iterations. Set it with “Max Path Optimization Steps” in the form. The default is 50.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">path_thr</span></code> sets the convergence threshold for the norm of the force perpendicular to the path, in eV/Å. Set it with “Path Convergence Threshold” in the form. The default is 0.05.</p></li>
 </ul>
 </li>
 <li><p>BEGIN_ENGINE_INPUT <span class="math notranslate nohighlight">\(\sim\)</span> END_ENGINE_INPUT</p>
@@ -1464,9 +1464,9 @@ profile. The following setting applies 1.0 GV/m (10⁹ V/m) along the a axis.</p
 <span class="c1">###</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">RF</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029953</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">10</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">4</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
 </div>
 <p>Geometry optimization adds the following settings.</p>
@@ -1481,11 +1481,11 @@ following). The default is <code class="docutils literal notranslate"><span clas
 default is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.criterion</span></code> sets the geometry convergence threshold. Optimization ends when
 the largest absolute force on an atom falls below this value. The default is
-0.00029953 Hartree/Bohr.</p></li>
+0.00029947 Hartree/Bohr (“Force Convergence Threshold” of 0.0154 eV/Å in the form).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.StartDIIS</span></code> sets the step at which DIIS, BFGS, RF or EF geometry optimization
-begins. Earlier steps use steepest descent. The default is <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+begins. Earlier steps use steepest descent. The default is <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.DIIS.History</span></code> sets the number of previous steps used for geometry
-optimization. The default is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
+optimization. The default is <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
 </ul>
 </li>
 </ul>
@@ -1558,9 +1558,9 @@ optimization. The default is <code class="docutils literal notranslate"><span cl
 <span class="c1">###</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">RFC5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029953</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">10</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">4</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
 </div>
 <p>Lattice optimization adds the following settings.</p>
@@ -1573,6 +1573,11 @@ options.</p>
 <div><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">OptC1</span></code> holds the atomic coordinates fixed and optimizes the lattice vectors
 without constraints, using steepest descent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OptC2</span></code> holds the fractional atomic coordinates and initial cell angles fixed.
+Steepest descent optimizes the three lattice vector lengths independently.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OptC3</span></code> holds the fractional atomic coordinates and initial cell angles fixed.
+Steepest descent optimizes the lattice vector lengths subject to <code class="docutils literal notranslate"><span class="pre">|a1|</span> <span class="pre">=</span> <span class="pre">|a2|</span> <span class="pre">=</span>
+<span class="pre">|a3|</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">OptC4</span></code> holds the atomic coordinates and initial cell angles fixed. Steepest
 descent optimizes the lattice vector lengths subject to <code class="docutils literal notranslate"><span class="pre">|a1|</span> <span class="pre">=</span> <span class="pre">|a2|</span> <span class="pre">≠</span>
 <span class="pre">|a3|</span></code>.</p></li>
@@ -1588,11 +1593,11 @@ constraints, using RF, DIIS and BFGS.</p></li>
 is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.criterion</span></code> sets the lattice convergence threshold. Optimization ends when
 the largest absolute force on an atom falls below this value. The default is
-0.00029953 Hartree/Bohr.</p></li>
+0.00029947 Hartree/Bohr (“Force Convergence Threshold” of 0.0154 eV/Å in the form).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.StartDIIS</span></code> sets the step at which RF, DIIS or BFGS lattice optimization
-begins. Earlier steps use steepest descent. The default is <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+begins. Earlier steps use steepest descent. The default is <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.DIIS.History</span></code> sets the number of previous steps used for lattice
-optimization. The default is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
+optimization. The default is <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
 </ul>
 </li>
 </ul>
@@ -1857,9 +1862,9 @@ zone in the density of states calculation.</p></li>
 <span class="n">scf</span><span class="o">.</span><span class="n">Electric</span><span class="o">.</span><span class="n">Field</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">0</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">NEB</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Number</span><span class="o">.</span><span class="n">Images</span> <span class="mi">3</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Spring</span><span class="o">.</span><span class="n">Const</span> <span class="mf">0.1</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Spring</span><span class="o">.</span><span class="n">Const</span> <span class="mf">0.5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.01</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
@@ -1878,12 +1883,12 @@ reactant.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Type</span></code> must be <code class="docutils literal notranslate"><span class="pre">NEB</span></code> for an NEB calculation.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Number.Images</span></code> counts only the intermediate images. Quloud’s default of five images includes both
 endpoints, so Quloud writes <code class="docutils literal notranslate"><span class="pre">3</span></code> to the OpenMX input file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Spring.Const</span></code> sets the spring constant. The default is <code class="docutils literal notranslate"><span class="pre">0.1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MD.NEB.Spring.Const</span></code> sets the spring constant. The default is <code class="docutils literal notranslate"><span class="pre">0.5</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.maxIter</span></code> sets the maximum number of energy path optimization iterations. The
 default is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.criterion</span></code> sets the energy path convergence threshold. Optimization ends
-when the largest absolute force on an atom falls below this value. The default is 0.01
-Hartree/Bohr.</p></li>
+when the largest absolute force on an atom falls below this value. The default is
+0.00029947 Hartree/Bohr (“Force Convergence Threshold” of 0.0154 eV/Å in the form).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.StartDIIS</span></code> sets the step at which hybrid optimization (DIIS + BFGS) starts
 for the energy path. Earlier steps use steepest descent. The default is <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MD.Opt.DIIS.History</span></code> sets the number of previous steps used for energy path
@@ -3965,6 +3970,9 @@ direction.</p>
 <section id="id21">
 <h3><span class="section-number">13.9.3. </span>Log<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
 <p>Quloud-Mag writes very little to the log. Check the output files to follow the calculation.</p>
+<p>Magnetic Monte Carlo writes the results of each finished set (one temperature, one magnetic
+field and one sample) to <code class="docutils literal notranslate"><span class="pre">heis_progress.log</span></code>. Quloud-Mag uses this file to continue a Job
+that stopped partway. See “Notes on Quloud-Mag” in <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p>
 </section>
 </section>
 <section id="input-and-output-files-registered-by-quloud">
@@ -4386,11 +4394,16 @@ Use the file name and role to identify the file.</p>
 <td><p>binary</p></td>
 </tr>
 <tr class="row-even"><td><p>Trajectory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nvt.trr</span></code></p></td>
+<td><p>Full-precision trajectory (written when the velocity output interval is set)</p></td>
+<td><p>binary</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trajectory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nvt.xtc</span></code></p></td>
 <td><p>Compressed trajectory</p></td>
 <td><p>binary</p></td>
 </tr>
-<tr class="row-odd"><td><p>Log</p></td>
+<tr class="row-even"><td><p>Log</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nvt.log</span></code></p></td>
 <td><p>MD log</p></td>
 <td><p>text</p></td>
@@ -7100,7 +7113,7 @@ Use the file name and role to identify the file.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

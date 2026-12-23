@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T15:00:09+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -39,7 +39,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -127,7 +127,7 @@
 <span id="runjob-section"></span><h1><span class="section-number">10. </span>計算 Job の実行<a class="headerlink" href="#job" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
+<p>本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -517,6 +517,8 @@ Status はソフトウェアによって異なります。</p>
 正の乱数シードは通常、元の値に 1 を足した値に変わります。0 または空欄の場合は変わりません
 （<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の「HybMD に関する注意事項」）。</p>
 <p>継続できない Job では「Continue Job」は表示されません。</p>
+<p>Quloud-Mag のモンテカルロ磁性計算には「Continue Job」がありません。代わりに、「Timeout」や「Cancelled」になった Job を「ジョブをコピー」（コピー元は「出力ファイル」）で写して実行すると、続きから計算できる場合があります。
+条件は <a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の「Quloud-Mag に関する注意事項」をご覧ください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -588,7 +590,7 @@ Job にだけ表示されます。実行し直したい場合は「ジョブを�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 02, 2026
+      <span class="lastupdated">最終更新: 12月 23, 2026
       </span></p>
   </div>
 

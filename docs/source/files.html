@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -40,7 +40,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -338,7 +338,7 @@
 <h1><span class="section-number">13. </span>入出力ファイルとログ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。</p>
+<p>本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。</p>
 </div>
 <p>ここでは、Job の入出力ファイルと計算ログについて、ソフトウェアごとに説明します。</p>
 <div class="line-block">
@@ -983,8 +983,8 @@ K_POINTS {crystal_b}
 <blockquote>
 <div><ul class="simple">
 <li><p>num_of_images：初期構造と終期構造を含むイメージの総数です。既定の 5 では、中間イメージは 3 個です。</p></li>
-<li><p>nstep_path：反復計算回数の上限</p></li>
-<li><p>path_thr：経路に垂直な力のノルムに対する収束しきい値（eV/Å）です。</p></li>
+<li><p>nstep_path：反復計算回数の上限です。画面の「経路の最適化の最大反復数」で指定します。既定値は 50 です。</p></li>
+<li><p>path_thr：経路に垂直な力のノルムに対する収束しきい値（eV/Å）です。画面の「経路の収束の閾値」で指定します。既定値は 0.05 です。</p></li>
 </ul>
 </div></blockquote>
 <ul class="simple">
@@ -1566,9 +1566,9 @@ K_POINTS {crystal_b}
 <span class="c1">###</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">RF</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029953</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">10</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">4</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
 </div>
 <p>構造最適化では、以下の設定が追加されています。</p>
@@ -1577,9 +1577,9 @@ K_POINTS {crystal_b}
 <ul>
 <li><p>MD.Type：原子構造最適化のタイプを指定します。Quloud では Opt（最急降下法）、DIIS（反復部分空間法）、BFGS（Broyden-Fletcher-Goldfarb-Shanno 法）、RF（合理的関数法）、EF（固有ベクトル追跡法）が選択できます。デフォルトでは RF となっています。</p></li>
 <li><p>MD.maxIter：原子構造最適化計算における最大の反復回数を指定します。デフォルトでは 100 となっています。</p></li>
-<li><p>MD.Opt.criterion：原子構造最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.00029953 Hartree/Bohr となっています。</p></li>
-<li><p>MD.Opt.StartDIIS：DIIS、BFGS、RF、EF による原子構造最適化を開始するステップを指定します。これらの方法を開始する以前のステップでは最急降下法が使用されます。デフォルトでは 10 となっています。</p></li>
-<li><p>MD.Opt.DIIS.History：原子構造最適化のために参照する過去のステップ数を指定します。デフォルトでは 4 となっています。</p></li>
+<li><p>MD.Opt.criterion：原子構造最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.00029947 Hartree/Bohr（画面の「力の収束閾値」で 0.0154 eV/Å）となっています。</p></li>
+<li><p>MD.Opt.StartDIIS：DIIS、BFGS、RF、EF による原子構造最適化を開始するステップを指定します。これらの方法を開始する以前のステップでは最急降下法が使用されます。デフォルトでは 5 となっています。</p></li>
+<li><p>MD.Opt.DIIS.History：原子構造最適化のために参照する過去のステップ数を指定します。デフォルトでは 3 となっています。</p></li>
 </ul>
 </li>
 </ul>
@@ -1655,9 +1655,9 @@ K_POINTS {crystal_b}
 <span class="c1">###</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">RFC5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029953</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">10</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">4</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
 </div>
 <p>格子定数最適化では、以下の設定が追加されています。</p>
@@ -1668,6 +1668,8 @@ K_POINTS {crystal_b}
 <blockquote>
 <div><ul class="simple">
 <li><p>OptC1：原子座標を固定したまま、格子ベクトルに拘束をかけずに最適化を行います。最適化は、最急降下法によって行われます。</p></li>
+<li><p>OptC2：原子座標（分率座標）を固定したまま、格子ベクトル間の角度を初期値に固定し、3 本の格子ベクトルの長さをそれぞれ独立に最適化します。最適化は、最急降下法によって行われます。</p></li>
+<li><p>OptC3：原子座標（分率座標）を固定したまま、格子ベクトル間の角度を初期値に固定し、格子ベクトルの長さを以下の拘束条件のもとで最適化します：|a1| = |a2| = |a3|。最適化は、最急降下法によって行われます。</p></li>
 <li><p>OptC4：原子座標を固定したまま、格子ベクトル間の角度を初期値に固定し、格子ベクトルの長さを以下の拘束条件のもとで最適化します：|a1| = |a2| ≠ |a3|。最適化は、最急降下法によって行われます。</p></li>
 <li><p>OptC5：原子座標、格子ベクトルともに拘束をかけずに同時に最適化を行います。最適化は、最急降下法によって行われます。</p></li>
 <li><p>RFC5：原子座標、格子ベクトルともに拘束をかけずに同時に最適化を行います。最適化は、RF 法、DIIS 法、BFGS 法によって行われます。</p></li>
@@ -1676,9 +1678,9 @@ K_POINTS {crystal_b}
 <p>デフォルトでは RFC5 となっています。</p>
 </li>
 <li><p>MD.maxIter：格子定数最適化計算における最大の反復回数を指定します。デフォルトでは 100 となっています。</p></li>
-<li><p>MD.Opt.criterion：格子定数最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.00029953 Hartree/Bohr となっています。</p></li>
-<li><p>MD.Opt.StartDIIS：RF、DIIS、BFGS による格子定数最適化を開始するステップを指定します。これらの方法を開始する以前のステップでは最急降下法が使用されます。デフォルトでは 10 となっています。</p></li>
-<li><p>MD.Opt.DIIS.History：格子定数最適化のために参照する過去のステップ数を指定します。デフォルトでは 4 となっています。</p></li>
+<li><p>MD.Opt.criterion：格子定数最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.00029947 Hartree/Bohr（画面の「力の収束閾値」で 0.0154 eV/Å）となっています。</p></li>
+<li><p>MD.Opt.StartDIIS：RF、DIIS、BFGS による格子定数最適化を開始するステップを指定します。これらの方法を開始する以前のステップでは最急降下法が使用されます。デフォルトでは 5 となっています。</p></li>
+<li><p>MD.Opt.DIIS.History：格子定数最適化のために参照する過去のステップ数を指定します。デフォルトでは 3 となっています。</p></li>
 </ul>
 </li>
 </ul>
@@ -1946,9 +1948,9 @@ K_POINTS {crystal_b}
 <span class="n">scf</span><span class="o">.</span><span class="n">Electric</span><span class="o">.</span><span class="n">Field</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">0</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Type</span> <span class="n">NEB</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Number</span><span class="o">.</span><span class="n">Images</span> <span class="mi">3</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Spring</span><span class="o">.</span><span class="n">Const</span> <span class="mf">0.1</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">NEB</span><span class="o">.</span><span class="n">Spring</span><span class="o">.</span><span class="n">Const</span> <span class="mf">0.5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">maxIter</span> <span class="mi">100</span>
-<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.01</span>
+<span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">criterion</span> <span class="mf">0.00029947</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">StartDIIS</span> <span class="mi">5</span>
 <span class="n">MD</span><span class="o">.</span><span class="n">Opt</span><span class="o">.</span><span class="n">DIIS</span><span class="o">.</span><span class="n">History</span> <span class="mi">3</span>
 </pre></div>
@@ -1964,9 +1966,9 @@ K_POINTS {crystal_b}
 <ul>
 <li><p>MD.Type：NEB 計算を行う場合、NEB に設定します。</p></li>
 <li><p>MD.NEB.Number.Images：初期構造と終期構造の間に置く中間イメージの数です。Quloud の既定は両端を含めて 5 個なので、OpenMX の入力には 3 と書き出します。</p></li>
-<li><p>MD.NEB.Spring.Const：バネ定数を設定します。デフォルトでは 0.1 となっています。</p></li>
+<li><p>MD.NEB.Spring.Const：バネ定数を設定します。デフォルトでは 0.5 となっています。</p></li>
 <li><p>MD.maxIter：エネルギー経路の最適化計算における最大の反復回数を指定します。デフォルトでは 100 となっています。</p></li>
-<li><p>MD.Opt.criterion：エネルギー経路の最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.01 Hartree/Bohr となっています。</p></li>
+<li><p>MD.Opt.criterion：エネルギー経路の最適化計算の収束条件を設定します。原子にかかる力の最大絶対値がここで指定した値より小さくなった場合に、最適化計算は終了します。デフォルトでは 0.00029947 Hartree/Bohr（画面の「力の収束閾値」で 0.0154 eV/Å）となっています。</p></li>
 <li><p>MD.Opt.StartDIIS：エネルギー経路の最適化はハイブリッド最適化法（DIIS + BFGS）によって行います。ここでは、ハイブリッド最適化法を開始するステップを指定します。それ以前のステップでは最急降下法が使用されます。デフォルトでは 5 となっています。</p></li>
 <li><p>MD.Opt.DIIS.History：エネルギー経路の最適化のために参照する過去のステップ数を指定します。デフォルトでは 3 となっています。</p></li>
 </ul>
@@ -4211,6 +4213,8 @@ TYPE               4
 <section id="id26">
 <h3><span class="section-number">13.9.3. </span>ログ<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
 <p>Quloud-Mag のログにはほとんど情報が出ません。進行状況は出力ファイルで確認してください。</p>
+<p>モンテカルロ磁性計算では、終わった組（温度・磁場・サンプルの組み合わせ）の結果が <code class="docutils literal notranslate"><span class="pre">heis_progress.log</span></code> に順に書き込まれます。
+途中で止まった Job を続きから計算するときに、このファイルを使います（<a class="reference internal" href="specifications.html"><span class="doc">仕様</span></a> の「Quloud-Mag に関する注意事項」）。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -4635,11 +4639,16 @@ TYPE               4
 <td><p>binary</p></td>
 </tr>
 <tr class="row-even"><td><p>トラジェクトリ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nvt.trr</span></code></p></td>
+<td><p>全精度トラジェクトリ（速度の保存間隔を指定したときに出る）</p></td>
+<td><p>binary</p></td>
+</tr>
+<tr class="row-odd"><td><p>トラジェクトリ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nvt.xtc</span></code></p></td>
 <td><p>圧縮トラジェクトリ</p></td>
 <td><p>binary</p></td>
 </tr>
-<tr class="row-odd"><td><p>ログ</p></td>
+<tr class="row-even"><td><p>ログ</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nvt.log</span></code></p></td>
 <td><p>MDログ</p></td>
 <td><p>text</p></td>
@@ -7349,7 +7358,7 @@ TYPE               4
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 02, 2026
+      <span class="lastupdated">最終更新: 12月 23, 2026
       </span></p>
   </div>
 

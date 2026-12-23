@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -39,7 +39,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -125,7 +125,7 @@
 <h1><span class="section-number">15. </span>仕様<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 2 日です。</p>
+<p>本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。</p>
 </div>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -508,7 +508,19 @@ Quloud はバンドの占有数から価電子帯上端と伝導帯下端を求�
 <h4><span class="section-number">15.3.3.2. </span>OpenMX に関する注意事項<a class="headerlink" href="#openmx" title="Link to this heading"></a></h4>
 <p>OpenMX では計算の際に擬原子基底関数を用いますが、対応している原子の種類が限定されているため、Job 登録・実行の際には  OpenMX Ver.3.9 ユーザーマニュアル（<a class="reference external" href="https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf">https://www.openmx-square.org/openmx_man3.9jp/openmx3.9_jp.pdf</a>）の Table 1 と Table 2 をご参照ください。</p>
 <p><strong>交換結合パラメータを計算するときは MPI プロセス数を 2 以上にしてください。</strong> 1 では計算がエラーになります。
-CPU・HPC 区分の簡易設定でカードを選ぶと、2 以上に設定されます。詳細設定を使う場合も「MPIプロセス数」を 2 以上にしてください。</p>
+CPU・HPC 区分の簡易設定でカードを選ぶと、2 以上に設定されます。詳細設定を使う場合も「MPIプロセス数」を 2 以上にしてください。
+また、Step 1（SCF）の「スピン」には「スピン偏極（非縮退）」か「ノンコリニア（スピン軌道相互作用）」を選びます。「非磁性」のままでは Job を作成できません。</p>
+<p>入力項目では、次の点に注意してください。</p>
+<ul class="simple">
+<li><p>電子バンド構造の「固有値ソルバー」は「Band」にしてください。「Cluster」では k 点の経路に沿った計算ができません。</p></li>
+<li><p>状態密度計算（DOS）の「DOS k グリッド」は、各軸とも「SCF k グリッド」以上にしてください。「DOS エネルギー範囲」は、最大を最小より大きくしてください。</p></li>
+<li><p>格子定数最適化の「最適化アルゴリズム」で「OptC3」を使えるのは、立方晶のように 3 本の格子ベクトルが等価な構造だけです。等価でない構造では、計算が途中で止まるか、収束しません。「OptC4」は a1 と a2 が等価な構造で使ってください。</p></li>
+<li><p>「NC スピン拘束」を「On」にしても、拘束はかかりません。原子ごとの拘束の向きを設定する欄がまだ無いため、拘束なしで計算されます。</p></li>
+</ul>
+<p>構造最適化・格子定数最適化・NEB が「最適化最大ステップ数」までに収束しないと、Job の Status は「Failed」になります。
+構造最適化と格子定数最適化では、収束しなかったことが画面に表示されません。Status が「Failed」のときは、最大ステップ数が足りているかも確認してください。</p>
+<p><strong>Ver.7.0.4 では、スピン偏極の状態密度計算（DOS）のグラフで、総状態密度（tdos）が 0 の水平線として表示されます。</strong>
+アップスピン（<code class="docutils literal notranslate"><span class="pre">dos1</span></code>）とダウンスピン（<code class="docutils literal notranslate"><span class="pre">dos2</span></code>。負の値で表示）の線は正しい値です。総状態密度が必要な場合は、<code class="docutils literal notranslate"><span class="pre">dos1</span></code> から <code class="docutils literal notranslate"><span class="pre">dos2</span></code> を引いて求めてください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -522,6 +534,12 @@ CPU・HPC 区分の簡易設定でカードを選ぶと、2 以上に設定さ�
 大きなセルの中央に小さな分子を置いた例では、3 または 16 プロセスでこのエラーが出ましたが、4 プロセス（2×2×1）と 8 プロセス（2×2×2）では計算できました。
 すべての領域に射影関数が届くように MPI プロセス数を選んでください。さらに並列度を上げるには、そのプロセス数のまま OpenMP スレッド数を増やしてください。</p>
 <p>入力ファイルから RSDFT の Job を作るときは、初期スピンを指定する <code class="docutils literal notranslate"><span class="pre">fort.980</span></code> を <code class="docutils literal notranslate"><span class="pre">rsdft.in</span></code>、<code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> と一緒にアップロードできます。</p>
+<p>第一原理分子動力学の「MD法」で「CPMD (Car-Parrinello)」を使えるのは、k グリッドが 1×1×1（Γ 点のみ）の場合だけです。
+それ以外では Job を作成できません。k グリッドの値をすべて 1 にするか、「BOMD (Born-Oppenheimer)」を選んでください。
+「タイムステップ」の既定値は、BOMD では 0.5 fs、CPMD では 0.01 fs です。</p>
+<p><strong>Ver.7.0.4 では、スピン偏極の状態密度計算（DOS）のグラフで、総状態密度（tdos）が正しく表示されません。</strong>
+アップスピンとダウンスピンの和ではなく差が表示され、負の値になることもあります。
+アップスピン（<code class="docutils literal notranslate"><span class="pre">dos1</span></code>）とダウンスピン（<code class="docutils literal notranslate"><span class="pre">dos2</span></code>。負の値で表示）の線は正しい値です。総状態密度が必要な場合は、<code class="docutils literal notranslate"><span class="pre">dos1</span></code> から <code class="docutils literal notranslate"><span class="pre">dos2</span></code> を引いて求めてください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
 <div class="line"><br /></div>
@@ -573,6 +591,8 @@ OpenMP 版のない MEAM・BOP・SNAP などの力の計算には、MPI プロ�
 水と Na⁺・Cl⁻ などの単原子イオンには組み込みモデルがあります。水素原子を含まない分子種を扱えるのは、対応する組み込みモデルがある場合に限られます。たとえば NO₃⁻ は扱えません。</p>
 <p><strong>電荷を持つ分子を含む系では、Job 作成画面の「正味電荷（分子種ごと）」で分子種ごとの電荷を指定してください。</strong> 行ごとに分子式（例：NH4、CH3COO。大文字と小文字は区別されます）と正味電荷（-4〜+4 の 0 以外の整数）を入力します。書かない分子種は中性として扱われます。水と単原子イオンはモデルで電荷が決まるので、入力は要りません。系全体の電荷は 0 にしてください（対イオンを入れてください）。指定した分子式が構造中のどの分子種にも当たらない場合や、系全体の電荷が 0 でない場合は、Job の実行時にエラーになります。</p>
 <p><strong>セルの最も短い辺が 11.2 Å に満たない構造では、Job を作成できません。</strong> 静電相互作用のカットオフ半径を取れないためです。モデラーの格子パラメータでセルを広げてください。また、分子数の少ない疎な系では、セルが小さいと静電エネルギーが収束しないことがあります。モデラーの「セルを追加」では、分子の広がりに加える余白（既定 35 Å）を指定できます。Ver.7.0.2 より前に「セルを追加」で作成した Material は余白が 10 Å のため、セルが小さい場合があります。</p>
+<p>「周期境界条件」で選べるのは「xyz（全方向周期）」だけです。Ver.7.0.3 以前に xy または no を選んで保存した Job は、そのまま実行すると失敗します。
+「ジョブを編集」で「xyz（全方向周期）」を選び直して保存してから、実行してください。</p>
 <p>対応していない元素を含む構造は、Job の作成時ではなく実行時にエラーとなります。</p>
 <p>トポロジーの自動生成には、分子種 1 つあたり最大で 10 分程度かかることがあります。その間は進捗が表示されませんが、そのままお待ちください。</p>
 <p>構造最適化が最大ステップ数までに収束しなかった場合、Job の Status は Succeeded のままですが、ジョブ詳細画面の計算結果の判定が警告（warning）となり、収束しなかったことが表示されます。結果を利用する前にご確認ください。</p>
@@ -596,7 +616,13 @@ OpenMP 版のない MEAM・BOP・SNAP などの力の計算には、MPI プロ�
 <h4><span class="section-number">15.3.3.7. </span>ASE に関する注意事項<a class="headerlink" href="#ase" title="Link to this heading"></a></h4>
 <p>fairchem を使う ASE の分子動力学計算と NEB 計算は、1 プロセスで実行されます。
 CPU 区分では、スレッド数が既定の 1 なら、MPI プロセス数の設定値を OpenMP スレッド数として使います。GPU 区分では、MPI プロセス数は 1 に設定されます。</p>
+<p>「機械学習ポテンシャル MD」でアンサンブルに NVT を選ぶ場合は、原子が 2 個以上の構造が必要です。温度の制御に使う Langevin 法では計算できないため、原子が 1 個の構造では Job を作成できません。</p>
+<p>「タイムステップ」の単位は fs です（既定値 1.0）。Ver.6.1.2 の画面では ps（既定値 0.001）でした。以前の値を使うときは、1000 倍して入力してください。</p>
 <p><strong>「NEB（Nudged Elastic Band）」では、周期方向の格子ベクトルが一致する初期構造と終期構造を選んでください。</strong></p>
+<p><strong>Ver.7.0.4 では、NEB の「鞍点イメージ番号」と活性化エネルギーが、別々のイメージに基づく値になることがあります。</strong>
+始状態か終状態のエネルギーが、途中のどのイメージよりも高い場合に起こります。
+「鞍点イメージ番号」は途中のイメージだけから選ばれ、活性化エネルギーは両端を含む全イメージの最大値から計算されるためです。
+イメージごとのエネルギーは、出力ファイル <code class="docutils literal notranslate"><span class="pre">neb_summary.json</span></code> の <code class="docutils literal notranslate"><span class="pre">energies_eV</span></code> で確認できます。</p>
 <p>ASE は構造ファイル <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> を CIF として読み込みます。
 対称操作の一覧 <code class="docutils literal notranslate"><span class="pre">_symmetry_equiv_pos_as_xyz</span></code> があり、空間群の名前 <code class="docutils literal notranslate"><span class="pre">_symmetry_space_group_name_H-M</span></code> と番号 <code class="docutils literal notranslate"><span class="pre">_symmetry_Int_Tables_number</span></code> がどちらも無い場合は、Job の実行時に構造を読み込めず、ログに <code class="docutils literal notranslate"><span class="pre">SpacegroupValueError</span></code> が出ます。</p>
 <p>このエラーは、Ver.6.1.2 以前にモデラーで原子を編集して「上書き」で保存した Material や、ご自身で編集した <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> で起こることがあります。
@@ -608,12 +634,18 @@ CPU 区分では、スレッド数が既定の 1 なら、MPI プロセス数の
 </section>
 <section id="flare">
 <h4><span class="section-number">15.3.3.8. </span>FLARE に関する注意事項<a class="headerlink" href="#flare" title="Link to this heading"></a></h4>
-<p>「再開（Restart）」を選ぶには、前の FLARE の Job を「ジョブをコピー」で開き、コピー元に「出力ファイル」を選びます。
-再開用のチェックポイント一式が入力にそろっていない場合は、Job の作成・編集時に理由が表示されます。</p>
+<p>前の計算を再開するには、次の手順で設定します。</p>
+<ol class="arabic simple">
+<li><p>前の FLARE の Job を「ジョブをコピー」で写します。コピー元には「出力ファイル」を選びます。</p></li>
+<li><p>写した Job の「ジョブを編集」を開き、「OTF モード」で「再開（Restart）」を選びます。</p></li>
+</ol>
+<p>「再開（Restart）」は、再開用のチェックポイントを持つ Job の編集でだけ選べます。新しい Job の作成画面では選べません。
+チェックポイント一式がそろっていない場合は、保存時に理由が表示されます。</p>
 <p>再開時の「ステップ数」には、前の Job が進んだ分を含む通算のステップ数を指定します。
 前回の到達点より大きい値にしてください。OTF の設定のうち、ステップ数と「GPモデル書き出し詳細度」は変更できます。
 タイムステップ、温度、不確かさの閾値などの欄は無効になり、計算には前の Job のチェックポイントの値が使われます。
 参照計算に使う Quantum ESPRESSO の設定は、今回の Job で指定します。</p>
+<p>「MD エンジン」が「Langevin」（既定）の場合は、原子が 2 個以上の構造が必要です。原子が 1 個の構造では、Job の作成時や編集の保存時にエラーになります。</p>
 <p><strong>「On-the-fly 機械学習ポテンシャル生成」では、原子ごとの拘束条件・初期スピンは設定できません。</strong></p>
 <p>FLARE も ASE を使って <code class="docutils literal notranslate"><span class="pre">rsdft.atom</span></code> を読み込みます。空間群の情報が欠けてログに <code class="docutils literal notranslate"><span class="pre">SpacegroupValueError</span></code> が出た場合は、「<a class="reference internal" href="#ase">ASE に関する注意事項</a>」の手順で Material を保存し直してください。</p>
 <div class="line-block">
@@ -624,6 +656,8 @@ CPU 区分では、スレッド数が既定の 1 なら、MPI プロセス数の
 <section id="hybmd">
 <h4><span class="section-number">15.3.3.9. </span>HybMD に関する注意事項<a class="headerlink" href="#hybmd" title="Link to this heading"></a></h4>
 <p>Thread 数を増やしても計算時間は短縮されず、かえって長くなる場合があります。計算時間を短縮したい場合は、Thread 数ではなく MPI Process 数を増やしてください。</p>
+<p>MD の計算には、原子が 2 個以上の構造が必要です。Ni の面心立方の基本格子のように原子が 1 個の構造では、Job の作成、編集の保存、「Continue Job」での継続がエラーになります。
+モデラーで慣用セルやスーパーセルに変換した Material を使ってください。</p>
 <p>MLIP 計算デバイスは CPU のみで、GPU は選択できません。</p>
 <p>Edit Job で継続計算用ファイル（トラジェクトリファイル・密度ファイル）の一方だけを差し替えた場合、もう一方の欄には既に何が添付されているかが画面に表示されません。ファイルを差し替える際はご注意ください。</p>
 <p>継続計算では、ファイルを直接アップロードする方法のほか、完了した Job を選んで続きを計算する「Continue Job」も利用できます（<a class="reference internal" href="runjob.html"><span class="doc">計算 Job の実行</span></a> の章）。「Continue Job」では、元の Job のトラジェクトリと擬ポテンシャルファイルを引き継ぎます。
@@ -690,8 +724,23 @@ Fe・Co・Ni などの遍歴磁性体では、遠くの原子との交換結合�
 <p>モンテカルロ磁性計算の Step 1「JXC結果選択」で、同じ Material で正常に終了した SPR-KKR の交換結合計算を選びます。交換結合定数はその Job から引き継がれます。</p>
 <p>「交換結合の割り当て」の既定値は「殻平均（従来）」です。「結合ごと」では、完全相対論的（FREL）な JXC で求めた交換結合 J と DMI を結合ごとに使います。
 この方式では「計算セル」も選べます。既定値は「JXC と同じセル」です。「慣用セル」を選ぶと、スーパーセルの倍率 n1〜n3 は慣用セルを基準にします。</p>
-<p>LLGダイナミクスは SPRKKR の計算を経由せず、Material の構造だけを入力として実行できます。
-「タイムステップ」はシミュレーション時間以下にしてください。「熱化時間」は、熱化を行わない場合は 0、行う場合はタイムステップ以上です。
+<p><strong>Ver.7.0.4 以降に実行したモンテカルロ磁性計算の Job は、「Timeout」や「Cancelled」になっても、下の条件を満たせば続きから計算できます。</strong>
+その Job を「ジョブをコピー」で写し（コピー元は「出力ファイル」）、入力を変えずに実行してください。
+計算は温度・磁場・サンプルの組ごとに進み、続きの Job では終わっていない組だけを計算します。</p>
+<ul class="simple">
+<li><p>変えてよい入力は「サンプル数」だけです。増やすと、増えた分の組だけを計算します。ほかの入力を変えると、最初から計算し直します。</p></li>
+<li><p>組の総数（温度の点数 × 磁場の点数 × サンプル数）が MPI プロセス数以下だと、途中で止まったときに結果が残らず、続きから計算できません。
+既定の入力では 13 組（温度 13 点、磁場 1 点、サンプル数 1）です。</p></li>
+<li><p>途中までの平均値もファイルに残したい場合は、サンプル数を 2 以上にし、組の総数を MPI プロセス数の数倍にしてください。
+結果カードは、Status が「Succeeded」の Job にだけ表示されます。</p></li>
+<li><p>続きから計算すると、ログに <code class="docutils literal notranslate"><span class="pre">heis_progress:</span> <span class="pre">resume:</span> <span class="pre">done=&lt;終わっている組数&gt;/&lt;組の総数&gt;</span></code> と出ます。</p></li>
+<li><p>最初から計算し直すには、「ジョブをコピー」のコピー元に「入力ファイル」を選びます。写した Job の入力に計算の記録 <code class="docutils literal notranslate"><span class="pre">heis_progress.log</span></code> がある場合は、
+「ファイル」で削除してから実行してください。続きから計算した Job を写すと、この記録も入ります。</p></li>
+</ul>
+<p><strong>Ver.7.0.4 では、モンテカルロ磁性計算の「全エネルギー」が常に 0 になります。</strong> グラフだけでなく、出力ファイルの値も 0 です。</p>
+<p>LLG ダイナミクスは、入力した物理量（M0、A0、異方性定数、alpha など）とメッシュだけから計算します。
+<strong>選んだ Material の構造や組成は計算に使われません。</strong> 既定値のままでは、どの Material でも同じ結果になります。Material に合わせた値を入力してください。値は SPR-KKR の計算結果から求めることもできます。</p>
+<p>「タイムステップ」はシミュレーション時間以下にしてください。「熱化時間」は、熱化を行わない場合は 0、行う場合はタイムステップ以上です。
 交流磁場をかける場合は、1 周期が 2 ステップを超えるようにタイムステップを選んでください。</p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -714,7 +763,7 @@ Fe・Co・Ni などの遍歴磁性体では、遠くの原子との交換結合�
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">最終更新: 12月 02, 2026
+      <span class="lastupdated">最終更新: 12月 23, 2026
       </span></p>
   </div>
 

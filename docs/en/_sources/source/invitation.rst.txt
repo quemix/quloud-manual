@@ -4,7 +4,7 @@ Inviting new users
 
 .. note::
 
-   This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).
+   This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
 
 Every Quloud user belongs to a tenant. As an Owner, you can invite people
 to your tenant to build models, run materials simulations and share results.
@@ -87,7 +87,9 @@ Send the invitation email
 For a "Pending" invitation, choose one of the following actions.
 
 - Click "Approve" to send the invitation email to the registered address.
-  The status changes to "Approved".
+  The status changes to "Approved". If Quloud cannot send the email, it
+  displays the reason and the status stays "Pending". Wait a while, then
+  click "Approve" again.
 - Click "Deny" to delete the invitation. You can delete an invitation only
   while it is pending.
 

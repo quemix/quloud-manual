@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T17:33:16+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -37,7 +37,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -99,13 +99,118 @@
 <h1><span class="section-number">16. </span>Release notes<a class="headerlink" href="#release-notes" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 2, 2026).
-The Ver.7.0.3 notes describe changes visible to users since Ver.7.0.2.
-The Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).
+The Ver.7.0.4 notes describe changes visible to users since Ver.7.0.3.
+The Ver.7.0.3, Ver.7.0.2 and Ver.7.0.1 notes each compare that release with the
 preceding version. The Ver.7.0 notes compare it with Ver.6.1.2.
 For Ver.6.1.2 and earlier, follow the link to the Japanese edition at the
 end of this page.</p>
 </div>
+<p><strong>Ver.7.0.4</strong></p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul>
+<li><p>Invitation screen</p>
+<ul class="simple">
+<li><p>Fixed an issue where clicking “Approve” appeared to do nothing if Quloud could not send the invitation email. Quloud now displays the reason and leaves the invitation unapproved, so you can click “Approve” again later.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Registering a Material</p>
+<ul class="simple">
+<li><p>Changed Material creation so that you cannot combine a database search with a “Software” selection or uploaded files. Previously you could specify both, but Quloud ignored the structure selected from the search.</p></li>
+<li><p>Fixed an issue where “Search Crystal” could start a search and never return results when the query contained only spaces or a comma. You can no longer click “Search” if the query contains only spaces, and a query such as “,” displays an error.</p></li>
+<li><p>Fixed an issue where a search in “Search Crystal” never finished loading after you cleared “Num Sites” with the × button.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Modeling screen</p>
+<ul class="simple">
+<li><p>Fixed an error that occurred when you selected a Material without a structure file in “Add Molecule”. The Modeler now explains why it cannot add the molecule.</p></li>
+<li><p>Fixed an issue where nothing appeared if “Packmol” could not pack the molecules. The Modeler now displays the reason and suggests changes, such as using fewer molecules or a lower tolerance.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Creating calculation Jobs</p>
+<ul class="simple">
+<li><p>Changed the ▲▼ step in numeric fields to suit the field and the size of its value. Previously, some fields for small values changed in steps of 1 or 0.1. The steps no longer introduce rounding errors.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Header menu</p>
+<ul class="simple">
+<li><p>Fixed an issue where the password change dialog and the completion message in the profile appeared in English on the Japanese screen.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>General</p>
+<ul class="simple">
+<li><p>Added access to OpenMX, RSDFT and ASE (Geometry Optimization, Lattice Optimization, Machine-Learning Potential MD and NEB).</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quantum ESPRESSO</p>
+<ul class="simple">
+<li><p>Added “Max Path Optimization Steps” and “Path Convergence Threshold” to NEB. The defaults are the values used previously, 50 and 0.05 eV/Å.</p></li>
+<li><p>Added “Smearing contribution (−TS)” and “Internal energy U (F+TS)” to the “SCF” card for calculations with smearing. They do not appear for fixed occupations. For existing Jobs, click “Parse Results” to add them.</p></li>
+<li><p>Fixed an issue in the English interface where the “No” option for the acoustic sum rule in phonon calculations did not show its name correctly.</p></li>
+<li><p>Fixed an issue where Density of States (DOS) plots without spin polarization showed two identical overlapping curves.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>GROMACS</p>
+<ul class="simple">
+<li><p>Added plots of pressure, volume and density over time to Classical MD results. For existing Jobs, click “Parse Results” to add them.</p></li>
+<li><p>Added fields for the random seed and the energy and velocity output intervals to Classical MD. If left blank, the seed changes with each run, energies are saved at the output interval and velocities are not saved.</p></li>
+<li><p>Changed “Periodic Boundary Conditions” to offer only “xyz (all directions)”. Calculations with xy or no always failed. To run a Job saved with xy or no, select xyz in “Edit Job” and save it.</p></li>
+<li><p>Fixed an issue where very large “Output Frequency” values were silently replaced with a different value. The field no longer accepts values above 2147483647.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>FLARE</p>
+<ul class="simple">
+<li><p>Fixed an issue where you could select “Restart” for a Job without the restart files. You can now select it only when editing a Job copied from the output files of a previous Job with “Copy Job”.</p></li>
+<li><p>Addressed an issue where calculations on a structure with a single atom always failed when “MD Engine” was “Langevin”. An error now appears when you create the Job or save it in “Edit Job”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>Quloud-Mag</p>
+<ul class="simple">
+<li><p>Changed Magnetic Monte Carlo to keep the results obtained so far if a Job times out or is cancelled. To continue the calculation, copy the Job with “Copy Job” (source: “Output files”) and run the copy. This does not work if the total number of sets (temperatures × magnetic fields × samples) does not exceed the number of MPI processes. See Specifications.</p></li>
+<li><p>Added a note to the LLG Dynamics form explaining that the calculation does not use the structure or composition of the selected Material. The calculation itself is unchanged.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+<li><p>HybMD</p>
+<ul class="simple">
+<li><p>Addressed an issue where molecular dynamics on a structure with a single atom always failed or started from invalid velocities. An error now appears when you create the Job, save it in “Edit Job” or use “Continue Job”.</p></li>
+</ul>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</li>
+</ul>
 <p><strong>Ver.7.0.3</strong></p>
 <div class="line-block">
 <div class="line"><br /></div>
@@ -802,7 +907,7 @@ end of this page.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

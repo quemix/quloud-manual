@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-02T16:33:26+09:00" />
+    <meta property="article:modified_time" content="2026-12-23T14:05:22+09:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Quloud Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/my_theme.css?v=58559228" />
@@ -38,7 +38,7 @@
             Quloud Manual
           </a>
               <div class="version">
-                ver.7.0.3
+                ver.7.0.4
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -126,7 +126,7 @@
 <span id="runjob-section"></span><h1><span class="section-number">10. </span>Running calculation Jobs<a class="headerlink" href="#running-calculation-jobs" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This chapter covers Quloud Ver.7.0.3 (checked on December 1, 2026).</p>
+<p>This chapter covers Quloud Ver.7.0.4 (checked on December 23, 2026).</p>
 </div>
 <section id="overview">
 <h2><span class="section-number">10.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
@@ -488,6 +488,10 @@ the restart trajectory, including the recorded positions and velocities.
 A positive random seed normally increases by 1. A zero or blank seed stays
 as it was. See “Notes on HybMD” in <a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p>
 <p>“Continue Job” appears only for eligible Jobs.</p>
+<p>Magnetic Monte Carlo in Quloud-Mag has no “Continue Job”. Instead, you may be able to continue a
+“Timeout” or “Cancelled” Job by copying it with “Copy Job” (choose “Output files” as the
+source) and running the copy. For the conditions, see “Notes on Quloud-Mag” in
+<a class="reference internal" href="specifications.html"><span class="doc">Specifications</span></a>.</p>
 </section>
 <section id="point-consumption">
 <h2><span class="section-number">10.8. </span>Point consumption<a class="headerlink" href="#point-consumption" title="Link to this heading"></a></h2>
@@ -546,7 +550,7 @@ screen shows “The selected engine has been disabled.”</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Quemix Inc.
-      <span class="lastupdated">Last updated on Dec 02, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

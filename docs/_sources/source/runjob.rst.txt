@@ -6,7 +6,7 @@
 
 .. note::
 
-   本章は Quloud Ver.7.0.3 を対象としています。記載内容の確認日は 2026 年 12 月 1 日です。
+   本章は Quloud Ver.7.0.4 を対象としています。記載内容の確認日は 2026 年 12 月 23 日です。
 
 |
 |
@@ -371,6 +371,9 @@ HybMD では、正常終了した MD 計算も延長できます。再開用の�
 （:doc:`specifications` の「HybMD に関する注意事項」）。
 
 継続できない Job では「Continue Job」は表示されません。
+
+Quloud-Mag のモンテカルロ磁性計算には「Continue Job」がありません。代わりに、「Timeout」や「Cancelled」になった Job を「ジョブをコピー」（コピー元は「出力ファイル」）で写して実行すると、続きから計算できる場合があります。
+条件は :doc:`specifications` の「Quloud-Mag に関する注意事項」をご覧ください。
 
 |
 |
